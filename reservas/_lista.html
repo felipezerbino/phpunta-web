@@ -757,6 +757,21 @@ const API = (function () {
   if (q && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return q.replace(/\/$/, '');
   return 'https://phpunta-backend-production.up.railway.app';
 })();
+// v2.852: alguien abrió el link de su mensaje de la campaña a huéspedes anteriores (?h=código). Se avisa una vez al backend
+// (solo cuenta que lo abrió) y el código se saca de la dirección, así no viaja si comparte el link. El equipo no cuenta.
+(function () {
+  try {
+    const sp = new URLSearchParams(location.search), h = String(sp.get('h') || '').toLowerCase();
+    if (!sp.has('h')) return;
+    sp.delete('h');
+    try { history.replaceState(history.state, '', location.pathname + (sp.toString() ? '?' + sp.toString() : '') + location.hash); } catch (e) {}
+    if (!/^[a-z0-9]{6}$/.test(h)) return;
+    let equipo = false;
+    try { equipo = !!(localStorage.getItem('phweb_team_token') || localStorage.getItem('phprop_admin_token') || localStorage.getItem('php_token')); } catch (e) {}
+    if (equipo) return;
+    fetch(API + '/web/campana-visita', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ h: h }), keepalive: true }).catch(function () {});
+  } catch (e) {}
+})();
 const BARRIO_NOMBRE = { peninsula: 'Península', mansa: 'Playa Mansa', brava: 'Playa Brava', roosevelt: 'Roosevelt', beverly_hills: 'Beverly Hills', san_rafael: 'San Rafael', la_barra: 'La Barra', manantiales: 'Manantiales', jose_ignacio: 'José Ignacio', punta_ballena: 'Punta Ballena', laguna_sauce: 'Laguna del Sauce', montevideo: 'Montevideo', otro: 'Punta del Este' };
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const POR_PAGINA = 10;   // Felipe (11-nov): de a 10 y un botón para ver más (así se llega al pie de la página)

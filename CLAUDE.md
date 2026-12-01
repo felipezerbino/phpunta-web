@@ -74,6 +74,10 @@ Reemplaza al sitio de reservas de Avantio (reservas.phpunta.uy). Oculta: `noinde
 - El calendario del buscador va por encima de la barra de filtros (`body.pop-on .hero`): el `.hero` tiene `isolation`.
 - Logo del menú: `assets/img/logo.webp` (11-nov, copiado de reservas.phpunta.uy). Los links del menú "Reservas" ya van a /reservas (11-nov).
 
+## Link de la campaña a huéspedes anteriores (1-dic-2026, backend v2.852)
+El mensaje de la campaña lleva `?h=<código>` en el link a la central. `_lista.html` y `_ficha.html` (justo después de `API`)
+lo mandan una vez a `POST /web/campana-visita` (no si el navegador tiene la sesión del equipo) y lo sacan de la dirección.
+
 ## Píxel de Meta (27-nov-2026)
 - Píxel **PHPunta Web Reservas `2128046518583356`** (cuenta publicitaria act_916738323282161), en las dos plantillas de la central
   (`reservas/_lista.html` y `_ficha.html`, bloque `META PIXEL` antes de `</head>`; los tres idiomas salen solos del generador).
