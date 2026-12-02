@@ -8,3 +8,5 @@ reservas-manifest.json
 fichas.txt
 __pycache__/
 reservas.html
+tools/redes/sp/soc/nav/car/out/
+tools/redes/sp/soc/pub/__pycache__/
