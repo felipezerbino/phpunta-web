@@ -1,5 +1,5 @@
 {
-  "_comentario": "Nombre público del edificio, casa o complejo de cada propiedad de la central de reservas, por slug. Lo usa tools/generar-reservas.py para la sección «El edificio» de cada ficha. Sale del campo nombre_edificio de la Base (propiedades_info), limpio: sin 'Edificio' adelante (lo agrega la ficha en cada idioma) y sin aclaraciones entre paréntesis. Nunca piso, unidad ni dirección. tipo: edificio | casa | casas | chacra | complejo. Si el backend expone 'edificio' en /web/seo, éste archivo sigue mandando cuando tiene la propiedad (curaduría) y el backend cubre las nuevas.",
+  "_comentario": "CORRECCIÓN MANUAL: el nombre sale solo del backend (/web/seo, campo edificio, v2.858); una entrada acá gana sobre el backend y {\"ocultar\": true} saca la sección. Nombre público del edificio, casa o complejo de cada propiedad de la central de reservas, por slug. Lo usa tools/generar-reservas.py para la sección «El edificio» de cada ficha. Sale del campo nombre_edificio de la Base (propiedades_info), limpio: sin 'Edificio' adelante (lo agrega la ficha en cada idioma) y sin aclaraciones entre paréntesis. Nunca piso, unidad ni dirección. tipo: edificio | casa | casas | chacra | complejo. Si el backend expone 'edificio' en /web/seo, éste archivo sigue mandando cuando tiene la propiedad (curaduría) y el backend cubre las nuevas.",
   "alexander-boulevard": {"nombre": "Alexander Boulevard", "tipo": "edificio"},
   "amalfi": {"nombre": "Torre Amalfi", "tipo": "edificio"},
   "artower": {"nombre": "Artower", "tipo": "edificio"},
@@ -41,6 +41,7 @@
   "walmer-lagoon-2-dormitorios-2": {"nombre": "Walmer Lagoon", "tipo": "edificio"},
   "walmer-lagoon-2-dormitorios-3": {"nombre": "Walmer Lagoon", "tipo": "edificio"},
   "yoo": {"nombre": "Yoo", "tipo": "edificio"},
+  "tilo": {"ocultar": true},
   "la-boheme": {"nombre": "Casa La Boheme", "tipo": "casa"},
   "casa-brindis": {"nombre": "Casa Brindis", "tipo": "casa"},
   "casa-tilo": {"nombre": "Casa Tilo", "tipo": "casa"},

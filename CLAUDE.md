@@ -50,6 +50,15 @@ Cloudflare: no se usa (la zona se dio de baja el 2-nov-2026; Felipe decidió no 
   Western Union, Mercado Pago (pesos, +6%). **Regla: si cambia la política en el backend (`WEB_POLITICA_GENERAL`, `_WEB_POL_TX`),
   cambiar en el mismo día la ficha (`reservas/_ficha.html` + pares), la guía y FAQ (`tools/guia_contenido.py`), las bases
   (`tools/legales_reserva.py`) y las Condiciones generales (estáticas, 3 idiomas).**
+- **Sección «El edificio» de cada ficha (dic-2026):** el generador la arma en los 3 idiomas y la deja en `<template id="tplEdif">`
+  (la app la muestra después de las comodidades) y en el contenido para buscadores; suma `containedInPlace` al JSON-LD y el
+  edificio a la meta description. **El nombre** sale del campo `edificio` de `/web/seo` (backend v2.858 = `nombre_edificio` de la
+  Base); `tools/edificios.json` es solo corrección manual: una entrada gana sobre el backend (`{"nombre","tipo"}`, tipo edificio |
+  casa | casas | chacra | complejo) y `{"ocultar": true}` saca la sección. Sin nombre, no hay sección (no se inventa). **El texto:**
+  tipo + edificio + barrio, más hasta 2 frases del resumen del anuncio EN ESE IDIOMA (backend) que hablen del edificio o del
+  entorno (comodidades del edificio, seguridad, distancias); si el resumen PT/EN todavía no está traducido no se toma nada (nunca
+  español en PT/EN) y va la lista de comodidades del diccionario `ED_TX`. Se descartan las frases de la unidad (dormitorios, piso,
+  balcón, ático), direcciones, códigos y wifi (`ED_NO`). Textos nuevos de la sección: en `ED_TX` (3 idiomas).
 - Bases y condiciones y Reglas de la casa: `tools/legales_reserva.py` → `python3 tools/generar-legales.py` arma
   `condiciones-reserva.html`, `reglas-de-la-casa.html` y sus versiones PT/EN. La reserva exige aceptar los dos y la política
   (backend v2.753). Horarios de las reglas: check-in 16 h, check-out 10 h.

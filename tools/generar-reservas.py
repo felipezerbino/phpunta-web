@@ -236,8 +236,10 @@ SOLO_EDIFICIO = {'personal', 'ascensor'}   # en una casa no tienen sentido
 
 
 def edificio_de(p):
-  """{'nombre', 'tipo'} o None. Primero lo curado (tools/edificios.json); si no, el campo 'edificio' del backend."""
+  """{'nombre', 'tipo'} o None. Manda tools/edificios.json si tiene la propiedad (corrección manual; {"ocultar": true} la saca);
+  si no, el campo 'edificio' de /web/seo (backend v2.858: nombre_edificio de la Base), así una propiedad nueva sale sola."""
   e = EDIFICIOS.get(p.get('slug') or '')
+  if isinstance(e, dict) and e.get('ocultar'): return None   # corrección manual: esta propiedad sin sección
   if isinstance(e, dict) and str(e.get('nombre') or '').strip():
     return {'nombre': str(e['nombre']).strip()[:80], 'tipo': e.get('tipo') if e.get('tipo') in ED_TX['es']['eye'] else 'edificio'}
   raw = re.sub(r'\s*\([^)]*\)\s*$', '', str(p.get('edificio') or '')).strip()
