@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 tools/redes/publicar.py *)",
+      "Bash(python3 /home/user/phpunta-web/tools/redes/publicar.py *)"
+    ]
+  }
+}
