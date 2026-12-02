@@ -470,12 +470,17 @@ footer {
 body.mapa-movil .topbar { display: none; }
 </style>
 <!-- ============ GOOGLE ANALYTICS 4 ============ -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-H21LCM002Z"></script>
 <script>
+  // Con la sesión del equipo en el navegador, Analytics no se carga ni manda eventos (mismo criterio que el píxel de Meta):
+  // las visitas del equipo no entran a las estadísticas.
+  window.PH_EQUIPO = (function () { try { return ['phweb_team_token', 'phprop_admin_token', 'php_token'].some(function (k) { var t = localStorage.getItem(k); return t && t.length > 20; }); } catch (e) { return false; } })();
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-H21LCM002Z');
+  function gtag(){ if (!window.PH_EQUIPO) dataLayer.push(arguments); }
+  if (!window.PH_EQUIPO) {
+    (function () { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-H21LCM002Z'; document.head.appendChild(s); })();
+    gtag('js', new Date());
+    gtag('config', 'G-H21LCM002Z');
+  }
   // Clics a WhatsApp en cualquier parte de la página (evento click_whatsapp, con dónde estaba el botón).
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me"],a[href*="whatsapp.com"],a[href^="whatsapp:"]'); if (!a) return;

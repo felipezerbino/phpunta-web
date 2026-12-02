@@ -59,6 +59,18 @@ Cloudflare: no se usa (la zona se dio de baja el 2-nov-2026; Felipe decidió no 
   entorno (comodidades del edificio, seguridad, distancias); si el resumen PT/EN todavía no está traducido no se toma nada (nunca
   español en PT/EN) y va la lista de comodidades del diccionario `ED_TX`. Se descartan las frases de la unidad (dormitorios, piso,
   balcón, ático), direcciones, códigos y wifi (`ED_NO`). Textos nuevos de la sección: en `ED_TX` (3 idiomas).
+- **Formulario de reserva de la ficha (2-dic-2026):** tocar Reservar/Solicitar abre directo el formulario (ya no hay cartel previo
+  de reglas). UNA casilla acepta política + bases + reglas (el POST sigue mandando `acepta`, `acepta_bases`, `acepta_reglas` en
+  true, como pide el backend v2.753); la política va plegada con un resumen en positivo armado con la `politica` de la cotización.
+  Botón de enviar en un pie fijo; orden nombre, teléfono, email; lo escrito se guarda al tipear (`phweb_res_n|t|e|m`); tocar el
+  fondo NO cierra; Atrás del teléfono cierra el formulario (entrada en el historial con `pushState`). Errores del servidor o de
+  red muestran "Escribir por WhatsApp" (`waLink(true)`). En "por solicitud": "te respondemos en menos de 15 minutos, de 8 a 22 h".
+- **Aviso de abandono:** con el formulario abierto 3 s o más, sin envío correcto y sin la sesión del equipo, una vez por visita
+  (`sessionStorage phweb_abandono_visto`): al tocar X/Volver/Escape, Atrás, 45 s quieto en el teléfono o 60 s en la computadora,
+  o el mouse que sale por arriba. Ofrece WhatsApp con la reserva armada. "No, gracias" cierra el formulario solo si el aviso salió
+  por X/Volver o Atrás. Eventos GA4: `reserva_form_abierto`, `reserva_error` (motivo), `reserva_abandono_aviso` (disparador,
+  ultimo_campo, segundos), `reserva_abandono_sigue`, `click_whatsapp` con ubicacion `abandono_reserva` (+ `Contact` de Meta).
+  **GA4 no cuenta al equipo:** con los tokens del equipo en el navegador, las dos plantillas no cargan gtag ni mandan eventos.
 - Bases y condiciones y Reglas de la casa: `tools/legales_reserva.py` → `python3 tools/generar-legales.py` arma
   `condiciones-reserva.html`, `reglas-de-la-casa.html` y sus versiones PT/EN. La reserva exige aceptar los dos y la política
   (backend v2.753). Horarios de las reglas: check-in 16 h, check-out 10 h.

@@ -1541,18 +1541,6 @@ ES: url: '/reglas-de-la-casa.html', tit: 'Reglas de la casa'¦
 PT: url: '/pt/regras-da-casa.html', tit: 'Regras da casa'¦
 EN: url: '/en/house-rules.html', tit: 'House rules'¦
 
-ES: Antes de reservar¦
-PT: Antes de reservar¦
-EN: Before you book¦
-
-ES: Ver las reglas completas¦
-PT: Ver as regras completas¦
-EN: See the full rules¦
-
-ES: >Aceptar<¦
-PT: >Aceitar<¦
-EN: >Accept<¦
-
 ES: Cargando…¦
 PT: Carregando…¦
 EN: Loading…¦
@@ -1617,25 +1605,73 @@ ES: placeholder="Contanos quiénes viajan y cualquier pedido especial."¦
 PT: placeholder="Conte quem vai viajar e qualquer pedido especial."¦
 EN: placeholder="Tell us who is traveling and any special request."¦
 
-ES: Leí y acepto la política de cancelación.¦
-PT: Li e aceito a política de cancelamento.¦
-EN: I have read and accept the cancellation policy.¦
+ES: <span>Acepto la <button type="button" class="lnk" data-pol="1">política de cancelación</button>, las <button type="button" class="lnk" data-doc="bases">bases y condiciones</button> y las <button type="button" class="lnk" data-doc="reglas">reglas de la casa</button>.</span>¦
+PT: <span>Aceito a <button type="button" class="lnk" data-pol="1">política de cancelamento</button>, os <button type="button" class="lnk" data-doc="bases">termos e condições</button> e as <button type="button" class="lnk" data-doc="reglas">regras da casa</button>.</span>¦
+EN: <span>I accept the <button type="button" class="lnk" data-pol="1">cancellation policy</button>, the <button type="button" class="lnk" data-doc="bases">booking terms and conditions</button> and the <button type="button" class="lnk" data-doc="reglas">house rules</button>.</span>¦
 
-ES: Leí y acepto las <button type="button" class="lnk" data-doc="bases">¦
-PT: Li e aceito os <button type="button" class="lnk" data-doc="bases">¦
-EN: I have read and accept the <button type="button" class="lnk" data-doc="bases">¦
+ES: 'Para seguir, aceptá la política de cancelación, las bases y condiciones y las reglas de la casa.'¦
+PT: 'Para continuar, aceite a política de cancelamento, os termos e condições e as regras da casa.'¦
+EN: 'To continue, accept the cancellation policy, the booking terms and conditions and the house rules.'¦
 
-ES: bases y condiciones</button> de la reserva.¦
-PT: termos e condições</button> da reserva.¦
-EN: booking terms and conditions</button>.¦
+ES: 'Te respondemos en menos de 15 minutos, de 8 a 22 h. El precio y la política que ves acá son los de tu solicitud.'¦
+PT: 'Respondemos em menos de 15 minutos, das 8 às 22 h. O preço e a política que você vê aqui são os da sua solicitação.'¦
+EN: 'We reply in less than 15 minutes, from 8 am to 10 pm. The price and policy you see here are those of your request.'¦
 
-ES: Leí y acepto las <button type="button" class="lnk" data-doc="reglas">¦
-PT: Li e aceito as <button type="button" class="lnk" data-doc="reglas">¦
-EN: I have read and accept the <button type="button" class="lnk" data-doc="reglas">¦
+ES: <b>¡Listo! Recibimos tu solicitud.</b><br>Te respondemos en menos de 15 minutos, de 8 a 22 h, por WhatsApp o email, para confirmarte la disponibilidad. Si se aprueba, te mandamos el link para pagar y reservar.¦
+PT: <b>Pronto! Recebemos a sua solicitação.</b><br>Respondemos em menos de 15 minutos, das 8 às 22 h, por WhatsApp ou e-mail, para confirmar a disponibilidade. Se for aprovada, enviamos o link para pagar e reservar.¦
+EN: <b>Done! We received your request.</b><br>We reply in less than 15 minutes, from 8 am to 10 pm, by WhatsApp or email, to confirm availability. If it is approved, we will send you the link to pay and book.¦
 
-ES: reglas de la casa</button>.¦
-PT: regras da casa</button>.¦
-EN: house rules</button>.¦
+ES: 'no pagás nada ahora'¦
+PT: 'você não paga nada agora'¦
+EN: 'you pay nothing now'¦
+
+ES: ' h para arrepentirte'¦
+PT: ' h para se arrepender'¦
+EN: ' h to change your mind'¦
+
+ES: 'saldo el día de la llegada, puede ser en efectivo'¦
+PT: 'saldo no dia da chegada, pode ser em dinheiro'¦
+EN: 'balance paid on arrival day, cash is fine'¦
+
+ES: 'el resto, sin la seña, se devuelve si cancelás hasta el '¦
+PT: 'o restante, sem o sinal, é devolvido se você cancelar até '¦
+EN: 'the rest, minus the deposit, is refunded if you cancel by '¦
+
+ES: 'Escribir por WhatsApp</button>'¦
+PT: 'Conversar pelo WhatsApp</button>'¦
+EN: 'Chat on WhatsApp</button>'¦
+
+ES: >Alguna duda antes de reservar?<¦
+PT: >Alguma dúvida antes de reservar?<¦
+EN: >Any questions before booking?<¦
+
+ES: >Garantía, horarios, mascotas, forma de pago: preguntanos por WhatsApp y te contesta una persona.<¦
+PT: >Garantia, horários, pets, forma de pagamento: pergunte pelo WhatsApp e uma pessoa responde.<¦
+EN: >Deposit, check-in times, pets, payment: ask us on WhatsApp and a real person answers.<¦
+
+ES: >Seguir con la reserva<¦
+PT: >Continuar com a reserva<¦
+EN: >Continue with the booking<¦
+
+ES: >No, gracias<¦
+PT: >Não, obrigado<¦
+EN: >No, thanks<¦
+
+ES: 'Hola!'¦
+PT: 'Olá!'¦
+EN: 'Hello!'¦
+
+ES: ' Soy '¦
+PT: ' Sou '¦
+EN: ' I am '¦
+
+ES: ' Estaba reservando *'¦
+PT: ' Eu estava reservando *'¦
+EN: ' I was booking *'¦
+
+ES: '. Me ayudan a terminar la reserva? '¦
+PT: '. Podem me ajudar a finalizar a reserva? '¦
+EN: '. Can you help me finish the booking? '¦
 
 ES: >Volver<¦
 PT: >Voltar<¦
@@ -1653,10 +1689,6 @@ ES: 'El pago se hace en una página segura de nuestro procesador de pagos (dLoca
 PT: 'O pagamento é feito em uma página segura do nosso processador de pagamentos (dLocal); os dados do seu cartão não passam por nós. Depois do pagamento, a equipe de reservas confirma a reserva por WhatsApp ou e-mail. Se por algum motivo não for possível confirmar, devolvemos 100%.'¦
 EN: 'Payment is made on a secure page of our payment processor (dLocal); your card details do not pass through us. After payment, the reservations team confirms your booking by WhatsApp or email. If for any reason it could not be confirmed, we refund 100%.'¦
 
-ES: 'Te respondemos por WhatsApp o email a la brevedad. El precio y la política que ves acá son los de tu solicitud.'¦
-PT: 'Respondemos por WhatsApp ou e-mail o quanto antes. O preço e a política que você vê aqui são os da sua solicitação.'¦
-EN: 'We will reply by WhatsApp or email shortly. The price and policy you see here are those of your request.'¦
-
 ES: 'Escribí tu nombre y apellido.'¦
 PT: 'Escreva seu nome e sobrenome.'¦
 EN: 'Enter your full name.'¦
@@ -1668,18 +1700,6 @@ EN: 'Check your email.'¦
 ES: 'Revisá el teléfono (con código de país).'¦
 PT: 'Confira o telefone (com código do país).'¦
 EN: 'Check your phone number (with country code).'¦
-
-ES: 'Para seguir, aceptá la política de cancelación.'¦
-PT: 'Para continuar, aceite a política de cancelamento.'¦
-EN: 'To continue, accept the cancellation policy.'¦
-
-ES: 'Para seguir, aceptá las bases y condiciones.'¦
-PT: 'Para continuar, aceite os termos e condições.'¦
-EN: 'To continue, accept the booking terms and conditions.'¦
-
-ES: 'Para seguir, aceptá las reglas de la casa.'¦
-PT: 'Para continuar, aceite as regras da casa.'¦
-EN: 'To continue, accept the house rules.'¦
 
 ES: Preparando el pago…¦
 PT: Preparando o pagamento…¦
@@ -1716,10 +1736,6 @@ EN: >tap here to go to the payment</a>.¦
 ES: >Entendido<¦
 PT: >Entendido<¦
 EN: >Got it<¦
-
-ES: <b>¡Listo! Recibimos tu solicitud.</b><br>Te escribimos por WhatsApp o email a la brevedad para confirmarte la disponibilidad. Si se aprueba, te mandamos el link para pagar y reservar.¦
-PT: <b>Pronto! Recebemos a sua solicitação.</b><br>Escrevemos para você por WhatsApp ou e-mail o quanto antes para confirmar a disponibilidade. Se for aprovada, enviamos o link para pagar e reservar.¦
-EN: <b>Done! We received your request.</b><br>We will write to you by WhatsApp or email shortly to confirm availability. If it is approved, we will send you the link to pay and book.¦
 
 ES: 'Sin conexión. Probá de nuevo.'¦
 PT: 'Sem conexão. Tente de novo.'¦
@@ -1789,7 +1805,6 @@ ES: <span>Pagar el 100% al reservar: '¦
 PT: <span>Pagar 100% ao reservar: '¦
 EN: <span>Pay 100% when booking: '¦
 
-
 ES: Reserva inmediata: pagás la seña (o el total, si preferís) online con tarjeta u otros medios.¦
 PT: Reserva imediata: você paga o sinal (ou o total, se preferir) online com cartão ou outros meios.¦
 EN: Instant booking: you pay the deposit (or the full amount, if you prefer) online by card or other methods.¦
@@ -1834,7 +1849,8 @@ def _resumen_reglas():
     return out
 
 
-PARES = _parse(_DATOS) + _parse(_DATOS_FICHA) + _resumen_reglas()
+# El resumen de reglas ya no se muestra en la ficha (2-dic: sin el cartel previo); _resumen_reglas() queda por si vuelve.
+PARES = _parse(_DATOS) + _parse(_DATOS_FICHA)
 
 # Si un mismo es aparece repetido con la misma traducción, se deja uno; con traducciones distintas es un error.
 def _unicos(pares):
