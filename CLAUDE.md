@@ -64,7 +64,10 @@ Cloudflare: no se usa (la zona se dio de baja el 2-nov-2026; Felipe decidió no 
   true, como pide el backend v2.753); la política va plegada con un resumen en positivo armado con la `politica` de la cotización.
   Botón de enviar en un pie fijo; orden nombre, teléfono, email; lo escrito se guarda al tipear (`phweb_res_n|t|e|m`); tocar el
   fondo NO cierra; Atrás del teléfono cierra el formulario (entrada en el historial con `pushState`). Errores del servidor o de
-  red muestran "Escribir por WhatsApp" (`waLink(true)`). En "por solicitud": "te respondemos en menos de 15 minutos, de 8 a 22 h".
+  red muestran "Escribir por WhatsApp" (`waLink(true)`) y van arriba del pie (no adentro: el pie no tapa la casilla). Con un
+  `estado` del servidor el formulario NO se cierra solo: "Elegir otras fechas" (cierra sin aviso, recotiza y lleva al calendario)
+  o, si el estado es `solicitud`, "Enviar como solicitud" (pasa el formulario a solicitud con lo escrito). En "por solicitud":
+  "te respondemos en menos de 15 minutos, de 8 a 22 h".
 - **Aviso de abandono:** con el formulario abierto 3 s o más, sin envío correcto y sin la sesión del equipo, una vez por visita
   (`sessionStorage phweb_abandono_visto`): al tocar X/Volver/Escape, Atrás, 45 s quieto en el teléfono o 60 s en la computadora,
   o el mouse que sale por arriba. Ofrece WhatsApp con la reserva armada. "No, gracias" cierra el formulario solo si el aviso salió

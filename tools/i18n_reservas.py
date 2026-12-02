@@ -1673,6 +1673,14 @@ ES: '. Me ayudan a terminar la reserva? '¦
 PT: '. Podem me ajudar a finalizar a reserva? '¦
 EN: '. Can you help me finish the booking? '¦
 
+ES: 'Enviar como solicitud'¦
+PT: 'Enviar como solicitação'¦
+EN: 'Send as a request'¦
+
+ES: 'Elegir otras fechas'¦
+PT: 'Escolher outras datas'¦
+EN: 'Choose other dates'¦
+
 ES: >Volver<¦
 PT: >Voltar<¦
 EN: >Back<¦
