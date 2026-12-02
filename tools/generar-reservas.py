@@ -279,13 +279,63 @@ def ed_lista(lang, xs):
   return ', '.join(xs[:-1]) + ED_TX[lang]['y'] + xs[-1]
 
 
+# Frases del anuncio (el resumen que sirve el backend en cada idioma) que hablan del EDIFICIO o del ENTORNO: comodidades del
+# edificio, seguridad, distancias a la playa o a servicios. Se toman tal cual (ya traducidas por el backend), como mucho 2,
+# y nunca las que hablan de la unidad (dormitorios, baños, piso), de una dirección, de códigos o del wifi.
+ED_CUE_EDIF = {
+  'es': r'^(el |este |un )?(edificio|complejo|barrio privado)\b.*\b(suma|cuenta|tiene|ofrece|incluye|con|dispone)\b|\bbarrio privado\b|\bseguridad 24',
+  'pt': r'^(o |este |um )?(edif[ií]cio|pr[eé]dio|condom[ií]nio)\b.*\b(conta|tem|oferece|inclui|com|disp[õo]e|soma)\b|\bcondom[ií]nio fechado\b|\bseguran[çc]a 24',
+  'en': r'^(the |this |a )?([\w\'-]+ ){0,3}(building|complex|tower|gated community)\b.*\b(offers|adds|has|features|includes|with|boasts)\b|\bgated community\b|\b24-hour security\b',
+}
+ED_CUE_DIST = {
+  'es': r'\b\d+\s*(minutos?|cuadras?|metros|m)\b.*\b(a pie|de la playa|de la mansa|de la brava|playa|shopping|centro|gorlero|puerto)\b|\b(a pasos|frente) (de|a) la playa\b',
+  'pt': r'\b\d+\s*(minutos?|quadras?|metros|m)\b.*\b(a p[ée]|da praia|praia|shopping|centro|porto)\b|\ba poucos passos da praia\b',
+  'en': r'\b\d+[- ]?(minutes?|minute|blocks?|meters|metres|m)\b.*\b(walk|beach|shopping|downtown|port|from la)\b|\bsteps from the beach\b',
+}
+ED_NO = (r'dormitori|habitaci|suite|baño|banheir|quarto|bedroom|bathroom|hu[ée]sped|h[óo]spede|guest|personas|pessoas|people|'
+         r'\bpiso\b|\bandar\b|\bfloor\b|planta baja|t[ée]rreo|ground-floor|unidad|unidade|\bunit\b|apartamento|departamento|apartment|'
+         r'wi-?fi|c[óo]digo|code|clave|contrase|senha|password|llave|chave|\bkey\b|'
+         r'\b(bvar|av|avda|avenida|calle|rua|street|ruta|rota|road|esquina|corner)\b|tenés|you\'ll find|voc[êe] encontra|'
+         r'ideal para|perfect for|perfeito para|fiesta|festa|part(y|ies)|'
+         r'[áa]tico|cobertura|penthouse|d[úu]plex|duplex|m²|\bm2\b|despert|acordar|wake up|desayun|caf[ée] da manh|breakfast|'
+         r'\btu |\btus |\bseu |\bsua |\byour |balc[óo]n|varanda|balcony|terraza|terra[çc]o|terrace|jard[ií]n|jardim|garden|oasis|o[áa]sis')
+ED_ABREV = r'\b(Bvar|Av|Avda|Dr|Sr|Sra|St|Pte|Gral|aprox|approx|Nº|No)\.'
+# "mirador en el piso 24" es del edificio, pero el número de piso no va: se saca la mención antes de mirar la frase.
+ED_PISO_RX = r',?\s*(en el piso \d+|no \d+[ºo°]? andar|on the \d+(st|nd|rd|th) floor)'
+
+
+def ed_frases(lang, p, p_es):
+  r = str(p.get('resumen') or '')
+  if not r: return []
+  if lang != 'es' and r.strip() == str((p_es or {}).get('resumen') or '').strip(): return []   # todavía sin traducir: nada en español
+  r = re.split(r'🔹|\n', r)[0]
+  r = re.sub(ED_ABREV, lambda m: m.group(0).replace('.', '․'), r)
+  frases = re.split(r'(?<=[.!?])\s+', re.sub(r'\s+', ' ', r).strip())
+  out, vistas = [], set()
+  for f in frases:
+    f = f.replace('․', '.').strip()
+    if not re.search(r'[.!?]$', f) or len(f) < 25 or len(f) > 260: continue   # la última puede venir cortada
+    f2 = re.sub(ED_PISO_RX, '', f, flags=re.I)
+    if re.search(ED_NO, f2, re.I): continue
+    edif = re.search(ED_CUE_EDIF[lang], f2, re.I)
+    if not (edif or re.search(ED_CUE_DIST[lang], f2, re.I)): continue
+    k = re.sub(r'\W', '', f2.lower())
+    if k in vistas: continue
+    vistas.add(k); out.append(('edif' if edif else 'dist', f2))
+    if len(out) >= 2: break
+  return out
+
+
 def ed_parrafo(lang, p, p_es, e):
   E = ED_TX[lang]
   tipo = TX[lang]['tipo'].get(p.get('tipo') or 'apartamento', TX[lang]['tipo']['apartamento'])
   clave = 'torre' if _ed_es_torre(e) else e['tipo']
   t = E['intro'][clave].format(tipo=tipo, n=e['nombre'], lugar=en_barrio(lang, p))
+  frases = ed_frases(lang, p, p_es)
   fs = [E['f'][k] for k in ed_feats(p_es, e)]
-  if fs: t += ' ' + E['com'].format(l=ed_lista(lang, fs))
+  # Si el anuncio ya cuenta qué tiene el edificio, esa frase reemplaza a la lista de comodidades (no se repite).
+  if fs and not any(tp == 'edif' for tp, _ in frases): t += ' ' + E['com'].format(l=ed_lista(lang, fs))
+  for _, f in frases: t += ' ' + f[0].upper() + f[1:]
   return t[0].upper() + t[1:]
 
 
