@@ -137,7 +137,7 @@ def head_seo(lang, titulo, desc, url, imagen, alt_urls, tipo_og='website', jsonl
   return '\n'.join(h)
 
 
-def armar(tpl, lang, base_path, seo, cuerpo_pre=None, slug='', estado=''):
+def armar(tpl, lang, base_path, seo, cuerpo_pre=None, slug='', estado='', edif_html=''):
   out = I18N.traducir(tpl, lang)
   out = re.sub(r'<html lang="[A-Za-z-]+"', '<html lang="' + {'es': 'es', 'pt': 'pt-BR', 'en': 'en'}[lang] + '"', out, count=1)
   # Links entre idiomas que dejan los pares de tools/i18n_reservas.py.
@@ -152,6 +152,7 @@ def armar(tpl, lang, base_path, seo, cuerpo_pre=None, slug='', estado=''):
   out = out.replace('__SLUG__', esc(slug)).replace('__ESTADO__', esc(estado))
   if cuerpo_pre is not None:
     out = out.replace('<!--PRE-->', cuerpo_pre)
+  out = out.replace('<!--EDIF-->', edif_html)
   # Las rutas fijas a la carpeta vieja que hayan quedado en la plantilla.
   out = out.replace('/reservasnueva/', base_path)
   return out
@@ -178,10 +179,143 @@ def en_barrio(lang, p):
   return LUGAR_TX.get(lang, {}).get(b) or (TX[lang]['en'] + ' ' + b)
 
 
-def descripcion(lang, p):
+# ── «El edificio» en cada ficha (pedido de Felipe, dic-2026): que Google nos encuentre al buscar por nombre de edificio
+# ("alquiler Icon Brava", "Ocean Drive", "Tiburón Terrazas") sin páginas aparte por edificio.
+# Nombre: tools/edificios.json (curado desde nombre_edificio de la Base) y, si el backend lo expone, el campo 'edificio'
+# de /web/seo. Comodidades: solo las que la propiedad declara (amenities en español del backend). Nunca piso, unidad ni dirección.
+try:
+  EDIFICIOS = {k: v for k, v in json.load(open(os.path.join(RAIZ, 'tools', 'edificios.json'), encoding='utf-8')).items() if not k.startswith('_')}
+except Exception as e:
+  print('No se pudo leer tools/edificios.json (%s): las fichas salen sin la sección del edificio' % e)
+  EDIFICIOS = {}
+
+ED_TX = {
+  'es': {'eye': {'edificio': 'El edificio', 'casa': 'La casa', 'casas': 'Las casas', 'chacra': 'La chacra', 'complejo': 'El complejo'},
+         'pref': 'Edificio {n}',
+         'intro': {'edificio': '{tipo} en el edificio {n}, {lugar}.', 'torre': '{tipo} en {n}, {lugar}.',
+                   'casa': '{n}, {lugar}.', 'casas': '{n}, {lugar}.', 'chacra': '{n}, {lugar}.', 'complejo': '{tipo} en {n}, {lugar}.'},
+         'com': 'Comodidades: {l}.', 'y': ' y ',
+         'otras': {'edificio': 'Otras propiedades en este edificio', 'complejo': 'Otras propiedades en este complejo'},
+         'desc': {'edificio': '{tipo} en el edificio {n}', 'torre': '{tipo} en {n}'},
+         'f': {'piscina': 'piscina', 'gimnasio': 'gimnasio', 'sauna': 'sauna', 'jacuzzi': 'jacuzzi', 'personal': 'personal en el edificio',
+               'ascensor': 'ascensor', 'estacionamiento': 'estacionamiento', 'parrillero': 'parrillero',
+               'frente_mar': 'frente al mar', 'acceso_playa': 'acceso a la playa', 'cerca_playa': 'cerca de la playa'}},
+  'pt': {'eye': {'edificio': 'O edifício', 'casa': 'A casa', 'casas': 'As casas', 'chacra': 'A chácara', 'complejo': 'O condomínio'},
+         'pref': 'Edifício {n}',
+         'intro': {'edificio': '{tipo} no edifício {n}, {lugar}.', 'torre': '{tipo} na {n}, {lugar}.',
+                   'casa': '{n}, {lugar}.', 'casas': '{n}, {lugar}.', 'chacra': '{n}, {lugar}.', 'complejo': '{tipo} no {n}, {lugar}.'},
+         'com': 'Comodidades: {l}.', 'y': ' e ',
+         'otras': {'edificio': 'Outras propriedades neste edifício', 'complejo': 'Outras propriedades neste condomínio'},
+         'desc': {'edificio': '{tipo} no edifício {n}', 'torre': '{tipo} na {n}'},
+         'f': {'piscina': 'piscina', 'gimnasio': 'academia', 'sauna': 'sauna', 'jacuzzi': 'jacuzzi', 'personal': 'equipe no edifício',
+               'ascensor': 'elevador', 'estacionamiento': 'estacionamento', 'parrillero': 'churrasqueira',
+               'frente_mar': 'frente ao mar', 'acceso_playa': 'acesso à praia', 'cerca_playa': 'perto da praia'}},
+  'en': {'eye': {'edificio': 'The building', 'casa': 'The house', 'casas': 'The houses', 'chacra': 'The country house', 'complejo': 'The complex'},
+         'pref': '{n} building',
+         'intro': {'edificio': '{tipo} in the {n} building, {lugar}.', 'torre': '{tipo} in {n}, {lugar}.',
+                   'casa': '{n}, {lugar}.', 'casas': '{n}, {lugar}.', 'chacra': '{n}, {lugar}.', 'complejo': '{tipo} in {n}, {lugar}.'},
+         'com': 'Amenities: {l}.', 'y': ' and ',
+         'otras': {'edificio': 'Other properties in this building', 'complejo': 'Other properties in this complex'},
+         'desc': {'edificio': '{tipo} in the {n} building', 'torre': '{tipo} in {n}'},
+         'f': {'piscina': 'pool', 'gimnasio': 'gym', 'sauna': 'sauna', 'jacuzzi': 'hot tub', 'personal': 'building staff',
+               'ascensor': 'elevator', 'estacionamiento': 'parking', 'parrillero': 'barbecue',
+               'frente_mar': 'beachfront', 'acceso_playa': 'beach access', 'cerca_playa': 'near the beach'}},
+}
+# Comodidades reconocibles en las amenities (en español) que declara la propiedad. El orden es el de la frase.
+ED_FEATS = [
+  ('piscina', r'piscina|pileta'),
+  ('gimnasio', r'gimnasio'),
+  ('sauna', r'sauna'),
+  ('jacuzzi', r'jacuzzi|^tina\b'),
+  ('personal', r'personal del edificio|portero|porter[ií]a|recepci[oó]n|seguridad 24'),
+  ('ascensor', r'ascensor'),
+  ('estacionamiento', r'^estacionamiento(?!.*(calle|fuera de))|cochera|garaje'),
+  ('parrillero', r'parrill(a|ero)(?!da)|barbacoa'),
+]
+SOLO_EDIFICIO = {'personal', 'ascensor'}   # en una casa no tienen sentido
+
+
+def edificio_de(p):
+  """{'nombre', 'tipo'} o None. Primero lo curado (tools/edificios.json); si no, el campo 'edificio' del backend."""
+  e = EDIFICIOS.get(p.get('slug') or '')
+  if isinstance(e, dict) and str(e.get('nombre') or '').strip():
+    return {'nombre': str(e['nombre']).strip()[:80], 'tipo': e.get('tipo') if e.get('tipo') in ED_TX['es']['eye'] else 'edificio'}
+  raw = re.sub(r'\s*\([^)]*\)\s*$', '', str(p.get('edificio') or '')).strip()
+  if not raw: return None
+  m = re.match(r'(?i)edificio\s+(.+)', raw)
+  if m: return {'nombre': m.group(1).strip()[:80], 'tipo': 'edificio'}
+  if re.match(r'(?i)casas\s', raw): return {'nombre': raw[:80], 'tipo': 'casas'}
+  if re.match(r'(?i)(casa|villa)\s', raw): return {'nombre': raw[:80], 'tipo': 'casa'}
+  if re.match(r'(?i)chacra\s', raw): return {'nombre': raw[:80], 'tipo': 'chacra'}
+  if re.match(r'(?i)apartamento\s', raw): return None   # "Apartamento X" no es el nombre de un edificio
+  return {'nombre': raw[:80], 'tipo': 'casa' if p.get('tipo') == 'casa' else 'edificio'}
+
+
+def _ed_es_torre(e):
+  return e['tipo'] == 'edificio' and re.match(r'(?i)torre\s', e['nombre']) is not None
+
+
+def ed_h2(lang, e):
+  """Encabezado con el nombre tal como se busca: 'Edificio Icon Brava' / 'Edifício Icon Brava' / 'Icon Brava building'."""
+  if e['tipo'] == 'edificio' and not _ed_es_torre(e):
+    return ED_TX[lang]['pref'].format(n=e['nombre'])
+  return e['nombre']
+
+
+def ed_feats(p_es, e):
+  am = [str(a).strip().lower() for a in ((p_es or {}).get('amenities') or []) if isinstance(a, str)]
+  out = []
+  for k, rx in ED_FEATS:
+    if e['tipo'] != 'edificio' and k in SOLO_EDIFICIO: continue
+    if any(re.search(rx, a) for a in am): out.append(k)
+  if any(a.startswith('frente al mar') or 'frente a la playa' in a for a in am): out.append('frente_mar')
+  elif any(re.search(r'acceso (compartido )?a la playa', a) for a in am): out.append('acceso_playa')
+  elif any(a.startswith('cerca de la playa') for a in am): out.append('cerca_playa')
+  return out
+
+
+def ed_lista(lang, xs):
+  if len(xs) <= 1: return ''.join(xs)
+  return ', '.join(xs[:-1]) + ED_TX[lang]['y'] + xs[-1]
+
+
+def ed_parrafo(lang, p, p_es, e):
+  E = ED_TX[lang]
+  tipo = TX[lang]['tipo'].get(p.get('tipo') or 'apartamento', TX[lang]['tipo']['apartamento'])
+  clave = 'torre' if _ed_es_torre(e) else e['tipo']
+  t = E['intro'][clave].format(tipo=tipo, n=e['nombre'], lugar=en_barrio(lang, p))
+  fs = [E['f'][k] for k in ed_feats(p_es, e)]
+  if fs: t += ' ' + E['com'].format(l=ed_lista(lang, fs))
+  return t[0].upper() + t[1:]
+
+
+def ed_seccion(lang, p, p_es, e, hermanas):
+  """HTML de la sección (va igual en el contenido para buscadores y en la página que arma la app)."""
+  E = ED_TX[lang]
+  h = ('<div class="sec sec-edif" id="secEdif"><div class="eyebrow">' + esc(E['eye'][e['tipo']]) + '</div>'
+       '<h2>' + esc(ed_h2(lang, e)) + '</h2><p class="desc">' + esc(ed_parrafo(lang, p, p_es, e)) + '</p>')
+  if hermanas and e['tipo'] in E['otras']:
+    h += ('<h3>' + esc(E['otras'][e['tipo']]) + '</h3><ul class="edif-otras">'
+          + ''.join('<li><a href="/' + DIRS[lang] + '/' + esc(q['slug']) + '/">' + esc(q.get('titulo')) + '</a></li>' for q in hermanas[:8]) + '</ul>')
+  return h + '</div>'
+
+
+def ed_jsonld(e):
+  """Dónde está la propiedad (schema.org containedInPlace) o, en una casa, su nombre propio."""
+  if e['tipo'] == 'edificio':
+    return {'containedInPlace': {'@type': 'ApartmentComplex', 'name': ed_h2('es', e) if not _ed_es_torre(e) else e['nombre']}}
+  if e['tipo'] == 'complejo':
+    return {'containedInPlace': {'@type': 'GatedResidenceCommunity', 'name': e['nombre']}}
+  return {'alternateName': e['nombre']}
+
+
+def descripcion(lang, p, e=None):
   t = TX[lang]
   tipo = t['tipo'].get(p.get('tipo') or 'apartamento', t['tipo']['apartamento'])
-  partes = [tipo + ' ' + en_barrio(lang, p)]
+  if e and e['tipo'] in ('edificio',):
+    partes = [ED_TX[lang]['desc']['torre' if _ed_es_torre(e) else 'edificio'].format(tipo=tipo, n=e['nombre']) + ', ' + en_barrio(lang, p)]
+  else:
+    partes = [tipo + ' ' + en_barrio(lang, p)]
   if p.get('dormitorios'): partes.append('%s %s' % (p['dormitorios'], t['dorm'][0 if p['dormitorios'] == 1 else 1]))
   if p.get('huespedes'): partes.append(t['hues'].format(n=p['huespedes']))
   base = ', '.join(partes) + '. '
@@ -192,7 +326,7 @@ def descripcion(lang, p):
   return d[:320]
 
 
-def jsonld_ficha(lang, p, url, desc):
+def jsonld_ficha(lang, p, url, desc, e=None):
   fotos = [f for f in (p.get('fotos') or []) if isinstance(f, str) and f.startswith('https://')][:8]
   ld = {'@context': 'https://schema.org', '@type': 'VacationRental', 'name': p.get('titulo'), 'url': url, 'description': desc,
         'inLanguage': lang, 'identifier': p.get('slug'),
@@ -209,6 +343,7 @@ def jsonld_ficha(lang, p, url, desc):
   am = [a for a in (p.get('amenities') or []) if isinstance(a, str)][:25]
   if am: acc['amenityFeature'] = [{'@type': 'LocationFeatureSpecification', 'name': a, 'value': True} for a in am]
   ld['containsPlace'] = acc
+  if e: ld.update(ed_jsonld(e))
   if p.get('checkin'): ld['checkinTime'] = p['checkin']
   if p.get('checkout'): ld['checkoutTime'] = p['checkout']
   bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
@@ -218,7 +353,7 @@ def jsonld_ficha(lang, p, url, desc):
   return [ld, bc]
 
 
-def pre_ficha(lang, p, desc):
+def pre_ficha(lang, p, desc, edif=''):
   """Contenido visible para buscadores dentro de la página (la app lo reemplaza al cargar)."""
   t = TX[lang]
   am = [a for a in (p.get('amenities') or []) if isinstance(a, str)][:20]
@@ -227,6 +362,7 @@ def pre_ficha(lang, p, desc):
           + ('<img src="' + esc(foto) + '" alt="' + esc(p.get('titulo')) + '" width="600" style="max-width:100%;height:auto;margin:14px 0" />' if foto else '')
           + '<p style="margin-top:10px">' + esc(desc) + '</p>'
           + ('<h2 style="font-size:1.2rem;margin-top:14px">' + t['comodidades'] + '</h2><ul>' + ''.join('<li>' + esc(a) + '</li>' for a in am) + '</ul>' if am else '')
+          + edif
           + '<p style="margin-top:10px">' + t['cargando'] + '</p></div>')
 
 
@@ -265,15 +401,24 @@ def main():
     if PUBLICADA and lang == 'es':
       escribir('reservas.html', html_lista)
     sitemap.append((url_lista(lang), alt, 'daily', '0.9'))
+    es_por_slug = {q.get('slug'): q for q in props_es}
+    ed_por_slug = {q.get('slug'): edificio_de(es_por_slug.get(q.get('slug')) or q) for q in props}
     for p in props:
       slug = p.get('slug') or ''
       if not re.fullmatch(r'[a-z0-9-]{1,60}', slug): continue
       url = url_ficha(lang, slug)
-      desc = descripcion(lang, p)
+      e = ed_por_slug.get(slug)
+      edif = ''
+      if e:
+        clave = (e['tipo'], re.sub(r'[^a-z0-9]', '', e['nombre'].lower()))
+        hermanas = [q for q in props if q is not p and re.fullmatch(r'[a-z0-9-]{1,60}', q.get('slug') or '') and ed_por_slug.get(q.get('slug'))
+                    and (ed_por_slug[q['slug']]['tipo'], re.sub(r'[^a-z0-9]', '', ed_por_slug[q['slug']]['nombre'].lower())) == clave]
+        edif = ed_seccion(lang, p, es_por_slug.get(slug) or p, e, hermanas)
+      desc = descripcion(lang, p, e)
       titulo = (p.get('titulo') or 'Premium Host Punta') + t['tit_sufijo'].format(lugar=en_barrio(lang, p))
       alt = {lg: url_ficha(lg, slug) for lg in LANGS}
-      seo = head_seo(lang, titulo, desc, url, (p.get('fotos') or [IMG_DEF])[0], alt, 'website', jsonld_ficha(lang, p, url, desc))
-      escribir(DIRS[lang] + '/' + slug + '/index.html', armar(tpl_ficha, lang, base_path, seo, pre_ficha(lang, p, desc), slug, 'publicada'))
+      seo = head_seo(lang, titulo, desc, url, (p.get('fotos') or [IMG_DEF])[0], alt, 'website', jsonld_ficha(lang, p, url, desc, e))
+      escribir(DIRS[lang] + '/' + slug + '/index.html', armar(tpl_ficha, lang, base_path, seo, pre_ficha(lang, p, desc, edif), slug, 'publicada', edif))
       sitemap.append((url, alt, 'weekly', '0.8', (p.get('fotos') or [])[:5], p.get('titulo')))
     for slug in (d.get('retiradas') or []):
       if not re.fullmatch(r'[a-z0-9-]{1,60}', slug or ''): continue
