@@ -54,5 +54,8 @@
   "tapialito": {"nombre": "Casa Tapialito", "tipo": "casa"},
   "la-tuna-y-el-higo": {"nombre": "Casas La Tuna y El Higo", "tipo": "casas"},
   "montecito": {"nombre": "Chacra Montecito", "tipo": "chacra"},
-  "design-village-k9": {"nombre": "Design Village", "tipo": "complejo"}
+  "design-village-k9": {"nombre": "Design Village", "tipo": "complejo"},
+  "las-grutas-village-7": {"nombre": "Las Grutas Village", "tipo": "complejo"},
+  "eclipse": {"nombre": "La Residence", "tipo": "complejo"},
+  "el-quijote-102": {"nombre": "El Quijote", "tipo": "complejo"}
 }
