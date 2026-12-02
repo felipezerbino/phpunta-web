@@ -113,7 +113,16 @@ lo mandan una vez a `POST /web/campana-visita` (no si el navegador tiene la sesi
   (solicitud enviada); `Contact` (cualquier clic a WhatsApp). `Purchase` lo manda la página de pagos
   (`phpunta-comunicaciones/pagos/`, v1.17) solo para cobros web pagados.
 - **Regla: todo evento nuevo de Analytics (`gaEv`) en la central lleva su par de Meta (`fbEv`) si corresponde a un paso del embudo.**
-- El sitio institucional (index, contacto, etc.) todavía no tiene el píxel.
+- **Sitio institucional (2-dic-2026):** las 46 páginas estáticas (raíz, `en/`, `pt/`, incluida la 404) llevan el MISMO bloque
+  de GA4 y el MISMO bloque `META PIXEL` de la central (copiados de `reservas/_lista.html`): con la sesión del equipo no se
+  cargan ni Meta ni GA. Más `fbEvC()` (= `fbq('trackCustom')`, segura como `fbEv`). Eventos: `PageView`; `Contact` en todo clic
+  a WhatsApp (en el mismo listener que `click_whatsapp` de GA); `Lead` cuando enviar.php contesta `ok` en los formularios de
+  contacto (`content_category: contacto`) y de propietarios (`propietarios`); en las páginas de propietarios
+  (`propietarios.html`, `en/owners.html`, `pt/proprietarios.html`) el evento personalizado `PropietarioInteres` con `accion`
+  whatsapp / email / formulario / agenda al tocar esos botones, y `formulario_enviado` al enviar bien (para públicos de
+  propietarios). `tools/generar-guia.py` y `tools/generar-legales.py` copian el `<head>` del molde, así que heredan los bloques
+  solos. **Regla: una página institucional nueva copia el `<head>` de una existente (con los dos bloques); si cambia el bloque
+  de la central, cambiarlo también en las 46.**
 
 ## Guía de Punta del Este (17-nov-2026)
 - Páginas de respuestas para buscadores e IA (ES/PT/EN): `guia-punta-del-este.html` (portada), `guia-zonas-punta-del-este.html`,
