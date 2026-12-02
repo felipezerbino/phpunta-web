@@ -1,0 +1,503 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap');
+#dash-root { --dash-gutter: 0 }
+.ph {
+  /* Tablero de lectura en el teléfono: una columna, tarjetas blancas sobre crema; navy y dorado solo de acento */
+  --ph-bg: #faf7f0; --ph-card: #ffffff; --ph-fg: #18202c; --ph-muted: #5d6573; --ph-line: #e7e0cf;
+  --ph-navy: #0d1b2a; --ph-gold: #c9a84c; --ph-gold-d: #8a6d1f; --ph-ok: #24724a; --ph-bad: #b23b2a;
+  --ph-s1: #2f5b9a; --ph-s2: #b8862b; --ph-s3: #2a9478; --ph-grid: #ece6d8;
+  color-scheme: light;
+  background: var(--ph-bg); color: var(--ph-fg);
+  font-family: "DM Sans", var(--font-anthropic-sans, system-ui), system-ui, sans-serif; font-size: 15px; line-height: 1.45;
+  padding: 20px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px));
+  display: grid; gap: 28px; max-width: 1100px; margin: 0 auto;
+}
+.ph h1 { font-size: 26px; line-height: 1.15; margin: 0; color: var(--ph-navy); font-weight: 700; letter-spacing: -.01em; text-wrap: balance }
+.ph h2 { font-size: 19px; margin: 0; color: var(--ph-navy); font-weight: 700; display: flex; align-items: center; gap: 8px }
+.ph h2::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--ph-gold); flex: none }
+.ph h3 { font-size: 14px; margin: 0 0 8px; color: var(--ph-fg); font-weight: 700 }
+.ph p { margin: 0 }
+.ph-sub { color: var(--ph-muted); margin-top: 6px }
+.ph-sec { display: grid; gap: 14px; min-width: 0 }
+.ph-note { color: var(--ph-muted); font-size: 13px }
+.ph-card { background: var(--ph-card); border: 1px solid var(--ph-line); border-radius: 12px; padding: 14px; min-width: 0 }
+.ph-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+@media (min-width: 760px) { .ph-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+.ph-kpi { display: grid; gap: 4px; align-content: start }
+.ph-kpi .lbl { font-size: 12.5px; color: var(--ph-muted); line-height: 1.25 }
+.ph-kpi .val { font-size: 26px; font-weight: 700; color: var(--ph-navy); font-variant-numeric: tabular-nums; line-height: 1.1 }
+.ph-kpi .chg { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums }
+.ph-kpi .nota { font-size: 12px; color: var(--ph-muted); line-height: 1.3 }
+.up-good, .down-good { color: var(--ph-ok) } .up-bad, .down-bad { color: var(--ph-bad) } .neutral { color: var(--ph-muted) }
+.ph-lect { display: grid; gap: 10px }
+@media (min-width: 760px) { .ph-lect { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+.ph-lect .ph-card { border-left: 3px solid var(--ph-gold) }
+.ph-lect .tema { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ph-gold-d); font-weight: 700; margin-bottom: 4px }
+.ph-two { display: grid; gap: 12px }
+@media (min-width: 760px) { .ph-two { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.ph-chart { position: relative; min-height: 190px }
+.ph-chart svg { display: block; width: 100%; overflow: visible }
+.ph-chart text { fill: var(--ph-muted); font-size: 11px; font-family: inherit }
+.ph-chart .vlab { fill: var(--ph-fg); font-weight: 600 }
+.ph-tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--ph-line); border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(13,27,42,.12); padding: 7px 9px; font-size: 12.5px; color: var(--ph-fg); white-space: nowrap; z-index: 3 }
+.ph-tip b { display: block; margin-bottom: 2px }
+.ph-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--ph-muted); margin-bottom: 6px }
+.ph-legend span { display: inline-flex; align-items: center; gap: 6px }
+.ph-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block }
+.ph-bars { display: grid; gap: 8px }
+.ph-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; font-size: 13.5px }
+.ph-bar .t { min-width: 0; overflow-wrap: anywhere }
+.ph-bar .v { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right }
+.ph-bar .track { grid-column: 1 / -1; height: 8px; background: var(--ph-grid); border-radius: 4px; overflow: hidden }
+.ph-bar .fill { height: 100%; background: var(--ph-s1); border-radius: 4px }
+.ph-bar .n { grid-column: 1 / -1; font-size: 12px; color: var(--ph-muted) }
+.ph-tw { overflow-x: auto; -webkit-overflow-scrolling: touch }
+.ph table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums }
+.ph th { text-align: left; font-size: 12px; color: var(--ph-muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--ph-line); white-space: nowrap }
+.ph td { padding: 8px; border-bottom: 1px solid var(--ph-grid); vertical-align: top }
+.ph td.r, .ph th.r { text-align: right; white-space: nowrap }
+.ph td .sm { display: block; font-size: 12px; color: var(--ph-muted) }
+.ph-pill { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: #eef2f8; color: var(--ph-s1); white-space: nowrap }
+.ph-pill.paus { background: #f2efe8; color: var(--ph-muted) }
+.ph-pill.web { background: #e9f4f0; color: #1d6b57 }
+.ph a { color: var(--ph-s1) }
+.ph-posts { display: grid; gap: 10px }
+.ph-post { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding-bottom: 10px; border-bottom: 1px solid var(--ph-grid) }
+.ph-post:last-child { border-bottom: 0; padding-bottom: 0 }
+.ph-post .txt { min-width: 0; overflow-wrap: anywhere }
+.ph-post .meta { font-size: 12px; color: var(--ph-muted) }
+.ph-post .nums { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap }
+.ph-alert { background: #fbf1e6; border: 1px solid #ecd2ad; border-radius: 10px; padding: 10px 12px; font-size: 13.5px }
+.ph details { background: var(--ph-card); border: 1px solid var(--ph-line); border-radius: 12px; padding: 12px 14px }
+.ph summary { cursor: pointer; font-weight: 600; color: var(--ph-navy) }
+.ph details ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px }
+.ph-stat3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+@media (min-width: 760px) { .ph-stat3 { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+.ph-stat3 .k { font-size: 12px; color: var(--ph-muted) } .ph-stat3 .v { font-size: 20px; font-weight: 700; color: var(--ph-navy); font-variant-numeric: tabular-nums }
+</style>
+
+<div class="ph" id="tablero">
+  <header id="cabecera">
+    <h1>Tablero de canales</h1>
+    <p class="ph-sub">Semana del <b data-draw="rango-ini" data-source="info" data-field="desde" data-row="0">—</b> al <b data-draw="rango-fin" data-source="info" data-field="hasta" data-row="0">—</b>, comparada con los 7 días anteriores. Montos en pesos uruguayos.</p>
+  </header>
+
+  <section class="ph-sec" id="resumen" aria-label="Números de la semana">
+    <div class="ph-kpis">
+      <div class="ph-card ph-kpi" id="kpi-gasto"><span class="lbl">Gasto en anuncios</span><span class="val" data-draw="kpi" data-k="gasto" data-p="actual" data-source="kpis" data-field="actual" data-where="id=gasto" data-fetchpriority="high">—</span><span class="chg" data-draw="kpi" data-k="gasto" data-p="cambio" data-source="kpis" data-field="cambio_pct" data-where="id=gasto">—</span><span class="nota" data-draw="kpi" data-k="gasto" data-p="nota"></span></div>
+      <div class="ph-card ph-kpi" id="kpi-conv"><span class="lbl">Conversaciones de WhatsApp desde anuncios</span><span class="val" data-draw="kpi" data-k="conv" data-p="actual" data-source="kpis" data-field="actual" data-where="id=conv">—</span><span class="chg" data-draw="kpi" data-k="conv" data-p="cambio" data-source="kpis" data-field="cambio_pct" data-where="id=conv">—</span><span class="nota" data-draw="kpi" data-k="conv" data-p="nota"></span></div>
+      <div class="ph-card ph-kpi" id="kpi-costo"><span class="lbl">Costo por conversación</span><span class="val" data-draw="kpi" data-k="costo" data-p="actual" data-source="kpis" data-field="actual" data-where="id=costo">—</span><span class="chg" data-draw="kpi" data-k="costo" data-p="cambio" data-source="kpis" data-field="cambio_pct" data-where="id=costo">—</span><span class="nota" data-draw="kpi" data-k="costo" data-p="nota"></span></div>
+      <div class="ph-card ph-kpi" id="kpi-visitas"><span class="lbl">Personas en phpunta.uy</span><span class="val" data-draw="kpi" data-k="visitas" data-p="actual" data-source="kpis" data-field="actual" data-where="id=visitas">—</span><span class="chg" data-draw="kpi" data-k="visitas" data-p="cambio" data-source="kpis" data-field="cambio_pct" data-where="id=visitas">—</span><span class="nota" data-draw="kpi" data-k="visitas" data-p="nota"></span></div>
+      <div class="ph-card ph-kpi" id="kpi-web"><span class="lbl">Reservas y solicitudes web</span><span class="val" data-draw="kpi" data-k="web" data-p="actual" data-source="kpis" data-field="actual" data-where="id=web">—</span><span class="chg" data-draw="kpi" data-k="web" data-p="cambio" data-source="kpis" data-field="cambio_pct" data-where="id=web">—</span><span class="nota" data-draw="kpi" data-k="web" data-p="nota"></span></div>
+      <div class="ph-card ph-kpi" id="kpi-organico"><span class="lbl">Clics desde Google orgánico</span><span class="val" data-draw="kpi" data-k="organico" data-p="actual" data-source="kpis" data-field="actual" data-where="id=organico">—</span><span class="chg" data-draw="kpi" data-k="organico" data-p="cambio" data-source="kpis" data-field="cambio_pct" data-where="id=organico">—</span><span class="nota" data-draw="kpi" data-k="organico" data-p="nota"></span></div>
+    </div>
+  </section>
+
+  <section class="ph-sec" id="lecturas" aria-label="Qué pasó">
+    <h2>Qué pasó y qué conviene hacer</h2>
+    <div class="ph-lect">
+      <div class="ph-card" id="lectura-1"><div class="tema">Anuncios</div><p data-draw="lectura" data-n="1" data-source="lecturas" data-field="texto" data-where="n=1">—</p></div>
+      <div class="ph-card" id="lectura-2"><div class="tema">Central de reservas</div><p data-draw="lectura" data-n="2" data-source="lecturas" data-field="texto" data-where="n=2">—</p></div>
+      <div class="ph-card" id="lectura-3"><div class="tema">Google</div><p data-draw="lectura" data-n="3" data-source="lecturas" data-field="texto" data-where="n=3">—</p></div>
+    </div>
+  </section>
+
+  <section class="ph-sec" id="meta-ads">
+    <h2>Meta Ads</h2>
+    <div class="ph-two">
+      <div class="ph-card" id="meta-gasto-semanal"><h3>Gasto por semana, últimas 8</h3><div class="ph-chart" data-draw="col-gasto" data-source="meta_semanas"></div></div>
+      <div class="ph-card" id="meta-conv-semanal"><h3>Conversaciones de WhatsApp por semana</h3><div class="ph-chart" data-draw="col-conv" data-source="meta_semanas"></div></div>
+    </div>
+    <div class="ph-card" id="meta-campanas">
+      <h3>Campañas</h3>
+      <div class="ph-tw">
+        <table data-source="meta_campanas" data-row-key="campaign_id">
+          <thead><tr><th data-field="campana">Campaña</th><th class="r" data-field="gasto">Gasto</th><th class="r" data-field="alcance">Alcance</th><th class="r" data-field="clics_enlace">Clics</th><th class="r" data-field="ctr">CTR</th><th class="r" data-field="conv_wa">Conv. WA</th><th class="r" data-field="costo_conv">$U / conv.</th></tr></thead>
+          <tbody data-draw="t-campanas"></tbody>
+        </table>
+      </div>
+      <p class="ph-note">Gasto debajo: la semana anterior. Conv. WA: conversaciones de WhatsApp iniciadas, según Meta.</p>
+    </div>
+    <div class="ph-card" id="meta-embudo">
+      <h3>Embudo del píxel en la web (todas las campañas)</h3>
+      <div class="ph-bars" data-draw="bars-pixel" data-source="embudo_pixel"></div>
+    </div>
+  </section>
+
+  <section class="ph-sec" id="whatsapp">
+    <h2>WhatsApp desde anuncios</h2>
+    <p class="ph-note">Mensajes que llegaron con la marca de un anuncio, según el registro de WhatsApp. El registro guarda 7 días.</p>
+    <div class="ph-two">
+      <div class="ph-card" id="wa-por-dia"><h3>Personas por día</h3><div class="ph-chart" data-draw="col-wa" data-source="wa_dia"></div></div>
+      <div class="ph-card" id="wa-por-anuncio">
+        <h3>Por anuncio</h3>
+        <div class="ph-tw">
+          <table data-source="wa_anuncio" data-row-key="ad_id">
+            <thead><tr><th data-field="titulo">Anuncio</th><th class="r" data-field="numeros">Personas</th><th class="r" data-field="mensajes">Mensajes</th></tr></thead>
+            <tbody data-draw="t-wa"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ph-sec" id="redes">
+    <h2>Instagram y Facebook orgánico</h2>
+    <div class="ph-card" id="redes-metricas">
+      <div class="ph-tw">
+        <table data-source="social" data-row-key="red,metrica">
+          <thead><tr><th data-field="metrica">Métrica</th><th class="r" data-field="actual">Semana</th><th class="r" data-field="anterior">Anterior</th><th class="r" data-field="cambio_pct">Cambio</th></tr></thead>
+          <tbody data-draw="t-social"></tbody>
+        </table>
+      </div>
+      <p class="ph-note">El alcance incluye a quienes vieron los anuncios.</p>
+    </div>
+    <div class="ph-card" id="redes-posts">
+      <h3>Publicaciones de la semana</h3>
+      <div class="ph-posts" data-draw="posts" data-source="posts"></div>
+    </div>
+  </section>
+
+  <section class="ph-sec" id="central">
+    <h2>Central de reservas (GA4)</h2>
+    <div class="ph-two">
+      <div class="ph-card" id="ga4-embudo"><h3>Embudo de la central</h3><div class="ph-bars" data-draw="bars-ga4" data-source="ga4_embudo"></div></div>
+      <div class="ph-card" id="ga4-canales"><h3>Sesiones por canal</h3><div class="ph-bars" data-draw="bars-canales" data-source="ga4_canales"></div></div>
+    </div>
+    <div class="ph-two">
+      <div class="ph-card" id="ga4-otros">
+        <h3>Otros eventos</h3>
+        <div class="ph-tw">
+          <table data-source="ga4_otros" data-row-key="evento">
+            <thead><tr><th data-field="nombre">Evento</th><th class="r" data-field="valor">Semana</th></tr></thead>
+            <tbody data-draw="t-otros"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ph-card" id="ga4-fichas">
+        <h3>Fichas más vistas</h3>
+        <div class="ph-tw">
+          <table data-source="fichas" data-row-key="ficha">
+            <thead><tr><th data-field="ficha">Ficha</th><th class="r" data-field="vistas">Vistas</th><th class="r" data-field="personas">Personas</th></tr></thead>
+            <tbody data-draw="t-fichas"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="ph-card" id="ga4-diario"><h3>Personas por día en phpunta.uy</h3><div class="ph-chart" data-draw="col-ga4" data-source="ga4_dias"></div></div>
+  </section>
+
+  <section class="ph-sec" id="google">
+    <h2>Google</h2>
+    <div class="ph-card" id="gsc-totales">
+      <h3>Búsqueda orgánica (Search Console)</h3>
+      <div class="ph-stat3">
+        <div><div class="k">Clics</div><div class="v" data-draw="gsc" data-f="clics" data-source="gsc_totales" data-field="clics" data-row="0">—</div></div>
+        <div><div class="k">Impresiones</div><div class="v" data-draw="gsc" data-f="impresiones" data-source="gsc_totales" data-field="impresiones" data-row="0">—</div></div>
+        <div><div class="k">CTR</div><div class="v" data-draw="gsc" data-f="ctr" data-source="gsc_totales" data-field="ctr" data-row="0">—</div></div>
+        <div><div class="k">Posición media</div><div class="v" data-draw="gsc" data-f="posicion" data-source="gsc_totales" data-field="posicion" data-row="0">—</div></div>
+      </div>
+      <p class="ph-note">Días con datos: <span data-draw="gsc" data-f="dias" data-source="gsc_totales" data-field="dias" data-row="0">—</span> de 7. Último día publicado por Google: <span data-draw="gsc" data-f="ultimo_dia" data-source="gsc_totales" data-field="ultimo_dia" data-row="0">—</span>.</p>
+    </div>
+    <div class="ph-two">
+      <div class="ph-card" id="gsc-consultas">
+        <h3>Búsquedas con más impresiones</h3>
+        <div class="ph-tw">
+          <table data-source="gsc_consultas" data-row-key="query">
+            <thead><tr><th data-field="query">Búsqueda</th><th class="r" data-field="clicks">Clics</th><th class="r" data-field="impressions">Impr.</th><th class="r" data-field="position">Pos.</th></tr></thead>
+            <tbody data-draw="t-consultas"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ph-card" id="gsc-paginas">
+        <h3>Páginas con más impresiones</h3>
+        <div class="ph-tw">
+          <table data-source="gsc_paginas" data-row-key="page">
+            <thead><tr><th data-field="page">Página</th><th class="r" data-field="clicks">Clics</th><th class="r" data-field="impressions">Impr.</th><th class="r" data-field="position">Pos.</th></tr></thead>
+            <tbody data-draw="t-paginas"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="ph-card" id="google-ads">
+      <h3>Google Ads</h3>
+      <div class="ph-tw">
+        <table data-source="google_ads" data-row-key="campana">
+          <thead><tr><th data-field="campana">Campaña</th><th class="r" data-field="gasto">Gasto</th><th class="r" data-field="impresiones">Impr.</th><th class="r" data-field="clics">Clics</th><th class="r" data-field="cpc">CPC</th><th class="r" data-field="conversiones">Conv.</th></tr></thead>
+          <tbody data-draw="t-gads"></tbody>
+        </table>
+      </div>
+      <p class="ph-note">Últimas 4 semanas.</p>
+    </div>
+  </section>
+
+  <section class="ph-sec" id="reservas">
+    <h2>Reservas nuevas por semana</h2>
+    <div class="ph-card" id="reservas-semanal">
+      <div class="ph-legend"><span><i style="background:var(--ph-s1)"></i>Airbnb confirmadas</span><span><i style="background:var(--ph-s2)"></i>Directas confirmadas</span><span><i style="background:var(--ph-s3)"></i>Reservas y solicitudes web</span></div>
+      <div class="ph-chart" data-draw="col-reservas" data-source="reservas_semanas"></div>
+      <p class="ph-note">Por fecha de alta de la reserva. Las de la web todavía no están pagas: son pedidos.</p>
+    </div>
+  </section>
+
+  <details id="faltantes">
+    <summary>Lo que este tablero no muestra todavía</summary>
+    <ul data-draw="faltantes" data-source="faltantes"></ul>
+  </details>
+</div>
+
+<script>
+dash.loader('info', { description: 'Toma la sección "info" del archivo semanal.', fn: ({ answer }) => answer.info });
+dash.loader('kpis', { description: 'Toma la sección "kpis" del archivo semanal.', fn: ({ answer }) => answer.kpis });
+dash.loader('lecturas', { description: 'Toma la sección "lecturas" del archivo semanal.', fn: ({ answer }) => answer.lecturas });
+dash.loader('meta_campanas', { description: 'Toma la sección "meta_campanas" del archivo semanal.', fn: ({ answer }) => answer.meta_campanas });
+dash.loader('meta_semanas', { description: 'Toma la sección "meta_semanas" del archivo semanal.', fn: ({ answer }) => answer.meta_semanas });
+dash.loader('embudo_pixel', { description: 'Toma la sección "embudo_pixel" del archivo semanal.', fn: ({ answer }) => answer.embudo_pixel });
+dash.loader('wa_dia', { description: 'Toma la sección "wa_dia" del archivo semanal.', fn: ({ answer }) => answer.wa_dia });
+dash.loader('wa_anuncio', { description: 'Toma la sección "wa_anuncio" del archivo semanal.', fn: ({ answer }) => answer.wa_anuncio });
+dash.loader('social', { description: 'Toma la sección "social" del archivo semanal.', fn: ({ answer }) => answer.social });
+dash.loader('posts', { description: 'Toma la sección "posts" del archivo semanal.', fn: ({ answer }) => answer.posts });
+dash.loader('ga4_canales', { description: 'Toma la sección "ga4_canales" del archivo semanal.', fn: ({ answer }) => answer.ga4_canales });
+dash.loader('ga4_embudo', { description: 'Toma la sección "ga4_embudo" del archivo semanal.', fn: ({ answer }) => answer.ga4_embudo });
+dash.loader('ga4_otros', { description: 'Toma la sección "ga4_otros" del archivo semanal.', fn: ({ answer }) => answer.ga4_otros });
+dash.loader('ga4_dias', { description: 'Toma la sección "ga4_dias" del archivo semanal.', fn: ({ answer }) => answer.ga4_dias });
+dash.loader('fichas', { description: 'Toma la sección "fichas" del archivo semanal.', fn: ({ answer }) => answer.fichas });
+dash.loader('gsc_totales', { description: 'Toma la sección "gsc_totales" del archivo semanal.', fn: ({ answer }) => answer.gsc_totales });
+dash.loader('gsc_consultas', { description: 'Toma la sección "gsc_consultas" del archivo semanal.', fn: ({ answer }) => answer.gsc_consultas });
+dash.loader('gsc_paginas', { description: 'Toma la sección "gsc_paginas" del archivo semanal.', fn: ({ answer }) => answer.gsc_paginas });
+dash.loader('reservas_semanas', { description: 'Toma la sección "reservas_semanas" del archivo semanal.', fn: ({ answer }) => answer.reservas_semanas });
+dash.loader('google_ads', { description: 'Toma la sección "google_ads" del archivo semanal.', fn: ({ answer }) => answer.google_ads });
+dash.loader('faltantes', { description: 'Toma la sección "faltantes" del archivo semanal.', fn: ({ answer }) => answer.faltantes });
+</script>
+
+<script>
+(function () {
+  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['$U ', ''] });
+  const fInt = L.format(',.0f'), fDec = L.format(',.1f');
+  const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const P = {
+    n: (v) => v == null ? '—' : fInt(v),
+    uyu: (v) => v == null ? '—' : '$U ' + fInt(v),
+    pct: (v) => v == null ? '—' : fDec(v) + '%',
+    dec: (v) => v == null ? '—' : fDec(v),
+    dia: (s) => { if (!s) return '—'; const [y, m, d] = String(s).slice(0, 10).split('-').map(Number); return d + ' ' + MES[m - 1]; },
+  };
+  window.phFmt = P;
+  window.phRows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : null; };
+  window.phMsg = (el, id) => {
+    const st = dash.data(id).status;
+    el.replaceChildren();
+    const p = document.createElement('p'); p.className = 'ph-note';
+    p.textContent = st === 'error' ? 'No se pudieron cargar estos datos.' : (st === 'loading' ? 'Cargando…' : '—');
+    el.appendChild(p);
+  };
+  window.phTr = (tb, key, cells) => {
+    const tr = document.createElement('tr'); tr.dataset.key = key;
+    cells.forEach((c) => {
+      const td = document.createElement('td'); if (c.r) td.className = 'r';
+      if (c.pill) { const s = document.createElement('span'); s.className = 'ph-pill ' + (c.pillCls || ''); s.textContent = c.pill; td.appendChild(document.createTextNode(c.t || '')); if (c.t) td.appendChild(document.createElement('br')); td.appendChild(s); }
+      else if (c.href && /^https?:\/\//.test(c.href)) { const a = document.createElement('a'); a.href = c.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = c.t; td.appendChild(a); }
+      else td.textContent = c.t;
+      if (c.sm) { const s = document.createElement('span'); s.className = 'sm'; s.textContent = c.sm; td.appendChild(s); }
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  };
+  window.phEmptyRow = (tb, n, msg) => { tb.replaceChildren(); const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = n; td.className = 'ph-note'; td.textContent = msg; tr.appendChild(td); tb.appendChild(tr); };
+  window.phBars = (el, id, rows, label, val, fmt, note, color) => {
+    el.replaceChildren();
+    const max = d3.max(rows, (r) => +r[val] || 0) || 1;
+    rows.forEach((r, i) => {
+      const row = document.createElement('div'); row.className = 'ph-bar';
+      const t = document.createElement('span'); t.className = 't'; t.textContent = r[label];
+      const v = document.createElement('span'); v.className = 'v'; v.textContent = fmt(r[val]);
+      v.dataset.source = id; v.dataset.field = val; v.dataset.row = String(i);
+      const tr = document.createElement('div'); tr.className = 'track';
+      const f = document.createElement('div'); f.className = 'fill'; f.style.width = Math.max(1, (+r[val] || 0) / max * 100) + '%'; if (color) f.style.background = color;
+      tr.appendChild(f); row.append(t, v, tr);
+      const nt = note ? note(r, i) : '';
+      if (nt) { const n = document.createElement('span'); n.className = 'n'; n.textContent = nt; row.appendChild(n); }
+      el.appendChild(row);
+    });
+  };
+  // Columnas (simples o apiladas) con tooltip
+  window.phCols = (el, rows, opt) => {
+    el.replaceChildren();
+    const W = Math.max(260, el.clientWidth || 300), H = 190, m = { t: 18, r: 6, b: 24, l: 6 };
+    const series = opt.series;
+    const tot = (r) => d3.sum(series, (s) => +r[s.f] || 0);
+    const x = d3.scaleBand().domain(rows.map((r, i) => i)).range([m.l, W - m.r]).paddingInner(0.25).paddingOuter(0.05);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, tot) || 1]).nice(3).range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', opt.aria);
+    svg.append('g').selectAll('line').data(y.ticks(3)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).attr('stroke', 'var(--ph-grid)').attr('stroke-width', 1);
+    const g = svg.append('g');
+    rows.forEach((r, i) => {
+      let acc = 0;
+      series.forEach((s, si) => {
+        const v = +r[s.f] || 0; if (!v) return;
+        const y0 = y(acc), y1 = y(acc + v); acc += v;
+        const top = si === series.length - 1 || series.slice(si + 1).every((s2) => !(+r[s2.f]));
+        const h = Math.max(1, y0 - y1 - (si > 0 ? 0 : 0));
+        g.append('rect').attr('x', x(i)).attr('y', y1).attr('width', x.bandwidth()).attr('height', Math.max(1, h - (acc > v ? 2 : 0)))
+          .attr('rx', top ? 3 : 0).style('fill', s.color);
+      });
+    });
+    const step = rows.length > 8 ? 2 : 1;
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x', (d, i) => x(i) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle')
+      .text((d, i) => (i % step === 0 || i === rows.length - 1) ? P.dia(d[opt.x]) : '');
+    const li = rows.length - 1;
+    if (li >= 0) svg.append('text').attr('class', 'vlab').attr('x', x(li) + x.bandwidth() / 2).attr('y', y(tot(rows[li])) - 5).attr('text-anchor', 'middle').text(opt.fmt(tot(rows[li])));
+    svg.append('text').attr('x', m.l).attr('y', y(y.domain()[1]) - 5).text(opt.fmt(y.domain()[1]));
+    const tip = document.createElement('div'); tip.className = 'ph-tip'; tip.hidden = true; el.appendChild(tip);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (d, i) => x(i) - x.step() * x.paddingInner() / 2).attr('y', 0)
+      .attr('width', x.step()).attr('height', H).style('fill', 'transparent')
+      .on('pointerenter pointermove', function (ev, d) {
+        const i = rows.indexOf(d);
+        tip.replaceChildren();
+        const b = document.createElement('b'); b.textContent = (opt.tipTitle ? opt.tipTitle(d) : P.dia(d[opt.x])); tip.appendChild(b);
+        series.forEach((s) => { const l = document.createElement('div'); l.textContent = s.label + ': ' + opt.fmt(d[s.f]); tip.appendChild(l); });
+        tip.hidden = false;
+        const cx = x(i) + x.bandwidth() / 2, scale = el.clientWidth / W;
+        const tw = tip.offsetWidth;
+        tip.style.left = Math.min(Math.max(0, cx * scale - tw / 2), el.clientWidth - tw) + 'px';
+        tip.style.top = '0px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+  };
+})();
+</script>
+
+<script>
+(function () {
+  const P = window.phFmt;
+  dash.draw('rango-ini', (el) => { const r = phRows('info'); el.textContent = r && r[0] ? P.dia(r[0].desde) : '—'; });
+  dash.draw('rango-fin', (el) => { const r = phRows('info'); el.textContent = r && r[0] ? P.dia(r[0].hasta) : '—'; });
+
+  dash.draw('kpi', (el) => {
+    const rows = phRows('kpis');
+    const r = rows && rows.find((x) => x.id === el.dataset.k);
+    const part = el.dataset.p;
+    el.className = part === 'actual' ? 'val' : part === 'cambio' ? 'chg' : 'nota';
+    if (!r) { el.textContent = part === 'nota' ? '' : '—'; return; }
+    const fmt = r.formato === 'uyu' ? P.uyu : P.n;
+    if (part === 'actual') { el.textContent = fmt(r.actual); return; }
+    if (part === 'nota') { el.textContent = r.nota || ''; return; }
+    if (r.cambio_pct === 0) { el.textContent = 'igual que antes (' + fmt(r.anterior) + ')'; el.classList.add('neutral'); return; }
+    if (r.cambio_pct == null) {
+      el.textContent = r.anterior == null ? 'sin semana anterior' : (r.anterior === 0 ? 'antes: 0' : 'igual que antes');
+      el.classList.add('neutral'); return;
+    }
+    const c = r.cambio_pct, s = c > 0 ? '▲ +' : c < 0 ? '▼ ' : '';
+    el.textContent = s + P.pct(c) + ' vs. ' + fmt(r.anterior);
+    if (r.bueno === 'neutro' || c === 0) el.classList.add('neutral');
+    else el.classList.add((c > 0) === (r.bueno === 'sube') ? 'up-good' : 'up-bad');
+  });
+
+  dash.draw('lectura', (el) => {
+    const rows = phRows('lecturas'); const r = rows && rows.find((x) => String(x.n) === el.dataset.n);
+    el.textContent = r ? r.texto : (dash.data('lecturas').status === 'error' ? 'No se pudo cargar.' : '—');
+  });
+
+  const s1 = 'var(--ph-s1)', s2 = 'var(--ph-s2)', s3 = 'var(--ph-s3)';
+  const semTitle = (d) => P.dia(d.semana) + ' – ' + P.dia(d.fin);
+  dash.draw('col-gasto', (el) => { const r = phRows('meta_semanas'); if (!r) return phMsg(el, 'meta_semanas');
+    phCols(el, r, { x: 'semana', series: [{ f: 'gasto', label: 'Gasto', color: s1 }], fmt: P.uyu, tipTitle: semTitle, aria: 'Gasto semanal en Meta Ads, últimas 8 semanas' }); });
+  dash.draw('col-conv', (el) => { const r = phRows('meta_semanas'); if (!r) return phMsg(el, 'meta_semanas');
+    phCols(el, r, { x: 'semana', series: [{ f: 'conv_wa', label: 'Conversaciones', color: s2 }], fmt: P.n, tipTitle: semTitle, aria: 'Conversaciones de WhatsApp por semana desde anuncios de Meta' }); });
+  dash.draw('col-wa', (el) => { const r = phRows('wa_dia'); if (!r) return phMsg(el, 'wa_dia');
+    phCols(el, r, { x: 'dia', series: [{ f: 'numeros', label: 'Personas', color: s3 }], fmt: P.n, aria: 'Personas que escribieron por WhatsApp desde un anuncio, por día' }); });
+  dash.draw('col-ga4', (el) => { const r = phRows('ga4_dias'); if (!r) return phMsg(el, 'ga4_dias');
+    phCols(el, r, { x: 'dia', series: [{ f: 'usuarios', label: 'Personas', color: s1 }], fmt: P.n, aria: 'Personas por día en phpunta.uy según GA4' }); });
+  dash.draw('col-reservas', (el) => { const r = phRows('reservas_semanas'); if (!r) return phMsg(el, 'reservas_semanas');
+    phCols(el, r, { x: 'semana', series: [{ f: 'airbnb', label: 'Airbnb', color: s1 }, { f: 'directo', label: 'Directas', color: s2 }, { f: 'web', label: 'Web', color: s3 }], fmt: P.n,
+      tipTitle: (d) => 'Semana del ' + P.dia(d.semana), aria: 'Reservas nuevas por semana: Airbnb, directas y pedidos web' }); });
+
+  dash.draw('t-campanas', (tb) => {
+    const r = phRows('meta_campanas'); if (!r) return phEmptyRow(tb, 7, dash.data('meta_campanas').status === 'error' ? 'No se pudieron cargar las campañas.' : 'Cargando…');
+    tb.replaceChildren();
+    r.forEach((c) => phTr(tb, c.campaign_id, [
+      { t: c.campana, pill: (c.estado || '') + (c.tipo ? ' · ' + c.tipo : ''), pillCls: c.estado === 'Pausada' ? 'paus' : (c.tipo === 'Web' ? 'web' : '') },
+      { t: P.uyu(c.gasto), r: 1, sm: c.gasto_ant == null ? '' : P.uyu(c.gasto_ant) },
+      { t: P.n(c.alcance), r: 1 }, { t: P.n(c.clics_enlace), r: 1 }, { t: P.pct(c.ctr), r: 1 },
+      { t: P.n(c.conv_wa), r: 1, sm: c.conv_wa_ant == null ? '' : P.n(c.conv_wa_ant) },
+      { t: P.uyu(c.costo_conv), r: 1 },
+    ]));
+  });
+  dash.draw('bars-pixel', (el) => { const r = phRows('embudo_pixel'); if (!r) return phMsg(el, 'embudo_pixel');
+    phBars(el, 'embudo_pixel', r, 'paso', 'valor', P.n, (x, i) => i > 0 && r[i - 1].valor ? x.evento + ' · ' + P.pct(x.valor / r[i - 1].valor * 100) + ' del paso anterior' : x.evento); });
+
+  dash.draw('t-wa', (tb) => {
+    const r = phRows('wa_anuncio'); if (!r) return phEmptyRow(tb, 3, 'Cargando…');
+    tb.replaceChildren();
+    r.forEach((a) => phTr(tb, a.ad_id, [{ t: a.titulo, sm: a.campana }, { t: P.n(a.numeros), r: 1 }, { t: P.n(a.mensajes), r: 1 }]));
+  });
+
+  dash.draw('t-social', (tb) => {
+    const r = phRows('social'); if (!r) return phEmptyRow(tb, 4, 'Cargando…');
+    tb.replaceChildren();
+    r.forEach((s) => phTr(tb, encodeURIComponent(s.red) + ',' + encodeURIComponent(s.metrica), [
+      { t: s.red + ' · ' + s.metrica, sm: s.nota || '' }, { t: P.n(s.actual), r: 1 }, { t: P.n(s.anterior), r: 1 },
+      { t: s.cambio_pct == null ? '—' : (s.cambio_pct > 0 ? '+' : '') + P.pct(s.cambio_pct), r: 1 },
+    ]));
+  });
+
+  dash.draw('posts', (el) => {
+    const r = phRows('posts'); if (!r) return phMsg(el, 'posts');
+    el.replaceChildren();
+    if (!r.length) { const p = document.createElement('p'); p.className = 'ph-note'; p.textContent = 'No hubo publicaciones esta semana.'; el.appendChild(p); return; }
+    r.forEach((p, i) => {
+      const d = document.createElement('div'); d.className = 'ph-post';
+      const tx = document.createElement('div'); tx.className = 'txt';
+      const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = p.red + ' · ' + p.tipo + ' · ' + P.dia(p.fecha);
+      const t = document.createElement(/^https?:\/\//.test(p.link || '') ? 'a' : 'span'); t.textContent = p.texto || '(sin texto)';
+      if (t.tagName === 'A') { t.href = p.link; t.target = '_blank'; t.rel = 'noopener'; }
+      tx.append(meta, t);
+      const nums = document.createElement('div'); nums.className = 'nums';
+      const a = document.createElement('div'); a.textContent = P.n(p.alcance) + ' alcance'; a.dataset.source = 'posts'; a.dataset.field = 'alcance'; a.dataset.row = String(i);
+      const b = document.createElement('div'); b.className = 'meta'; b.textContent = P.n(p.interacciones) + ' interacc.';
+      nums.append(a, b); d.append(tx, nums); el.appendChild(d);
+    });
+  });
+
+  dash.draw('bars-ga4', (el) => { const r = phRows('ga4_embudo'); if (!r) return phMsg(el, 'ga4_embudo');
+    phBars(el, 'ga4_embudo', r, 'paso', 'valor', P.n, (x) => x.nota ? x.evento + ' · ' + x.nota : x.evento); });
+  dash.draw('bars-canales', (el) => { const r = phRows('ga4_canales'); if (!r) return phMsg(el, 'ga4_canales');
+    phBars(el, 'ga4_canales', r, 'canal', 'sesiones', P.n, (x) => P.n(x.usuarios) + ' personas', 'var(--ph-s3)'); });
+  dash.draw('t-otros', (tb) => {
+    const r = phRows('ga4_otros'); if (!r) return phEmptyRow(tb, 2, 'Cargando…');
+    tb.replaceChildren(); r.forEach((o) => phTr(tb, o.evento, [{ t: o.nombre, sm: o.nota || '' }, { t: P.n(o.valor), r: 1 }]));
+  });
+  dash.draw('t-fichas', (tb) => {
+    const r = phRows('fichas'); if (!r) return phEmptyRow(tb, 3, 'Cargando…');
+    tb.replaceChildren(); r.forEach((f) => phTr(tb, f.ficha, [{ t: f.ficha, href: 'https://phpunta.uy/reservas/' + encodeURIComponent(f.ficha) + '/' }, { t: P.n(f.vistas), r: 1 }, { t: P.n(f.personas), r: 1 }]));
+  });
+
+  dash.draw('gsc', (el) => {
+    const r = phRows('gsc_totales'); const t = r && r[0]; const f = el.dataset.f;
+    if (!t) { el.textContent = '—'; return; }
+    el.textContent = f === 'ctr' ? P.pct(t.ctr) : f === 'posicion' ? P.dec(t.posicion) : f === 'ultimo_dia' ? P.dia(t.ultimo_dia) : P.n(t[f]);
+  });
+  const tGsc = (id, k, label) => (tb) => {
+    const r = phRows(id); if (!r) return phEmptyRow(tb, 4, 'Cargando…');
+    tb.replaceChildren();
+    r.forEach((q) => phTr(tb, encodeURIComponent(q[k]), [label(q), { t: P.n(q.clicks), r: 1 }, { t: P.n(q.impressions), r: 1 }, { t: P.dec(q.position), r: 1 }]));
+  };
+  dash.draw('t-consultas', tGsc('gsc_consultas', 'query', (q) => ({ t: q.query })));
+  dash.draw('t-paginas', tGsc('gsc_paginas', 'page', (q) => ({ t: q.page, href: 'https://phpunta.uy' + q.page })));
+  dash.draw('t-gads', (tb) => {
+    const r = phRows('google_ads'); if (!r) return phEmptyRow(tb, 6, 'Cargando…');
+    tb.replaceChildren();
+    if (!r.length) return phEmptyRow(tb, 6, 'No hay campañas.');
+    r.forEach((c) => phTr(tb, encodeURIComponent(c.campana), [{ t: c.campana, pill: c.estado, pillCls: c.estado === 'Activa' ? '' : 'paus', sm: c.impresiones ? '' : 'Sin impresiones: revisar facturación y políticas' },
+      { t: P.uyu(c.gasto), r: 1 }, { t: P.n(c.impresiones), r: 1 }, { t: P.n(c.clics), r: 1 }, { t: P.uyu(c.cpc), r: 1 }, { t: P.n(c.conversiones), r: 1 }]));
+  });
+
+  dash.draw('faltantes', (ul) => {
+    const r = phRows('faltantes'); ul.replaceChildren(); if (!r) return;
+    r.forEach((f) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = f.dato + ': '; li.append(b, document.createTextNode(f.motivo)); ul.appendChild(li); });
+  });
+})();
+</script>
