@@ -124,6 +124,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; lett
 .comp-pop button:hover { background: var(--cream-warm); }
 .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--cream); color: var(--navy); border: 1px solid var(--gold); padding: 12px 18px; font-size: 14px; border-radius: 3px; box-shadow: 0 14px 30px -14px rgba(13,27,42,.4); z-index: 2000; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .toast.on { opacity: 1; }
+.sec-edif .eyebrow { margin-bottom: 6px; }
+.edif-otras { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.edif-otras a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .sec h3 { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--navy); margin: 22px 0 8px; letter-spacing: 0; }
 .desc-mas { display: none; }
 .desc-mas.open { display: block; }
@@ -549,6 +552,7 @@ body.mapa-movil .topbar { display: none; }
   <a class="volver" id="volver" href="/reservasnueva/">‹ Todas las propiedades</a>
   <div class="cargando" id="cargando"><!--PRE--></div>
 </div>
+<template id="tplEdif"><!--EDIF--></template>
 
 <footer data-bg="dark">
   <div class="container">
@@ -786,6 +790,9 @@ function Calendario(host, opt) {
   return self;
 }
 
+// Sección del edificio / la casa: la arma el generador (tools/generar-reservas.py) ya traducida, en <template id="tplEdif">.
+const EDIF_HTML = (function () { const t = document.getElementById('tplEdif'); return t ? t.innerHTML.trim() : ''; })();
+
 // ── Página ───────────────────────────────────────────────────────────────────────────────────────────
 function pintar() {
   const p = P;
@@ -836,7 +843,7 @@ function pintar() {
       '<div style="position:relative"><button type="button" class="btn-comp" id="btnComp">' + ICO_COMP + 'Compartir</button><div class="comp-pop" id="compPop"></div></div></div></div>' + gal +
     '<div class="cuerpo"><div>' +
       '<div class="datos">' + datos + '</div>' +
-      descHtml + dormHtml + amenHtml +
+      descHtml + dormHtml + amenHtml + EDIF_HTML +
       (p.vitrina ? '<div class="sec" id="secCal"><h2>Disponibilidad</h2><div class="vitr">Por ahora esta propiedad no tiene fechas abiertas para reservar online. Escribinos por WhatsApp y te avisamos cuando se libere, o te recomendamos opciones parecidas.</div></div>'
         : '<div class="sec" id="secCal"><h2>Disponibilidad</h2><div id="cal"></div><p class="nota-cal">Nuestros calendarios están actualizados en tiempo real.</p></div>') +
       resHtml + pregHtml +
