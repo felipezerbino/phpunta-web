@@ -22,7 +22,7 @@ body{{width:1080px;height:1350px;overflow:hidden;background:#0d1b2a;font-family:
 .lib{{margin-top:38px;display:inline-block;border:2px solid rgba(226,196,110,.75);border-radius:20px;padding:16px 28px;font-size:34px;font-weight:600}}
 .lib b{{color:#e2c46e}}
 .nt{{margin-top:22px;font-size:26px;color:#93a0b2;font-weight:500}}
-.foot{{position:absolute;left:0;bottom:36px;width:1080px;text-align:center;font-size:22px;letter-spacing:.16em;color:#7f8ca0;font-weight:500}}
+.foot{{position:absolute;left:0;bottom:66px;width:1080px;text-align:center;font-size:22px;letter-spacing:.16em;color:#7f8ca0;font-weight:500}}
 </style>'''
 def page(b): return f'<!doctype html><html><head><meta charset="utf-8">{CSS}</head><body>{b}</body></html>'
 def prop(img,pos,tag,n,a,f):
