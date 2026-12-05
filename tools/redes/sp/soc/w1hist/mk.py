@@ -40,16 +40,17 @@ P['equipo']=page(f'''<img src="{LOGO}" style="position:absolute;left:330px;top:2
 <div class="c s" style="top:1420px">Te acompañan antes y durante tu estadía,<br>por WhatsApp y en persona.</div>
 <div class="c" style="top:1580px"><span class="pill">Conocelos en el perfil</span></div>
 <div class="c leg" style="top:1700px">Reg. MINTUR 2011</div>''')
-def ph(src,top,name,pos='50% 50%'):
-    return f'''<div style="position:absolute;left:90px;top:{top}px;width:900px;height:300px;border-radius:22px;overflow:hidden;border:3px solid rgba(226,196,110,.55)">
+def ph(src,left,name,pos='50% 50%'):
+    return f'''<div style="position:absolute;left:{left}px;top:740px;width:300px;height:400px;border-radius:22px;overflow:hidden;border:3px solid rgba(226,196,110,.55)">
 <img src="{src}" style="width:100%;height:100%;object-fit:cover;object-position:{pos}">
-<div style="position:absolute;left:0;bottom:0;width:100%;padding:40px 24px 14px;background:linear-gradient(180deg,rgba(13,27,42,0),rgba(13,27,42,.85));font-family:Corm;font-weight:600;font-size:44px">{name}</div></div>'''
-P['navidad']=page(f'''<div class="c k" style="top:230px">24 AL 27 DE DICIEMBRE</div>
-<div class="c t" style="top:290px">Navidad en<br><i>Punta del Este</i></div>
-{ph(S+'../cal/redemption/g19.jpg',540,'Redemption · hasta 14')}
-{ph(S+'ult/mouette/g02.jpg',870,'Mouette · frente a la Mansa','50% 55%')}
-{ph(S+'ult/cap-ferrat/g16.jpg',1200,'Cap Ferrat · Playa Brava','50% 60%')}
-<div class="c s" style="top:1530px">Quedan <b>{NAV} propiedades libres</b> para el finde largo</div>
-<div class="c cta" style="top:1600px">Reservá en <b>phpunta.uy/reservas</b> · link en la bio</div>
-<div class="c leg" style="top:1670px">Reg. MINTUR 2011</div>''')
+<div style="position:absolute;left:0;bottom:0;width:100%;padding:60px 12px 16px;background:linear-gradient(180deg,rgba(13,27,42,0),rgba(13,27,42,.9));font-family:Corm;font-weight:600;font-size:34px;line-height:1.1;text-align:center">{name}</div></div>'''
+# Zona segura (regla 5-dic): todo el texto entre y=480 y y=1400.
+P['navidad']=page(f'''<div class="c k" style="top:490px">24 AL 27 DE DICIEMBRE</div>
+<div class="c t" style="top:545px;font-size:88px">Navidad en <i>Punta del Este</i></div>
+{ph(S+'../cal/redemption/g19.jpg',60,'Redemption<br>hasta 14')}
+{ph(S+'ult/mouette/g02.jpg',390,'Mouette<br>frente a la Mansa','50% 55%')}
+{ph(S+'ult/cap-ferrat/g16.jpg',720,'Cap Ferrat<br>Playa Brava','50% 60%')}
+<div class="c s" style="top:1175px">Quedan <b>{NAV} propiedades libres</b><br>para el finde largo</div>
+<div class="c cta" style="top:1300px">Reservá en <b>phpunta.uy/reservas</b> · link en la bio</div>
+<div class="c leg" style="top:1362px">Reg. MINTUR 2011</div>''')
 for k,v in P.items(): open(f'{k}.html','w').write(v)
