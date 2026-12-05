@@ -149,3 +149,14 @@ centrado, y el nombre de la cuenta tapa la franja de arriba de lo que queda visi
   arriba (0…150) marcada. Ningún texto puede tocarla.
 Carruseles y posts 1080×1350: el texto no va en los 60 px de cada borde (el perfil los recorta a 3:4).
 Plantilla corregida del reel: scratchpad `soc/reel1b/index.html`.
+
+## Redes: sistema del muro (5-dic-2026, aprobado por Felipe)
+Punto intermedio entre volantes y solo fotos (página "Muro de Instagram", artifact 2vBvwqU6U4rzKhrWCHkmGX):
+- Toda portada (post, carrusel, reel) es una FOTO entera. Nada de placas de color lisas, botones dibujados, emojis en la imagen
+  ni capturas de reseñas.
+- ~7 de cada 12 llevan UNA línea corta abajo sobre la foto, con degradé suave: arriba en mayúsculas chicas qué es (NAVIDAD ·
+  24 AL 27 DIC, GUÍA, PARA GRUPOS) y debajo, en Cormorant cursiva blanca, el dato útil (Quedan 11 casas, ¿Qué zona elegir?,
+  Hasta 20% menos). Las otras van sin texto (detalles, vistas) o con una cita de huésped sobre crema.
+- Título largo, precios, link y WhatsApp van del segundo cuadro en adelante.
+- Antes de pedirle OK a Felipe, mostrar cada pieza puesta en el muro con las anteriores.
+- A las 4 semanas (≈2-ene-2027) comparar guardados, compartidos, visitas al perfil y clics a WhatsApp contra las piezas de antes.
