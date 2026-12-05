@@ -33,11 +33,11 @@ def cap(k):
     c=c.replace('…y 6 más en el carrusel.',f'…y {len(extras)} más en el carrusel.' if extras else '').replace('\n\n\n','\n\n')
     assert 'Reg. MINTUR 2011' in c; return c
 print(cap('ig'))
-files=[CAR+f'out/s0{i}.jpg' for i in range(1,8)]
+files=[CAR+f'out/s0{i}.jpg' for i in range(1,9)]
 if dry: print('DRY OK: placas en',CAR+'out'); sys.exit(0)
 t=ptok()
 ids=st.setdefault('nav_fbph',[])
-if len(ids)<7:
+if len(ids)<8:
     ids.clear()
     for f in files:
         x=req('POST',f'{PAGE}/photos',{'published':'false'},{'source':f},tok=t)
