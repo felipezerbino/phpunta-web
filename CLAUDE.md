@@ -136,3 +136,16 @@ lo mandan una vez a `POST /web/campana-visita` (no si el navegador tiene la sesi
 - **Regla (17-nov): el menú del teléfono va POR DEBAJO de la barra de navegación** (`.mobile-menu` z-index 88 < `.nav` 90): si lo
   tapa, el botón para cerrarlo queda debajo y no se puede volver a cerrar (pasaba en las 18 páginas legales). Ficha de Google
   (reseñas) = `https://maps.app.goo.gl/PHPB9T7P7JGDvrNQ9`, en la barra superior, el pie, Contacto y el `sameAs` de la portada.
+
+## Redes: zona segura de los textos (5-dic-2026)
+Lección del reel de Redemption (1-dic), republicado el 5-dic: en el feed, Instagram y Facebook muestran el reel recortado a 4:5,
+centrado, y el nombre de la cuenta tapa la franja de arriba de lo que queda visible. El título quedaba cortado.
+**Regla para todo reel o historia 1080×1920:**
+- Ningún texto ni logo entre y=0 e y≈450: es lo que recorta el feed (285 px) más la franja del nombre de la cuenta.
+- Ningún texto debajo de y≈1450: abajo hay recorte y, a pantalla completa, la descripción y los botones de Reels.
+- Lo importante va en el centro, entre y=480 y y=1400. La portada (`thumb_offset`) tiene que leerse bien también
+  en el recorte 3:4 del perfil (y=240…1680).
+- Antes de publicar, armar la hoja de control: cada cuadro recortado a 1080×1350 (y=285…1635), con la franja de
+  arriba (0…150) marcada. Ningún texto puede tocarla.
+Carruseles y posts 1080×1350: el texto no va en los 60 px de cada borde (el perfil los recorta a 3:4).
+Plantilla corregida del reel: scratchpad `soc/reel1b/index.html`.
