@@ -10,3 +10,8 @@ __pycache__/
 reservas.html
 tools/redes/sp/soc/nav/car/out/
 tools/redes/sp/soc/pub/__pycache__/
+
+# Tablero semanal: datos generados cada lunes (no se versionan)
+tools/tablero/raw/
+tools/tablero/data/
+tools/tablero/store/
