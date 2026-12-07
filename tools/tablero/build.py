@@ -191,7 +191,7 @@ ga4_embudo = [
 ]
 ga4_otros = [
     {"evento": "click_whatsapp", "nombre": "Clics a WhatsApp", "valor": ev.get("click_whatsapp", 0), "nota": "por ubicación: no disponible (el parámetro no está registrado en GA4)"},
-    {"evento": "reserva_error", "nombre": "Errores al reservar", "valor": ev.get("reserva_error", 0), "nota": "" if ev.get("reserva_error") else "Recién empieza a medir"},
+    {"evento": "reserva_error", "nombre": "Errores al reservar", "valor": ev.get("reserva_error", 0), "nota": "" if ev.get("reserva_error") else "ninguno en la semana"},
     {"evento": "reserva_abandono_aviso", "nombre": "Avisos de abandono", "valor": ev.get("reserva_abandono_aviso", 0), "nota": "" if ev.get("reserva_abandono_aviso") else "Recién empieza a medir"},
     {"evento": "reserva_abandono_sigue", "nombre": "Siguieron tras el aviso", "valor": ev.get("reserva_abandono_sigue", 0), "nota": "" if ev.get("reserva_abandono_sigue") else "Recién empieza a medir"},
 ]
@@ -228,7 +228,7 @@ abnb_act, abnb_ant = reservas_semanas[-1]["airbnb"], reservas_semanas[-2]["airbn
 web_estado = [
     {"estado": "Pago pendiente (reserva inmediata)", "n": ws.get(0, {}).get("inmediata_pago_pendiente", 0)},
     {"estado": "Solicitud pendiente", "n": ws.get(0, {}).get("solicitud_pendiente", 0)},
-    {"estado": "Aprobada", "n": ws.get(0, {}).get("aprobada", 0)},
+    {"estado": "Aprobada o pagada", "n": ws.get(0, {}).get("aprobada", 0)},
 ]
 
 # ---------- Google Ads ----------
@@ -246,10 +246,10 @@ kpis = [
      "nota": f"según Meta · el log de WhatsApp registró {wa_numeros} números distintos"},
     {"id": "costo", "nombre": "Costo por conversación", "actual": costo, "anterior": costo_ant, "formato": "uyu", "bueno": "baja",
      "nota": "gasto de campañas de mensajes ÷ sus conversaciones"},
-    {"id": "visitas", "nombre": "Personas en phpunta.uy", "actual": visitas_central, "anterior": None, "formato": "n", "bueno": "sube",
-     "nota": "GA4 mide desde el 24-nov: sin semana anterior"},
+    {"id": "visitas", "nombre": "Personas en phpunta.uy", "actual": visitas_central, "anterior": ga4.get("total_anterior", {}).get("active_users"), "formato": "n", "bueno": "sube",
+     "nota": "la semana anterior tiene 6 de 7 días (GA4 mide desde el 24-nov)"},
     {"id": "web", "nombre": "Reservas y solicitudes web", "actual": web_act, "anterior": web_ant, "formato": "n", "bueno": "sube",
-     "nota": "ninguna pagada todavía" if not ws.get(0, {}).get("aprobada") else ""},
+     "nota": "ninguna pagada todavía" if not ws.get(0, {}).get("aprobada") else f"{ws.get(0, {}).get('aprobada')} pagada o aprobada"},
     {"id": "directas", "nombre": "Reservas directas confirmadas", "actual": dir_act, "anterior": dir_ant, "formato": "n", "bueno": "sube",
      "nota": f"Airbnb: {abnb_act} (antes {abnb_ant})"},
     {"id": "organico", "nombre": "Clics desde Google orgánico", "actual": gsc_tot["clics"], "anterior": None, "formato": "n", "bueno": "sube",
@@ -284,7 +284,7 @@ faltantes = [
     {"dato": "Conversaciones de WhatsApp desde anuncios de la semana anterior", "motivo": "El registro de mensajes de WhatsApp se guarda 7 días."},
     {"dato": "Clics a WhatsApp por ubicación", "motivo": "El parámetro «ubicacion» no está registrado como dimensión en GA4."},
     {"dato": "Search Console de los últimos 2 días", "motivo": "Google publica esos datos con atraso."},
-    {"dato": "Eventos reserva_* (formulario y abandono)", "motivo": "Existen desde el 2-dic: aparecen desde el próximo informe."},
+    {"dato": "Eventos reserva_* de lunes y martes", "motivo": "Existen desde el 2-dic: esta semana cuentan 5 de 7 días."},
 ]
 
 for r in kpis + social:
