@@ -50,6 +50,30 @@ Cloudflare: no se usa (la zona se dio de baja el 2-nov-2026; Felipe decidió no 
   Western Union, Mercado Pago (pesos, +6%). **Regla: si cambia la política en el backend (`WEB_POLITICA_GENERAL`, `_WEB_POL_TX`),
   cambiar en el mismo día la ficha (`reservas/_ficha.html` + pares), la guía y FAQ (`tools/guia_contenido.py`), las bases
   (`tools/legales_reserva.py`) y las Condiciones generales (estáticas, 3 idiomas).**
+- **Sección «El edificio» de cada ficha (dic-2026):** el generador la arma en los 3 idiomas y la deja en `<template id="tplEdif">`
+  (la app la muestra después de las comodidades) y en el contenido para buscadores; suma `containedInPlace` al JSON-LD y el
+  edificio a la meta description. **El nombre** sale del campo `edificio` de `/web/seo` (backend v2.858 = `nombre_edificio` de la
+  Base); `tools/edificios.json` es solo corrección manual: una entrada gana sobre el backend (`{"nombre","tipo"}`, tipo edificio |
+  casa | casas | chacra | complejo) y `{"ocultar": true}` saca la sección. Sin nombre, no hay sección (no se inventa). **El texto:**
+  tipo + edificio + barrio, más hasta 2 frases del resumen del anuncio EN ESE IDIOMA (backend) que hablen del edificio o del
+  entorno (comodidades del edificio, seguridad, distancias); si el resumen PT/EN todavía no está traducido no se toma nada (nunca
+  español en PT/EN) y va la lista de comodidades del diccionario `ED_TX`. Se descartan las frases de la unidad (dormitorios, piso,
+  balcón, ático), direcciones, códigos y wifi (`ED_NO`). Textos nuevos de la sección: en `ED_TX` (3 idiomas).
+- **Formulario de reserva de la ficha (2-dic-2026):** tocar Reservar/Solicitar abre directo el formulario (ya no hay cartel previo
+  de reglas). UNA casilla acepta política + bases + reglas (el POST sigue mandando `acepta`, `acepta_bases`, `acepta_reglas` en
+  true, como pide el backend v2.753); la política va plegada con un resumen en positivo armado con la `politica` de la cotización.
+  Botón de enviar en un pie fijo; orden nombre, teléfono, email; lo escrito se guarda al tipear (`phweb_res_n|t|e|m`); tocar el
+  fondo NO cierra; Atrás del teléfono cierra el formulario (entrada en el historial con `pushState`). Errores del servidor o de
+  red muestran "Escribir por WhatsApp" (`waLink(true)`) y van arriba del pie (no adentro: el pie no tapa la casilla). Con un
+  `estado` del servidor el formulario NO se cierra solo: "Elegir otras fechas" (cierra sin aviso, recotiza y lleva al calendario)
+  o, si el estado es `solicitud`, "Enviar como solicitud" (pasa el formulario a solicitud con lo escrito). En "por solicitud":
+  "te respondemos en menos de 15 minutos, de 8 a 22 h".
+- **Aviso de abandono:** con el formulario abierto 3 s o más, sin envío correcto y sin la sesión del equipo, una vez por visita
+  (`sessionStorage phweb_abandono_visto`): al tocar X/Volver/Escape, Atrás, 45 s quieto en el teléfono o 60 s en la computadora,
+  o el mouse que sale por arriba. Ofrece WhatsApp con la reserva armada. "No, gracias" cierra el formulario solo si el aviso salió
+  por X/Volver o Atrás. Eventos GA4: `reserva_form_abierto`, `reserva_error` (motivo), `reserva_abandono_aviso` (disparador,
+  ultimo_campo, segundos), `reserva_abandono_sigue`, `click_whatsapp` con ubicacion `abandono_reserva` (+ `Contact` de Meta).
+  **GA4 no cuenta al equipo:** con los tokens del equipo en el navegador, las dos plantillas no cargan gtag ni mandan eventos.
 - Bases y condiciones y Reglas de la casa: `tools/legales_reserva.py` → `python3 tools/generar-legales.py` arma
   `condiciones-reserva.html`, `reglas-de-la-casa.html` y sus versiones PT/EN. La reserva exige aceptar los dos y la política
   (backend v2.753). Horarios de las reglas: check-in 16 h, check-out 10 h.
@@ -77,6 +101,32 @@ Reemplaza al sitio de reservas de Avantio (reservas.phpunta.uy). Oculta: `noinde
 - **Regla (14-nov):** en el teléfono nada puede quedar más ancho que la pantalla: iOS Safari agranda la página entera para que entre (se ve achicada, corrida a la izquierda, con una franja vacía a la derecha) y el `overflow-x:hidden` del body no lo impide. La barra de filtros hace salto de línea en todo ancho ≤999 y `html` lleva `overflow-x: clip`. Chromium no reproduce este efecto: medir que ningún elemento pase el ancho de la pantalla.
 - El calendario del buscador va por encima de la barra de filtros (`body.pop-on .hero`): el `.hero` tiene `isolation`.
 - Logo del menú: `assets/img/logo.webp` (11-nov, copiado de reservas.phpunta.uy). Los links del menú "Reservas" ya van a /reservas (11-nov).
+
+## Link de la campaña a huéspedes anteriores (1-dic-2026, backend v2.852)
+El mensaje de la campaña lleva `?h=<código>` en el link a la central. `_lista.html` y `_ficha.html` (justo después de `API`)
+lo mandan una vez a `POST /web/campana-visita` (no si el navegador tiene la sesión del equipo) y lo sacan de la dirección.
+
+## Píxel de Meta (27-nov-2026)
+- Píxel **PHPunta Web Reservas `2128046518583356`** (cuenta publicitaria act_916738323282161), en las dos plantillas de la central
+  (`reservas/_lista.html` y `_ficha.html`, bloque `META PIXEL` antes de `</head>`; los tres idiomas salen solos del generador).
+  Con la sesión del equipo en el navegador (`phweb_team_token`, `phprop_admin_token`, `php_token`) NO se carga: el equipo no entra
+  a las audiencias ni a las conversiones. `fbEv()` nunca rompe la página (bloqueadores).
+- Eventos (estándar de Meta, sin datos personales): `PageView` (toda página de la central); `Search` (lista, al buscar con fechas:
+  checkin/checkout, huéspedes, zona); `ViewContent` (ficha: content_ids=[slug], content_type hotel, value USD si hay cotización);
+  `InitiateCheckout` (tocar Reservar/Solicitar); `AddPaymentInfo` (se generó el link de pago, value = seña o total); `Lead`
+  (solicitud enviada); `Contact` (cualquier clic a WhatsApp). `Purchase` lo manda la página de pagos
+  (`phpunta-comunicaciones/pagos/`, v1.17) solo para cobros web pagados.
+- **Regla: todo evento nuevo de Analytics (`gaEv`) en la central lleva su par de Meta (`fbEv`) si corresponde a un paso del embudo.**
+- **Sitio institucional (2-dic-2026):** las 46 páginas estáticas (raíz, `en/`, `pt/`, incluida la 404) llevan el MISMO bloque
+  de GA4 y el MISMO bloque `META PIXEL` de la central (copiados de `reservas/_lista.html`): con la sesión del equipo no se
+  cargan ni Meta ni GA. Más `fbEvC()` (= `fbq('trackCustom')`, segura como `fbEv`). Eventos: `PageView`; `Contact` en todo clic
+  a WhatsApp (en el mismo listener que `click_whatsapp` de GA); `Lead` cuando enviar.php contesta `ok` en los formularios de
+  contacto (`content_category: contacto`) y de propietarios (`propietarios`); en las páginas de propietarios
+  (`propietarios.html`, `en/owners.html`, `pt/proprietarios.html`) el evento personalizado `PropietarioInteres` con `accion`
+  whatsapp / email / formulario / agenda al tocar esos botones, y `formulario_enviado` al enviar bien (para públicos de
+  propietarios). `tools/generar-guia.py` y `tools/generar-legales.py` copian el `<head>` del molde, así que heredan los bloques
+  solos. **Regla: una página institucional nueva copia el `<head>` de una existente (con los dos bloques); si cambia el bloque
+  de la central, cambiarlo también en las 46.**
 
 ## Guía de Punta del Este (17-nov-2026)
 - Páginas de respuestas para buscadores e IA (ES/PT/EN): `guia-punta-del-este.html` (portada), `guia-zonas-punta-del-este.html`,

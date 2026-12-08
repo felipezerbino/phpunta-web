@@ -125,8 +125,8 @@
     },
     {
       "@type": "Person",
-      "name": "Juan Inzirillo",
-      "jobTitle": "Operações",
+      "name": "Xavier Picardo",
+      "jobTitle": "Gerente de Operações",
       "worksFor": {
         "@id": "https://phpunta.uy/#organization"
       }
@@ -149,8 +149,8 @@
     },
     {
       "@type": "Person",
-      "name": "Germán Tessore",
-      "jobTitle": "Operações",
+      "name": "Emiliano Nieves",
+      "jobTitle": "Operações e Atendimento ao Hóspede",
       "worksFor": {
         "@id": "https://phpunta.uy/#organization"
       }
@@ -1886,18 +1886,41 @@ body.legal-modal-open { overflow: hidden; }
 @media (max-width: 600px) { .btn { white-space: normal; text-align: center; justify-content: center; max-width: 100%; } .owners-grid > *, .sistema-cta { min-width: 0; } }
 </style>
 <!-- ============ GOOGLE ANALYTICS 4 ============ -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-H21LCM002Z"></script>
 <script>
+  // Con la sesión del equipo en el navegador, Analytics no se carga ni manda eventos (mismo criterio que el píxel de Meta):
+  // las visitas del equipo no entran a las estadísticas.
+  window.PH_EQUIPO = (function () { try { return ['phweb_team_token', 'phprop_admin_token', 'php_token'].some(function (k) { var t = localStorage.getItem(k); return t && t.length > 20; }); } catch (e) { return false; } })();
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-H21LCM002Z');
+  function gtag(){ if (!window.PH_EQUIPO) dataLayer.push(arguments); }
+  if (!window.PH_EQUIPO) {
+    (function () { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-H21LCM002Z'; document.head.appendChild(s); })();
+    gtag('js', new Date());
+    gtag('config', 'G-H21LCM002Z');
+  }
   // Clics a WhatsApp en cualquier parte de la página (evento click_whatsapp, con dónde estaba el botón).
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me"],a[href*="whatsapp.com"],a[href^="whatsapp:"]'); if (!a) return;
     var u = a.id === 'waFloat' || /wa-float|whatsapp-float/.test(a.className) ? 'boton_flotante' : a.closest('#box,.box') ? 'caja_precio' : a.closest('footer') ? 'pie' : a.closest('.topbar,nav,.nav,header') ? 'menu' : 'contenido';
     try { gtag('event', 'click_whatsapp', { ubicacion: u }); } catch (x) {}
+    if (window.fbEv) fbEv('Contact', { content_category: u });
   }, true);
+</script>
+<!-- ============ META PIXEL (27-nov-2026) ============ -->
+<script>
+  // Píxel de Meta de la central (PHPunta Web Reservas). Si el navegador tiene la sesión del equipo, no se carga:
+  // las visitas del equipo no entran a las audiencias ni a las conversiones de las campañas.
+  window.PH_PIXEL = '2128046518583356';
+  (function () {
+    var eq = false;
+    try { eq = ['phweb_team_token', 'phprop_admin_token', 'php_token'].some(function (k) { var t = localStorage.getItem(k); return t && t.length > 20; }); } catch (e) {}
+    if (eq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.PH_PIXEL);
+    fbq('track', 'PageView');
+  })();
+  // fbEv nunca rompe la página si el píxel no cargó (bloqueadores, sesión del equipo).
+  window.fbEv = function (n, p) { try { if (typeof window.fbq === 'function') window.fbq('track', n, p || {}); } catch (e) {} };
+  window.fbEvC = function (n, p) { try { if (typeof window.fbq === 'function') window.fbq('trackCustom', n, p || {}); } catch (e) {} };
 </script>
 </head>
 <body>
@@ -2111,19 +2134,19 @@ body.legal-modal-open { overflow: hidden; }
       </div>
     </div>
 
-    <!-- JUAN -->
+    <!-- XAVIER -->
     <div class="leader-row alt reveal">
       <div class="leader-info">
         <span class="eyebrow">Operações</span>
-        <div class="leader-name">Juan Inzirillo</div>
+        <div class="leader-name">Xavier Picardo</div>
         <div class="leader-role">Gerente de Operações</div>
         <div class="leader-bio">
-          <p>Coordena diariamente as equipes de limpeza, manutenção e fornecedores externos para garantir o mais alto padrão de qualidade em cada propriedade sob administração. Apaixonado por arte e especialista em detalhes e ambientação.</p>
-          <p>Seu papel é garantir que os prazos de troca entre hóspedes sejam cumpridos rigorosamente, que cada propriedade seja entregue impecável e que os protocolos operacionais sejam executados com consistência na alta e na baixa temporada.</p>
+          <p>Coordena diariamente as equipes de limpeza, manutenção e fornecedores externos para garantir o mais alto padrão de qualidade em cada propriedade sob administração. Arquiteto, com olhar técnico e foco nos detalhes.</p>
+          <p>Seu papel é garantir que os tempos de troca entre hóspedes sejam cumpridos rigorosamente, que cada propriedade seja entregue impecável e que os protocolos operacionais sejam executados com consistência na alta e na baixa temporada.</p>
         </div>
       </div>
       <div class="leader-photo">
-        <img class="media-img" src="/assets/img/equipo-juan.jpg" alt="Juan Inzirillo — Equipe de operações da Premium Host Punta" loading="lazy">
+        <img class="media-img" src="/assets/img/equipo-xavier.jpg" alt="Xavier Picardo — Gerente de Operações da Premium Host Punta" loading="lazy">
       </div>
     </div>
 
@@ -2159,18 +2182,18 @@ body.legal-modal-open { overflow: hidden; }
       </div>
     </div>
 
-    <!-- GERMÁN TESSORE -->
+    <!-- EMILIANO -->
     <div class="leader-row reveal">
       <div class="leader-photo">
-        <img class="media-img" src="/assets/img/equipo-german.jpg" alt="Germán Tessore — Operações da Premium Host Punta" loading="lazy">
+        <img class="media-img" src="/assets/img/equipo-emiliano.jpg" alt="Emiliano Nieves — Operações e atendimento ao hóspede da Premium Host Punta" loading="lazy">
       </div>
       <div class="leader-info">
-        <span class="eyebrow">Qualidade</span>
-        <div class="leader-name">Germán Tessore</div>
-        <div class="leader-role">Líder de Qualidade</div>
+        <span class="eyebrow">Atendimento ao hóspede</span>
+        <div class="leader-name">Emiliano Nieves</div>
+        <div class="leader-role">Operações & Atendimento ao Hóspede</div>
         <div class="leader-bio">
-          <p>Coordena a gestão de qualidade na entrega de cada propriedade — aqueles detalhes que fazem a diferença e acabam marcando a experiência do hóspede.</p>
-          <p>Seu papel é garantir que cada estadia comece como deve: propriedade impecável, amenities completos, ambientação cuidada. A última camada de controle antes que o hóspede chegue, e a que sustenta o padrão Premium Host Punta nos 365 dias do ano.</p>
+          <p>Acompanha cada hóspede da chegada à saída, com a experiência de anos na recepção de hotéis cinco estrelas e edifícios de luxo de Punta del Este.</p>
+          <p>Seu papel é que cada estadia seja vivida como deve: resposta rápida, atenção personalizada e cuidado em cada detalhe, nos 365 dias do ano.</p>
         </div>
       </div>
     </div>

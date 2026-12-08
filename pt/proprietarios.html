@@ -183,105 +183,9 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": "https://phpunta.uy/#organization",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": "6",
-    "bestRating": "5",
-    "worstRating": "1"
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "author": {
-        "@type": "Person",
-        "name": "Leonardo Aguerre"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "reviewBody": "Excelente experiência. Estamos realmente muito felizes por tê-los escolhido. Em pouco tempo confirmaram o que já havíamos percebido desde o primeiro momento: profissionalismo, compromisso e seriedade em cada detalhe. Valoriza-se muito o empenho e a dedicação que colocam dia a dia para que tudo funcione da melhor maneira. Esse nível de responsabilidade faz a diferença. Além disso, destacamos especialmente a calidez humana com que trabalham: sempre próximos, atentos e dispostos a escutar, o que torna todo o processo muito mais fácil e agradável. Muito recomendável.",
-      "inLanguage": "es"
-    },
-    {
-      "@type": "Review",
-      "author": {
-        "@type": "Person",
-        "name": "pilar Alonso"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "reviewBody": "Trabalhei com a Premium Host Punta alugando minha propriedade e a experiência foi muito positiva. Cuidaram da gestão de forma profissional, mantendo tudo em ordem e com comunicação clara o tempo todo. Senti-me tranquila durante todo o processo e realmente cumpriram o prometido. Sem dúvida, uma ótima opção para quem busca delegar a administração de sua propriedade.",
-      "inLanguage": "es"
-    },
-    {
-      "@type": "Review",
-      "author": {
-        "@type": "Person",
-        "name": "Maria"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "reviewBody": "Desde que administram meus aluguéis, acabaram meus problemas com inquilinos e imobiliárias irresponsáveis. São excelentes humanamente e profissionalmente.",
-      "inLanguage": "es"
-    },
-    {
-      "@type": "Review",
-      "author": {
-        "@type": "Person",
-        "name": "Lic. Noelia S. Lescano"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "reviewBody": "Excelente como trabalha o pessoal da PREMIUM HOST PUNTA. O atendimento ao cliente é prioridade, são calorosos e operacionais. Gestão muito eficiente de todo o processo. Recomendo!",
-      "inLanguage": "es"
-    },
-    {
-      "@type": "Review",
-      "author": {
-        "@type": "Person",
-        "name": "Maria del Valle Etchevarne"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "reviewBody": "Nossa experiência com a PREMIUM HOST PUNTA foi mais que imbatível. Os recomendaríamos sem hesitar nem um momento. Opinião 100% positiva.",
-      "inLanguage": "es"
-    },
-    {
-      "@type": "Review",
-      "author": {
-        "@type": "Person",
-        "name": "Wenceslao Gadea"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "reviewBody": "Ótimo serviço e disposição para resolver e avançar em todos os temas. Resposta e resolução imediata. Excelente PHP! Muito obrigado!",
-      "inLanguage": "es"
-    }
-  ]
+  "name": "Premium Host Punta",
+  "alternateName": "PHPunta",
+  "url": "https://phpunta.uy/"
 }
 </script>
 
@@ -2449,17 +2353,51 @@ body.toast-modal-open { overflow: hidden; }
 @media (max-width: 600px) { .btn { white-space: normal; text-align: center; justify-content: center; max-width: 100%; } .owners-grid > *, .sistema-cta { min-width: 0; } }
 </style>
 <!-- ============ GOOGLE ANALYTICS 4 ============ -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-H21LCM002Z"></script>
 <script>
+  // Con la sesión del equipo en el navegador, Analytics no se carga ni manda eventos (mismo criterio que el píxel de Meta):
+  // las visitas del equipo no entran a las estadísticas.
+  window.PH_EQUIPO = (function () { try { return ['phweb_team_token', 'phprop_admin_token', 'php_token'].some(function (k) { var t = localStorage.getItem(k); return t && t.length > 20; }); } catch (e) { return false; } })();
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-H21LCM002Z');
+  function gtag(){ if (!window.PH_EQUIPO) dataLayer.push(arguments); }
+  if (!window.PH_EQUIPO) {
+    (function () { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-H21LCM002Z'; document.head.appendChild(s); })();
+    gtag('js', new Date());
+    gtag('config', 'G-H21LCM002Z');
+  }
   // Clics a WhatsApp en cualquier parte de la página (evento click_whatsapp, con dónde estaba el botón).
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me"],a[href*="whatsapp.com"],a[href^="whatsapp:"]'); if (!a) return;
     var u = a.id === 'waFloat' || /wa-float|whatsapp-float/.test(a.className) ? 'boton_flotante' : a.closest('#box,.box') ? 'caja_precio' : a.closest('footer') ? 'pie' : a.closest('.topbar,nav,.nav,header') ? 'menu' : 'contenido';
     try { gtag('event', 'click_whatsapp', { ubicacion: u }); } catch (x) {}
+    if (window.fbEv) fbEv('Contact', { content_category: u });
+  }, true);
+</script>
+<!-- ============ META PIXEL (27-nov-2026) ============ -->
+<script>
+  // Píxel de Meta de la central (PHPunta Web Reservas). Si el navegador tiene la sesión del equipo, no se carga:
+  // las visitas del equipo no entran a las audiencias ni a las conversiones de las campañas.
+  window.PH_PIXEL = '2128046518583356';
+  (function () {
+    var eq = false;
+    try { eq = ['phweb_team_token', 'phprop_admin_token', 'php_token'].some(function (k) { var t = localStorage.getItem(k); return t && t.length > 20; }); } catch (e) {}
+    if (eq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.PH_PIXEL);
+    fbq('track', 'PageView');
+  })();
+  // fbEv nunca rompe la página si el píxel no cargó (bloqueadores, sesión del equipo).
+  window.fbEv = function (n, p) { try { if (typeof window.fbq === 'function') window.fbq('track', n, p || {}); } catch (e) {} };
+  window.fbEvC = function (n, p) { try { if (typeof window.fbq === 'function') window.fbq('trackCustom', n, p || {}); } catch (e) {} };
+</script>
+<!-- ============ PÚBLICO DE PROPIETARIOS (Meta) ============ -->
+<script>
+  // Página de administración para propietarios: cada botón de contacto (formulario, WhatsApp, email, agenda) manda
+  // el evento personalizado PropietarioInteres, para armar públicos de propietarios. Sin datos personales.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    var acc = /wa\.me|whatsapp\.com|^whatsapp:/.test(h) ? 'whatsapp' : /^mailto:/.test(h) ? 'email' : /agendar|agenda/.test(h) ? 'agenda' : /#formulario$/.test(h) ? 'formulario' : '';
+    if (acc && window.fbEvC) fbEvC('PropietarioInteres', { accion: acc });
   }, true);
 </script>
 </head>
@@ -3694,6 +3632,8 @@ document.querySelectorAll('.manifesto-big').forEach(el => manifestoObserver.obse
         try { data = await resp.json(); } catch(_) { data = { ok: resp.ok, message: resp.ok ? 'Mensagem enviada' : 'Ocorreu um erro' }; }
 
         if (data.ok) {
+          if (window.fbEv) fbEv('Lead', { content_category: 'propietarios' });
+          if (window.fbEvC) fbEvC('PropietarioInteres', { accion: 'formulario_enviado' });
           form.reset();
           const shown = showToast('Recebemos <em>sua mensagem.</em>', data.message || 'Obrigado por entrar em contato. Responderemos em breve.', true);
           if (!shown) showInline('<strong>Mensagem enviada!</strong> ' + (data.message || 'Obrigado por entrar em contato. Responderemos em breve.'), true);
