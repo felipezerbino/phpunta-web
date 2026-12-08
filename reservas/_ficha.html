@@ -977,7 +977,9 @@ async function compartir(conFechas) {
   $('#compPop').classList.remove('open');
   const url = urlCompartir(conFechas);
   const texto = P.titulo + (conFechas && S.llegada && S.salida ? ' · del ' + fechaLarga(S.llegada) + ' al ' + fechaLarga(S.salida) : '');
-  if (navigator.share) { try { await navigator.share({ title: P.titulo, text: texto, url: url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  // El link va DENTRO del texto: con "Copiar" del menú del iPhone/Mac, texto y link quedaban separados
+  // y al pegarlo fuera de WhatsApp (p. ej. en Comunicaciones) se perdía el link.
+  if (navigator.share) { try { await navigator.share({ title: P.titulo, text: texto + '\n' + url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(url); toast('Link copiado. Ya lo podés pegar donde quieras.'); }
   catch (e) { window.prompt('Copiá el link:', url); }
 }
