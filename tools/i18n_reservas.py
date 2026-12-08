@@ -891,6 +891,18 @@ ES: 'Copiá el link:'¦
 PT: 'Copie o link:'¦
 EN: 'Copy the link:'¦
 
+ES: 'Hola! De la selección que me mandaron, me interesa '¦
+PT: 'Olá! Da seleção que me enviaram, tenho interesse em '¦
+EN: 'Hello! From the selection you sent me, I am interested in '¦
+
+ES: >Me interesa esta</button>¦
+PT: >Tenho interesse</button>¦
+EN: >I am interested</button>¦
+
+ES: ' (del '¦
+PT: ' (de '¦
+EN: ' (from '¦
+
 ES: 'Hola! Vi la selección de propiedades que me mandaron: '¦
 PT: 'Olá! Vi a seleção de propriedades que me enviaram: '¦
 EN: 'Hello! I saw the selection of properties you sent me: '¦

@@ -139,8 +139,9 @@ body.modo-equipo .fab-map, body.modo-equipo .wa-float { bottom: 84px; }
 .modal .err { color: #a25b4a; font-size: 14px; margin-top: 10px; }
 .modal .nota { font-size: 13px; color: var(--text-soft); margin-top: 8px; }
 /* Vista de una selección (?sel=) */
-body.ver-sel .search, body.ver-sel .fbar, body.ver-sel .mapbox, body.ver-sel .fab-map, body.ver-sel .zona-act { display: none !important; }
-body.ver-sel .layout { grid-template-columns: 1fr !important; }
+body.ver-sel .search, body.ver-sel .fbar, body.ver-sel .zona-act, body.ver-sel .map-search, body.ver-sel .map-auto { display: none !important; }
+.me-int { display: block; width: 100%; margin-top: 10px; background: var(--navy); color: var(--cream); border: 0; border-radius: 3px; padding: 11px 12px; font-size: 13.5px; letter-spacing: .03em; cursor: pointer; }
+.me-int:hover { background: #1b2d44; }
 .sel-head { margin-top: 22px; background: rgba(250,247,240,.08); border: 1px solid rgba(201,168,76,.35); border-radius: 4px; padding: 16px 18px; }
 .sel-head b { color: var(--gold); }
 .sel-head .nota-sel { margin-top: 8px; color: var(--cream); white-space: pre-line; }
@@ -1107,7 +1108,7 @@ function tarjeta(p) {
     (fotos.length > 1 ? '<button type="button" class="ph-arr l" aria-label="Foto anterior">‹</button><button type="button" class="ph-arr r" aria-label="Foto siguiente">›</button><div class="ph-dots">' + fotos.map(function (u, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') +
     (esInm(p) ? '<span class="ph-tag inm" title="Reservás y pagás online, sin esperar aprobación">⚡ Reserva inmediata</span>' : (p.frente_mar ? '<span class="ph-tag">Frente al mar</span>' : '')) + '<button type="button" class="sel-ck' + (SEL.indexOf(p.slug) >= 0 ? ' on' : '') + '" aria-label="Sumar a la selección">' + (SEL.indexOf(p.slug) >= 0 ? '✓' : '+') + '</button>' + (nr ? '<span class="ph-off">' + esc(nr.m) + '</span>' : '') + '</div>' +
     '<div class="cinfo"><div class="cz">' + esc(BARRIO_NOMBRE[p.barrio] || 'Punta del Este') + ' · ' + (p.tipo === 'casa' ? 'Casa' : 'Apartamento') + '</div><h3 class="ct">' + esc(p.titulo) + '</h3>' +
-    iconosHtml(p) + '<div class="cp">' + lineaPrecio(p) + '</div></div>';
+    iconosHtml(p) + '<div class="cp">' + lineaPrecio(p) + '</div>' + (VER_SEL && SEL_WA && !noReservable(p) ? '<button type="button" class="me-int">Me interesa esta</button>' : '') + '</div>';
   // Carrusel: flechas en PC, deslizar en el teléfono.
   if (fotos.length > 1) {
     let i = 0;
@@ -1147,6 +1148,13 @@ function tarjeta(p) {
     a.addEventListener('click', function (e) { if (mov) { e.preventDefault(); mov = false; } });
   }
   a.querySelector('.sel-ck').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); selToggle(p.slug, this); });
+  const mi = a.querySelector('.me-int');
+  if (mi) mi.addEventListener('click', function (e) {
+    e.preventDefault(); e.stopPropagation(); selClic(p.slug);
+    const f = S.llegada && S.salida ? ' (del ' + fechaCorta(S.llegada) + ' al ' + fechaCorta(S.salida) + ')' : '';
+    window.open('https://api.whatsapp.com/send/?phone=' + encodeURIComponent(SEL_WA) + '&text=' + encodeURIComponent('Hola! De la selección que me mandaron, me interesa ' + p.titulo + f + '.'), '_blank', 'noopener');
+  });
+  if (VER_SEL) a.addEventListener('click', function () { selClic(p.slug); });
   a.addEventListener('mouseenter', function () { resaltar(p.slug, true); });
   a.addEventListener('mouseleave', function () { resaltar(p.slug, false); });
   return a;
@@ -1161,6 +1169,7 @@ function initMapa() {
   capa = L.layerGroup().addTo(map);
   map.on('moveend', function () {
     if (moviendoPorCodigo) { moviendoPorCodigo = false; return; }
+    if (VER_SEL) return;
     if ($('#chkAuto').checked) { S.bounds = map.getBounds(); aplicarSinMapa(); }
     else $('#mapSearch').classList.add('on');
   });
@@ -1300,6 +1309,16 @@ else if (Q.get('equipo')) setTimeout(function () { modoEquipo(true); }, 300);
 selPintarBarra();
 
 // Vista de una selección (?sel=ID): solo esas propiedades, con las fechas y los precios que armó el equipo.
+// selClic: avisa al servidor qué propiedad abrió (sirve para recomendar en el seguimiento). No cuenta al equipo.
+let SEL_WA = '';
+function selClic(slug) {
+  try {
+    const id = Q.get('sel'); if (!id || teamToken()) return;
+    const b = JSON.stringify({ id: id, slug: slug }), u = API + '/web/seleccion/clic';
+    if (navigator.sendBeacon && navigator.sendBeacon(u, new Blob([b], { type: 'text/plain' }))) return;
+    fetch(u, { method: 'POST', body: b, headers: { 'Content-Type': 'text/plain' }, keepalive: true }).catch(function () {});
+  } catch (e) {}
+}
 async function verSeleccion(id) {
   VER_SEL = true; document.body.classList.add('ver-sel');
   const j = await api('/web/seleccion?id=' + encodeURIComponent(id) + '&lang=' + LANG);
@@ -1309,6 +1328,7 @@ async function verSeleccion(id) {
   SELCOT = (s.desde && !s.pasada) ? {} : null;
   (j.propiedades || []).forEach(function (p) { if (SELCOT && p.cotizacion) SELCOT[p.slug] = p.cotizacion; });
   CAT = j.propiedades || [];
+  if (j.cfg && j.cfg.whatsapp) SEL_WA = String(j.cfg.whatsapp).replace(/\D/g, '');
   if (j.cfg && j.cfg.whatsapp) $('#waFloat').href = 'https://api.whatsapp.com/send/?phone=' + encodeURIComponent(j.cfg.whatsapp) + '&text=' + encodeURIComponent('Hola! Vi la selección de propiedades que me mandaron: ' + location.href.replace(/[?&]api=[^&]*/, ''));
   const n = s.desde && s.hasta ? noches(s.desde, s.hasta) : 0;
   const h1 = document.querySelector('.hero h1'), sub = document.querySelector('.hero p'), eb = document.querySelector('.hero .eyebrow');
@@ -1318,7 +1338,7 @@ async function verSeleccion(id) {
   if (s.nota) { const d = document.createElement('div'); d.className = 'sel-head'; d.innerHTML = '<div class="nota-sel">' + esc(s.nota) + '</div>'; sub.after(d); }
   const v = document.createElement('p'); v.style.marginTop = '14px'; v.innerHTML = '<a href="' + BASE + '" style="color:var(--gold);text-decoration:underline">Ver todas nuestras propiedades</a>'; document.querySelector('.hero .container').appendChild(v);
   urlEstado = function () {};   // la URL de la selección no se toca
-  await aplicar(false);
+  await aplicar(true);
   if (j.seleccion && j.seleccion.retiradas) { const vac = $('#vacio'); vac.hidden = false; vac.innerHTML = '<p>' + j.seleccion.retiradas + (j.seleccion.retiradas === 1 ? ' propiedad de esta selección ya no está disponible.' : ' propiedades de esta selección ya no están disponibles.') + '</p>'; }
 }
 
