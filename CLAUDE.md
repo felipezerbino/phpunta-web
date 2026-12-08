@@ -53,6 +53,10 @@ Cloudflare: no se usa (la zona se dio de baja el 2-nov-2026; Felipe decidió no 
 - Bases y condiciones y Reglas de la casa: `tools/legales_reserva.py` → `python3 tools/generar-legales.py` arma
   `condiciones-reserva.html`, `reglas-de-la-casa.html` y sus versiones PT/EN. La reserva exige aceptar los dos y la política
   (backend v2.753). Horarios de las reglas: check-in 16 h, check-out 10 h.
+- **Selección por link que convierte (8-dic-2026, backend v2.890):** con `?sel=` la lista muestra el mapa con las opciones,
+  cada tarjeta tiene "Me interesa esta" (abre WhatsApp de Reservas con la propiedad y las fechas) y `selClic` avisa a
+  `POST /web/seleccion/clic` qué ficha se abrió o tocó (sin el equipo; responde siempre igual). El seguimiento de la IA
+  recomienda la ficha más vista. Textos nuevos con sus pares PT/EN en `tools/i18n_reservas.py`.
 
 ## Central de reservas (`reservasnueva/`, historia — fase 1 vitrina, 11-nov-2026)
 Reemplaza al sitio de reservas de Avantio (reservas.phpunta.uy). Oculta: `noindex`, fuera del sitemap y sin links desde la web; se publica cuando Felipe la apruebe (ahí: sacar noindex, canonical, sitemap, links del menú y decidir la URL final — `alquileres/` ya está habilitada en el receptor).
