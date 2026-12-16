@@ -354,6 +354,10 @@ details.pol[open] summary { margin-bottom: 4px; }
 .badge-inm { display: inline-flex; align-items: center; gap: 6px; background: var(--navy); color: var(--gold-soft, #e3c98a); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border-radius: 2px; margin-top: 8px; }
 .badge-inm svg { width: 13px; height: 13px; }
 .modo-nota { font-size: 12.5px; color: var(--text-muted); text-align: center; margin-top: 8px; line-height: 1.5; }
+.rmod .telrow { display: flex; gap: 8px; }
+.rmod .telrow select { flex: 0 0 44%; min-width: 0; box-sizing: border-box; border: 1px solid var(--border-light); border-radius: 3px; padding: 11px 8px; font-size: 16px; font-family: inherit; background: #fff; color: var(--navy); }
+.rmod .telrow input { flex: 1 1 auto; min-width: 0; }
+.rmod .telnota { font-size: 12.5px; color: var(--muted, #6b7280); margin: 6px 0 0; min-height: 1em; }
 .rmod textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border-light); border-radius: 3px; padding: 12px; font-size: 16px; font-family: inherit; min-height: 74px; resize: vertical; }
 .rmod .ok-sol { padding: 6px 0 4px; font-size: 15px; line-height: 1.6; }
 /* TOPBAR y PIE: copiados tal cual de la web (index.html) */
@@ -1346,11 +1350,67 @@ function polResumen(pol) {
   return p.length ? '<p class="polres">✓ ' + esc(p.join(' · ')) + '</p>' : '';
 }
 const ICO_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+/* Teléfono con país OBLIGATORIO (16-dic): el número sale siempre con + y código de país, así el equipo lo abre en
+   WhatsApp sin adivinar. El país se elige en una lista (nombres en el idioma de la página); se puede escribir el número
+   completo con + o 00 y la lista se ajusta sola. Argentina: se agrega el 9 de los celulares si falta. */
+const TEL_PAISES = [['UY','598'],['AR','54'],['BR','55'],['CL','56'],['PY','595'],
+  ['AE','971'],['AT','43'],['AU','61'],['BE','32'],['BO','591'],['CA','1'],['CH','41'],['CN','86'],['CO','57'],['CR','506'],
+  ['CZ','420'],['DE','49'],['DK','45'],['DO','1'],['EC','593'],['ES','34'],['FI','358'],['FR','33'],['GB','44'],['GR','30'],
+  ['GT','502'],['HN','504'],['HU','36'],['IE','353'],['IL','972'],['IN','91'],['IT','39'],['JP','81'],['KR','82'],['LU','352'],
+  ['MX','52'],['NI','505'],['NL','31'],['NO','47'],['NZ','64'],['PA','507'],['PE','51'],['PL','48'],['PR','1'],['PT','351'],
+  ['RO','40'],['RU','7'],['SE','46'],['SV','503'],['TR','90'],['UA','380'],['US','1'],['VE','58'],['ZA','27']];
+const TEL_NAC_MAX = { UY: 9, AR: 11, BR: 11, PY: 10, CL: 9 };
+function telCodigo(iso) { const x = TEL_PAISES.find(function (q) { return q[0] === iso; }); return x ? x[1] : ''; }
+function telNombre(iso) { try { return new Intl.DisplayNames([LANG], { type: 'region' }).of(iso) || iso; } catch (e) { return iso; } }
+function telBandera(iso) { try { return String.fromCodePoint.apply(null, iso.split('').map(function (c) { return 127397 + c.charCodeAt(0); })); } catch (e) { return ''; } }
+function telOpciones(sel) {
+  const prim = TEL_PAISES.slice(0, 5), resto = TEL_PAISES.slice(5).sort(function (a, b) { return telNombre(a[0]).localeCompare(telNombre(b[0]), LANG); });
+  const op = function (q) { return '<option value="' + q[0] + '"' + (q[0] === sel ? ' selected' : '') + '>' + telBandera(q[0]) + ' +' + q[1] + ' ' + esc(telNombre(q[0])) + '</option>'; };
+  return '<option value=""' + (sel ? '' : ' selected') + '>Elegí el país</option>' + prim.map(op).join('') + '<option disabled>──────────</option>' + resto.map(op).join('') +
+    '<option value="OT"' + (sel === 'OT' ? ' selected' : '') + '>Otro país (escribí el número con +)</option>';
+}
+// País del número escrito con + (el código más largo que coincide; ante +1 conserva el que ya estaba elegido si es +1).
+function telPaisDe(dig, actual) {
+  let best = null;
+  TEL_PAISES.forEach(function (q) { if (dig.indexOf(q[1]) === 0 && (!best || q[1].length > best[1].length)) best = q; });
+  if (!best) return null;
+  if (actual && telCodigo(actual) === best[1]) return actual;
+  return best[1] === '1' ? 'US' : best[0];
+}
+// Devuelve { ok, tel: '+CC número', iso } o { ok:false, err: 'pais'|'corto'|'ar15' }.
+function telArmar(iso, raw) {
+  let v = String(raw || '').trim(), dig = v.replace(/\D/g, '');
+  const intl = /^\s*(\+|00)/.test(v);
+  if (intl) { if (v.replace(/^\s*/, '').indexOf('00') === 0) dig = dig.replace(/^00/, ''); const p = telPaisDe(dig, iso); if (p) iso = p; else if (dig.length >= 8 && dig.length <= 15) return { ok: true, tel: '+' + dig, iso: 'OT' }; }
+  if (!iso) return { ok: false, err: 'pais' };
+  if (iso === 'OT') { if (intl && dig.length >= 8 && dig.length <= 15) return { ok: true, tel: '+' + dig, iso: 'OT' }; return { ok: false, err: 'otro' }; }
+  const cc = telCodigo(iso);
+  let nac = dig;
+  if (intl) nac = dig.slice(cc.length);
+  else if (dig.indexOf(cc) === 0 && dig.length >= cc.length + 8 && dig.length > (TEL_NAC_MAX[iso] || 10)) nac = dig.slice(cc.length);
+  if (iso !== 'IT') nac = nac.replace(/^0+/, '');
+  if (iso === 'AR') {
+    if (nac.length === 10 && nac[0] !== '9') nac = '9' + nac;
+    if (nac.length !== 11 || nac[0] !== '9') return { ok: false, err: nac.length > 11 ? 'ar15' : 'corto' };
+  }
+  if (nac.length < 6 || (cc + nac).length > 15) return { ok: false, err: 'corto' };
+  return { ok: true, tel: '+' + cc + ' ' + nac, iso: iso };
+}
+function telPaisInicial(guardado) {
+  if (guardado && (guardado === 'OT' || telCodigo(guardado))) return guardado;
+  try { const reg = (navigator.languages || [navigator.language]).map(function (l) { const m = /-([A-Za-z]{2})$/.exec(l || ''); return m ? m[1].toUpperCase() : ''; }).find(function (r) { return r && telCodigo(r); }); return reg || ''; } catch (e) { return ''; }
+}
+
 function abrirFormulario() {
   if (!(COT && COT.estado === 'ok')) { cerrarReserva(); return; }
   const c = COT, pol = c.politica || {}, inm = c.modo === 'inmediata';
   const bg = modalBg();
   const g = function (k) { try { return localStorage.getItem('phweb_res_' + k) || ''; } catch (e) { return ''; } };
+  const telIni = (function () {
+    let iso = telPaisInicial(g('pa')), num = g('t');
+    if (/^\s*(\+|00)/.test(num)) { const d = num.replace(/\D/g, '').replace(/^00/, ''); const p = telPaisDe(d, iso); if (p) { iso = p; num = d.slice(telCodigo(p).length); } }
+    return { iso: iso, num: num };
+  })();
   const doble = pagoDoble(c);
   let pagoSel = 'sena';
   const esTot = function () { return pagoSel === 'total' || !!pol.pago_total; };
@@ -1366,7 +1426,8 @@ function abrirFormulario() {
     '<div class="res"><b>' + esc(P.titulo) + '</b><br>' + fechaLarga(S.llegada) + ' al ' + fechaLarga(S.salida) + ' · ' + c.noches + (c.noches === 1 ? ' noche' : ' noches') + ' · ' + huespedes() + (huespedes() === 1 ? ' huésped' : ' huéspedes') +
     '<br>Total ' + usd(c.total) + ' (incluye la limpieza) · <span id="rResP">' + resP() + '</span></div>' +
     '<form id="rmodF" novalidate><label for="rN">Nombre y apellido</label><input type="text" id="rN" autocomplete="name" maxlength="120" value="' + esc(g('n')) + '" />' +
-    '<label for="rT">Teléfono (WhatsApp, con código de país)</label><input type="tel" id="rT" autocomplete="tel" maxlength="24" placeholder="+598 99 123 456" value="' + esc(g('t')) + '" />' +
+    '<label for="rPa">Teléfono (WhatsApp)</label><div class="telrow"><select id="rPa" aria-label="País">' + telOpciones(telIni.iso) + '</select>' +
+    '<input type="tel" id="rT" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="99 123 456" aria-label="Número" value="' + esc(telIni.num) + '" /></div><p class="telnota" id="rTn"></p>' +
     '<label for="rE">Email</label><input type="email" id="rE" autocomplete="email" maxlength="160" value="' + esc(g('e')) + '" />' +
     (inm ? '' : '<label for="rM">Mensaje para el equipo (opcional)</label><textarea id="rM" maxlength="800" placeholder="Contanos quiénes viajan y cualquier pedido especial.">' + esc(g('m')) + '</textarea>') +
     pagoOp + '<div id="rPolW">' + polResumen(pol) + polHtml(pol, false, true) + '</div>' +
@@ -1391,7 +1452,18 @@ function abrirFormulario() {
   };
   // Lo escrito se guarda en este dispositivo a medida que se tipea (vuelve al reabrir).
   [['rN', 'n'], ['rT', 't'], ['rE', 'e'], ['rM', 'm']].forEach(function (x) { const i = $('#' + x[0]); if (i) i.addEventListener('input', function () { try { localStorage.setItem('phweb_res_' + x[1], i.value); } catch (e) {} }); });
-  const CAMPO = { rN: 'nombre', rT: 'telefono', rE: 'email', rM: 'mensaje', rA: 'acepta' };
+  // País y número: el país se recuerda; si se escribe el número con + la lista se ajusta sola; abajo se ve a qué número se va a escribir.
+  const telNota = function () {
+    const n = $('#rTn'); if (!n) return;
+    const v = $('#rT').value.trim();
+    if (/^\s*(\+|00)/.test(v)) { const d = v.replace(/\D/g, '').replace(/^00/, ''); const p = telPaisDe(d, $('#rPa').value); if (p && p !== $('#rPa').value) { $('#rPa').value = p; try { localStorage.setItem('phweb_res_pa', p); } catch (e) {} } }
+    const r = telArmar($('#rPa').value, v);
+    n.textContent = r.ok && v.replace(/\D/g, '').length >= 6 ? 'Te escribimos al ' + r.tel : '';
+  };
+  $('#rPa').addEventListener('change', function () { try { localStorage.setItem('phweb_res_pa', $('#rPa').value); } catch (e) {} telNota(); });
+  $('#rT').addEventListener('input', telNota);
+  telNota();
+  const CAMPO = { rN: 'nombre', rPa: 'pais', rT: 'telefono', rE: 'email', rM: 'mensaje', rA: 'acepta' };
   $('#rmodF').addEventListener('focusin', function (e) { const t = e.target; if (!t) return; FORM.ultimo = CAMPO[t.id] || (t.name === 'rP' ? 'pago' : FORM.ultimo); });
   if (doble) $('#rmodF').addEventListener('change', function (e) {
     if (!e.target || e.target.name !== 'rP') return;
@@ -1406,17 +1478,20 @@ function abrirFormulario() {
     if (p) { e.preventDefault(); const d = $('#rPolW details'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }
   });
   // En el teléfono no se pone el foco solo (abriría el teclado y taparía el formulario).
-  if (!esTactil()) setTimeout(function () { const x = [$('#rN'), $('#rT'), $('#rE')].find(function (e) { return e && !e.value; }) || $('#rA'); if (x) x.focus(); }, 50);
+  if (!esTactil()) setTimeout(function () { const x = [$('#rN'), $('#rPa'), $('#rT'), $('#rE')].find(function (e) { return e && !e.value; }) || $('#rA'); if (x) x.focus(); }, 50);
   $('#rmodF').onsubmit = async function (e) {
     e.preventDefault();
-    const nombre = $('#rN').value.trim(), email = $('#rE').value.trim(), tel = $('#rT').value.trim();
+    const nombre = $('#rN').value.trim(), email = $('#rE').value.trim(), telR = telArmar($('#rPa').value, $('#rT').value), tel = telR.ok ? telR.tel : '';
     // El mensaje va arriba del pie fijo (no adentro): si no, el pie crece y tapa la casilla en el teléfono. Se desplaza hasta él.
     const verErr = function () { const bx = $('#rErrBox'), ft = $('#rmodF .rfoot'); if (!bx || !$('#rErr').textContent) return; bx.style.scrollMarginBottom = ((ft ? ft.offsetHeight : 0) + 12) + 'px'; bx.scrollIntoView({ block: 'nearest' }); };
     const errMsg = function (t) { $('#rErr').textContent = t; $('#rErrAlt').hidden = true; $('#rErrWa').hidden = true; setTimeout(verErr, 0); };
     const campo = function (t, m) { errMsg(t); gaEv('reserva_error', { propiedad: SLUG, modo: modoRes(), motivo: m }); };
     const srv = function (t, m) { errMsg(t); $('#rErrWa').hidden = false; gaEv('reserva_error', { propiedad: SLUG, modo: modoRes(), motivo: m }); };
     if (nombre.length < 3) return campo('Escribí tu nombre y apellido.', 'nombre');
-    if (tel.replace(/\D/g, '').length < 7) return campo('Revisá el teléfono (con código de país).', 'telefono');
+    if (telR.err === 'pais') return campo('Elegí el país de tu teléfono.', 'pais');
+    if (telR.err === 'otro') return campo('Escribí el número completo, empezando con + y el código de tu país.', 'telefono');
+    if (telR.err === 'ar15') return campo('Para Argentina escribí el código de área sin el 0 y el número sin el 15 (ej.: 11 2345 6789).', 'telefono');
+    if (!telR.ok) return campo('Revisá el teléfono.', 'telefono');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return campo('Revisá el email.', 'email');
     if (!$('#rA').checked) return campo('Para seguir, aceptá la política de cancelación, las bases y condiciones y las reglas de la casa.', 'acepta');
     errMsg('');
@@ -1425,7 +1500,7 @@ function abrirFormulario() {
     let win = null;
     if (inm) { try { win = window.open('', '_blank'); if (win) win.document.write('<!doctype html><meta charset="utf-8"><title>Preparando el pago…</title><body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:90vh;color:#0d1b2a">Preparando el pago…</body>'); } catch (eW) { win = null; } }
     const cerrarWin = function () { try { if (win && !win.closed) win.close(); } catch (eC) {} };
-    try { localStorage.setItem('phweb_res_n', nombre); localStorage.setItem('phweb_res_e', email); localStorage.setItem('phweb_res_t', tel); } catch (e2) {}
+    try { localStorage.setItem('phweb_res_n', nombre); localStorage.setItem('phweb_res_e', email); localStorage.setItem('phweb_res_t', $('#rT').value.trim()); localStorage.setItem('phweb_res_pa', $('#rPa').value); } catch (e2) {}
     const b = $('#rOk'), txtB = b.textContent; b.disabled = true; b.textContent = inm ? 'Preparando el pago…' : 'Enviando…';
     const msj = $('#rM') ? $('#rM').value.trim() : '';
     try {

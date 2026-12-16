@@ -1605,9 +1605,29 @@ ES: <label for="rN">Nombre y apellido</label>¦
 PT: <label for="rN">Nome e sobrenome</label>¦
 EN: <label for="rN">Full name</label>¦
 
-ES: <label for="rT">Teléfono (WhatsApp, con código de país)</label>¦
-PT: <label for="rT">Telefone (WhatsApp, com código do país)</label>¦
-EN: <label for="rT">Phone (WhatsApp, with country code)</label>¦
+ES: <label for="rPa">Teléfono (WhatsApp)</label>¦
+PT: <label for="rPa">Telefone (WhatsApp)</label>¦
+EN: <label for="rPa">Phone (WhatsApp)</label>¦
+
+ES: aria-label="País">¦
+PT: aria-label="País">¦
+EN: aria-label="Country">¦
+
+ES: aria-label="Número" ¦
+PT: aria-label="Número" ¦
+EN: aria-label="Number" ¦
+
+ES: >Elegí el país</option>¦
+PT: >Escolha o país</option>¦
+EN: >Choose your country</option>¦
+
+ES: >Otro país (escribí el número con +)</option>¦
+PT: >Outro país (digite o número com +)</option>¦
+EN: >Other country (type the number with +)</option>¦
+
+ES: 'Te escribimos al '¦
+PT: 'Vamos escrever para '¦
+EN: 'We will message you at '¦
 
 ES: <label for="rM">Mensaje para el equipo (opcional)</label>¦
 PT: <label for="rM">Mensagem para a equipe (opcional)</label>¦
@@ -1717,9 +1737,21 @@ ES: 'Revisá el email.'¦
 PT: 'Confira o e-mail.'¦
 EN: 'Check your email.'¦
 
-ES: 'Revisá el teléfono (con código de país).'¦
-PT: 'Confira o telefone (com código do país).'¦
-EN: 'Check your phone number (with country code).'¦
+ES: 'Revisá el teléfono.'¦
+PT: 'Confira o telefone.'¦
+EN: 'Check your phone number.'¦
+
+ES: 'Elegí el país de tu teléfono.'¦
+PT: 'Escolha o país do seu telefone.'¦
+EN: 'Choose the country of your phone number.'¦
+
+ES: 'Escribí el número completo, empezando con + y el código de tu país.'¦
+PT: 'Digite o número completo, começando com + e o código do seu país.'¦
+EN: 'Type the full number, starting with + and your country code.'¦
+
+ES: 'Para Argentina escribí el código de área sin el 0 y el número sin el 15 (ej.: 11 2345 6789).'¦
+PT: 'Para a Argentina, digite o código de área sem o 0 e o número sem o 15 (ex.: 11 2345 6789).'¦
+EN: 'For Argentina, type the area code without the 0 and the number without the 15 (e.g. 11 2345 6789).'¦
 
 ES: Preparando el pago…¦
 PT: Preparando o pagamento…¦
