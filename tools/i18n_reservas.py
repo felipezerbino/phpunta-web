@@ -1737,6 +1737,22 @@ ES: 'Revisá el email.'¦
 PT: 'Confira o e-mail.'¦
 EN: 'Check your email.'¦
 
+ES: '</b> <small>total · limpieza incluida</small></span>'¦
+PT: '</b> <small>total · limpeza incluída</small></span>'¦
+EN: '</b> <small>total · cleaning included</small></span>'¦
+
+ES: </b> no está libre en esas fechas: el interesado va a ver la fecha libre más cercana.'¦
+PT: </b> não está livre nessas datas: o interessado vai ver a data livre mais próxima.'¦
+EN: </b> is not free on those dates: the guest will see the nearest free dates.'¦
+
+ES: </b> no están libres en esas fechas: el interesado va a ver la fecha libre más cercana de cada una.'¦
+PT: </b> não estão livres nessas datas: o interessado vai ver a data livre mais próxima de cada uma.'¦
+EN: </b> are not free on those dates: the guest will see the nearest free dates for each one.'¦
+
+ES: '<span class="sm alt">Va a mostrar '¦
+PT: '<span class="sm alt">Vai mostrar '¦
+EN: '<span class="sm alt">It will show '¦
+
 ES: 'Revisá el teléfono.'¦
 PT: 'Confira o telefone.'¦
 EN: 'Check your phone number.'¦
