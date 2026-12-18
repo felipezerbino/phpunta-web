@@ -9,7 +9,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '37 9 * * *'   # una vez por día: páginas de propiedades nuevas o con otro título (central de reservas)
+    - cron: '37 */2 * * *'   # cada 2 h: páginas de propiedades nuevas o con otro título (central de reservas); sube solo lo que cambió
   workflow_dispatch:
     inputs:
       completo:
