@@ -1268,6 +1268,21 @@ $('#burger').addEventListener('click', function () { $('#mobileMenu').classList.
 // ── Selecciones: el equipo arma un link con propiedades (con o sin fechas) para mandarle a un interesado ─
 // La sesión del equipo es la misma de las demás plataformas (mismo dominio): Comunicaciones o el Portal interno.
 const TEAM_KEYS = ['phweb_team_token', 'phprop_admin_token', 'php_token'];
+// Copiar al portapapeles: primero el camino que anda en el iPhone (un cuadro de texto seleccionado + copy, dentro del toque);
+// si no, el portapapeles del navegador.
+function copiarTexto(t) {
+  let ok = false;
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, t.length);
+    ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch (e) { ok = false; }
+  if (ok) return Promise.resolve();
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+  return Promise.reject(new Error('clipboard'));
+}
 function teamToken() { for (let i = 0; i < TEAM_KEYS.length; i++) { try { const t = localStorage.getItem(TEAM_KEYS[i]); if (t && t.length > 20) return t; } catch (e) {} } return ''; }
 let SEL = [];
 try { SEL = JSON.parse(sessionStorage.getItem('phweb_sel') || '[]').filter(function (x) { return typeof x === 'string'; }).slice(0, 12); } catch (e) { SEL = []; }
@@ -1344,9 +1359,18 @@ $('#selCrear').addEventListener('click', function () {
       if (r.status === 401) { try { localStorage.removeItem('phweb_team_token'); } catch (e) {} b.disabled = false; b.textContent = 'Crear link'; return loginEquipo(function () { $('#selCrear').click(); }); }
       if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || 'No se pudo crear el link.');
       const url = j.url;
-      $('#selRes').innerHTML = '<label>Link listo para mandar</label><div class="link">' + esc(url) + '</div>';
-      $('#selAcc').innerHTML = '<button type="button" id="selCp">Copiar link</button><a class="pri" style="padding:11px 18px;font-size:13px;border-radius:3px;background:#25d366;color:#fff" target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?text=' + encodeURIComponent(url) + '">Mandar por WhatsApp</a><button type="button" class="pri" id="selFin">Listo</button>';
-      $('#selCp').onclick = function () { navigator.clipboard.writeText(url).then(function () { $('#selCp').textContent = 'Copiado ✓'; }, function () { window.prompt('Copiá el link:', url); }); };
+      // Felipe (19-dic): el link va con una frase como la de Ana (editable). "Copiar" funciona también en el iPhone.
+      const nAlt = conFechas ? SEL.filter(altSel).length : 0;
+      const msjIni = 'Te armé un link especial con las opciones que tengo disponibles según lo que hablamos; ahí vas a ver los precios, fotos de cada una y algunos detalles más:' + '\n' + url +
+        (nAlt ? '\n\n' + (nAlt === 1 ? 'Una de las opciones no está libre justo en esas fechas: ahí vas a ver las fechas libres más cercanas, con su precio.' : 'Algunas opciones no están libres justo en esas fechas: ahí vas a ver las fechas libres más cercanas, con su precio.') : '');
+      $('#selRes').innerHTML = '<label>Link listo para mandar</label><div class="link">' + esc(url) + '</div>' +
+        '<label for="selMsj">Mensaje para mandar (lo podés cambiar)</label><textarea id="selMsj" rows="6">' + esc(msjIni) + '</textarea>';
+      const waHref = function () { return 'https://api.whatsapp.com/send/?text=' + encodeURIComponent($('#selMsj').value.trim() || url); };
+      $('#selAcc').innerHTML = '<button type="button" id="selCm">Copiar mensaje</button><button type="button" id="selCp">Copiar link</button><a class="pri" id="selWa" style="padding:11px 18px;font-size:13px;border-radius:3px;background:#25d366;color:#fff" target="_blank" rel="noopener" href="' + esc(waHref()) + '">Mandar por WhatsApp</a><button type="button" class="pri" id="selFin">Listo</button>';
+      $('#selMsj').addEventListener('input', function () { $('#selWa').href = waHref(); });
+      const copiarBtn = function (btn, txt, txtOk) { copiarTexto(txt).then(function () { btn.textContent = txtOk; }, function () { window.prompt('Copiá el link:', txt); }); };
+      $('#selCp').onclick = function () { copiarBtn(this, url, 'Copiado ✓'); };
+      $('#selCm').onclick = function () { copiarBtn(this, $('#selMsj').value.trim() || url, 'Mensaje copiado ✓'); };
       $('#selFin').onclick = function () { SEL = []; selGuardar(); document.querySelectorAll('.sel-ck.on').forEach(function (x) { x.classList.remove('on'); x.textContent = '+'; }); cerrarModal(); modoEquipo(false); };
     } catch (e) { $('#selE').textContent = e.message; b.disabled = false; b.textContent = 'Crear link'; }
   };

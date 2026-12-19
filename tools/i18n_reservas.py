@@ -1753,6 +1753,30 @@ ES: '<span class="sm alt">Va a mostrar '¦
 PT: '<span class="sm alt">Vai mostrar '¦
 EN: '<span class="sm alt">It will show '¦
 
+ES: 'Te armé un link especial con las opciones que tengo disponibles según lo que hablamos; ahí vas a ver los precios, fotos de cada una y algunos detalles más:'¦
+PT: 'Preparei um link especial com as opções que tenho disponíveis conforme conversamos; ali você vai ver os preços, fotos de cada uma e mais alguns detalhes:'¦
+EN: 'I put together a special link with the options I have available based on what we talked about; there you will see the prices, photos of each one and a few more details:'¦
+
+ES: 'Una de las opciones no está libre justo en esas fechas: ahí vas a ver las fechas libres más cercanas, con su precio.'¦
+PT: 'Uma das opções não está livre exatamente nessas datas: ali você vai ver as datas livres mais próximas, com o preço.'¦
+EN: 'One of the options is not free on exactly those dates: there you will see the nearest free dates, with their price.'¦
+
+ES: 'Algunas opciones no están libres justo en esas fechas: ahí vas a ver las fechas libres más cercanas, con su precio.'¦
+PT: 'Algumas opções não estão livres exatamente nessas datas: ali você vai ver as datas livres mais próximas, com o preço.'¦
+EN: 'Some options are not free on exactly those dates: there you will see the nearest free dates, with their price.'¦
+
+ES: <label for="selMsj">Mensaje para mandar (lo podés cambiar)</label>¦
+PT: <label for="selMsj">Mensagem para enviar (você pode mudar)</label>¦
+EN: <label for="selMsj">Message to send (you can edit it)</label>¦
+
+ES: id="selCm">Copiar mensaje<¦
+PT: id="selCm">Copiar mensagem<¦
+EN: id="selCm">Copy message<¦
+
+ES: 'Mensaje copiado ✓'¦
+PT: 'Mensagem copiada ✓'¦
+EN: 'Message copied ✓'¦
+
 ES: 'Revisá el teléfono.'¦
 PT: 'Confira o telefone.'¦
 EN: 'Check your phone number.'¦
