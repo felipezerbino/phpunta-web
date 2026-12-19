@@ -1777,6 +1777,22 @@ ES: 'Mensaje copiado ✓'¦
 PT: 'Mensagem copiada ✓'¦
 EN: 'Message copied ✓'¦
 
+ES: 'Opciones para tu estadía ' + rangoTxt¦
+PT: 'Opções para a sua estadia ' + rangoTxt¦
+EN: 'Options for your stay ' + rangoTxt¦
+
+ES: 'Opciones para tu estadía en Punta del Este'¦
+PT: 'Opções para a sua estadia em Punta del Este'¦
+EN: 'Options for your stay in Punta del Este'¦
+
+ES: 'Elegimos estas propiedades pensando en tu estadía. Los precios que ves son finales: incluyen la limpieza y no tienen las comisiones de las plataformas. Si alguna no está libre justo en tus fechas, te mostramos las fechas libres más cercanas, con su precio.'¦
+PT: 'Escolhemos estes imóveis pensando na sua estadia. Os preços que você vê são finais: incluem a limpeza e não têm as comissões das plataformas. Se algum não estiver livre exatamente nas suas datas, mostramos as datas livres mais próximas, com o preço.'¦
+EN: 'We picked these properties with your stay in mind. The prices you see are final: cleaning is included and there are no platform fees. If one is not free on exactly your dates, we show you the nearest free dates, with their price.'¦
+
+ES: 'Elegimos estas propiedades pensando en tu estadía. Elegí las fechas en cada una para ver la disponibilidad y el precio final, con la limpieza incluida y sin las comisiones de las plataformas.'¦
+PT: 'Escolhemos estes imóveis pensando na sua estadia. Escolha as datas em cada um para ver a disponibilidade e o preço final, com a limpeza incluída e sem as comissões das plataformas.'¦
+EN: 'We picked these properties with your stay in mind. Choose the dates on each one to see availability and the final price, with cleaning included and no platform fees.'¦
+
 ES: 'Revisá el teléfono.'¦
 PT: 'Confira o telefone.'¦
 EN: 'Check your phone number.'¦
