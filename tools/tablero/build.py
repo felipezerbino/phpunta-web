@@ -211,6 +211,9 @@ gsc_tot["ctr"] = round(gsc_tot["clics"] / gsc_tot["impresiones"] * 100, 2) if gs
 gsc_tot["posicion"] = round(sum(r["position"] * r["impressions"] for r in g_dias_act) / gsc_tot["impresiones"], 1) if gsc_tot["impresiones"] else None
 ant_dias = [r for r in gd if F["pini"] <= r["date"] <= F["pfin"]]
 gsc_tot_ant = {"clics": sum(r["clicks"] for r in ant_dias), "dias": len(ant_dias)}
+# misma cantidad de días que la semana actual (Search Console llega con atraso)
+_ant_mismos = sorted(ant_dias, key=lambda r: r["date"])[:len(g_dias_act)]
+gsc_tot_ant["clics_mismos_dias"] = sum(r["clicks"] for r in _ant_mismos) if len(_ant_mismos) == len(g_dias_act) else None
 
 # ---------- Reservas ----------
 rs = {r["sem_atras"]: r for r in sb.get("reservas_semana", [])}
@@ -247,13 +250,13 @@ kpis = [
     {"id": "costo", "nombre": "Costo por conversación", "actual": costo, "anterior": costo_ant, "formato": "uyu", "bueno": "baja",
      "nota": "gasto de campañas de mensajes ÷ sus conversaciones"},
     {"id": "visitas", "nombre": "Personas en phpunta.uy", "actual": visitas_central, "anterior": ga4.get("total_anterior", {}).get("active_users"), "formato": "n", "bueno": "sube",
-     "nota": "la semana anterior tiene 6 de 7 días (GA4 mide desde el 24-nov)"},
+     "nota": "" if ga4.get("total_anterior") else "sin dato de la semana anterior"},
     {"id": "web", "nombre": "Reservas y solicitudes web", "actual": web_act, "anterior": web_ant, "formato": "n", "bueno": "sube",
      "nota": "ninguna pagada todavía" if not ws.get(0, {}).get("aprobada") else f"{ws.get(0, {}).get('aprobada')} pagada o aprobada"},
     {"id": "directas", "nombre": "Reservas directas confirmadas", "actual": dir_act, "anterior": dir_ant, "formato": "n", "bueno": "sube",
      "nota": f"Airbnb: {abnb_act} (antes {abnb_ant})"},
-    {"id": "organico", "nombre": "Clics desde Google orgánico", "actual": gsc_tot["clics"], "anterior": None, "formato": "n", "bueno": "sube",
-     "nota": f"{gsc_tot['dias']} de 7 días con datos (Search Console llega con atraso)"},
+    {"id": "organico", "nombre": "Clics desde Google orgánico", "actual": gsc_tot["clics"], "anterior": gsc_tot_ant.get("clics_mismos_dias"), "formato": "n", "bueno": "sube",
+     "nota": (f"{gsc_tot['dias']} de 7 días con datos (Search Console llega con atraso); se compara con los mismos {gsc_tot['dias']} días de la semana anterior" if gsc_tot['dias'] < 7 else "")},
 ]
 
 # ---------- Lecturas (armadas desde los números) ----------
@@ -284,7 +287,6 @@ faltantes = [
     {"dato": "Conversaciones de WhatsApp desde anuncios de la semana anterior", "motivo": "El registro de mensajes de WhatsApp se guarda 7 días."},
     {"dato": "Clics a WhatsApp por ubicación", "motivo": "El parámetro «ubicacion» no está registrado como dimensión en GA4."},
     {"dato": "Search Console de los últimos 2 días", "motivo": "Google publica esos datos con atraso."},
-    {"dato": "Eventos reserva_* de lunes y martes", "motivo": "Existen desde el 2-dic: esta semana cuentan 5 de 7 días."},
 ]
 
 for r in kpis + social:
