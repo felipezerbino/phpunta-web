@@ -273,6 +273,7 @@ body.mapa-movil .zona-act.on { position: fixed; left: 16px; right: 16px; bottom:
 .ph-dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 5px; }
 .ph-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.55); }
 .ph-dots i.on { background: #fff; }
+.ph-dots i.chico { transform: scale(.6); }
 .ph-tag.inm { background: var(--navy); color: #e3c98a; }
 .ph-tag { position: absolute; top: 12px; left: 12px; background: rgba(13,27,42,.85); color: var(--cream); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; padding: 5px 10px; border-radius: 2px; }
 .cinfo { padding: 12px 2px 0; }
@@ -1138,6 +1139,17 @@ function iconosHtml(p) {
   if (!cap.length && !ext.length) return '';
   return '<div class="cic">' + cap.join('') + (cap.length && ext.length ? '<span class="sep"></span>' : '') + ext.join('') + '</div>';
 }
+// Todas las fotos de una propiedad (una sola consulta por propiedad y por página).
+const FOTOS_PEDIDAS = {};
+function fotosDe(slug) {
+  if (!FOTOS_PEDIDAS[slug]) {
+    FOTOS_PEDIDAS[slug] = fetch(API + '/web/fotos?slug=' + encodeURIComponent(slug), { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return (d && Array.isArray(d.fotos)) ? d.fotos : []; })
+      .catch(function () { delete FOTOS_PEDIDAS[slug]; return []; });
+  }
+  return FOTOS_PEDIDAS[slug];
+}
 function tarjeta(p) {
   const a = document.createElement('a');
   const d = DISPO && DISPO[p.slug];
@@ -1145,18 +1157,41 @@ function tarjeta(p) {
   a.className = 'card' + (nr ? ' apagada' : '');
   a.href = BASE + encodeURIComponent(p.slug) + '/' + qsFicha(nr && nr.alt);
   a.dataset.slug = p.slug;
-  const fotos = (p.fotos && p.fotos.length ? p.fotos : []).slice(0, 6);
+  // 24-dic (Felipe): el catálogo trae 6 fotos y cuántas hay (nfotos); las demás se piden cuando empieza a pasar fotos.
+  const fotos = (p.fotos && p.fotos.length ? p.fotos : []).slice();
+  const total = fotos.length ? Math.max(fotos.length, Math.min(40, p.nfotos | 0)) : 0;
+  const nDots = Math.min(total, 5);
   a.innerHTML = '<div class="ph"><div class="ph-track">' +
     (fotos.length ? fotos.map(function (u, i) { return '<img src="' + esc(u) + '" alt="' + esc(p.titulo) + '" loading="' + (i === 0 ? 'lazy' : 'lazy') + '" decoding="async" />'; }).join('') : '') + '</div>' +
-    (fotos.length > 1 ? '<button type="button" class="ph-arr l" aria-label="Foto anterior">‹</button><button type="button" class="ph-arr r" aria-label="Foto siguiente">›</button><div class="ph-dots">' + fotos.map(function (u, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') +
+    (total > 1 ? '<button type="button" class="ph-arr l" aria-label="Foto anterior">‹</button><button type="button" class="ph-arr r" aria-label="Foto siguiente">›</button><div class="ph-dots">' + Array.apply(null, Array(nDots)).map(function (u, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') +
     (esInm(p) ? '<span class="ph-tag inm" title="Reservás y pagás online, sin esperar aprobación">⚡ Reserva inmediata</span>' : (p.frente_mar ? '<span class="ph-tag">Frente al mar</span>' : '')) + '<button type="button" class="sel-ck' + (SEL.indexOf(p.slug) >= 0 ? ' on' : '') + '" aria-label="Sumar a la selección">' + (SEL.indexOf(p.slug) >= 0 ? '✓' : '+') + '</button>' + (nr ? '<span class="ph-off">' + esc(nr.m) + '</span>' : '') + '</div>' +
     '<div class="cinfo"><div class="cz">' + esc(BARRIO_NOMBRE[p.barrio] || 'Punta del Este') + ' · ' + (p.tipo === 'casa' ? 'Casa' : 'Apartamento') + '</div><h3 class="ct">' + esc(p.titulo) + '</h3>' +
     iconosHtml(p) + '<div class="cp">' + lineaPrecio(p) + '</div>' + (VER_SEL && SEL_WA && !noReservable(p) ? '<button type="button" class="me-int">Me interesa esta</button>' : '') + '</div>';
   // Carrusel: flechas en PC, deslizar en el teléfono.
-  if (fotos.length > 1) {
+  if (total > 1) {
     let i = 0;
     const track = a.querySelector('.ph-track'), dots = a.querySelectorAll('.ph-dots i');
-    const ir = function (n) { i = (n + fotos.length) % fotos.length; track.style.transform = 'translate3d(calc(' + (-100 * i) + '% + 0px),0,0)'; dots.forEach(function (x, k) { x.classList.toggle('on', k === i); }); };
+    // Puntos: como mucho 5; con más fotos se corren con la foto que se ve (la del medio queda marcada).
+    const marcar = function () {
+      const n = Math.max(total, fotos.length), ini = n <= dots.length ? 0 : Math.max(0, Math.min(i - 2, n - dots.length));
+      dots.forEach(function (x, k) { x.classList.toggle('on', ini + k === i); x.classList.toggle('chico', n > dots.length && ((k === 0 && ini > 0) || (k === dots.length - 1 && ini + dots.length < n))); });
+    };
+    const sumar = function (lista) {
+      const ya = {}; fotos.forEach(function (u) { ya[u] = 1; });
+      (lista || []).forEach(function (u) {
+        if (typeof u !== 'string' || ya[u] || fotos.length >= 40) return;
+        ya[u] = 1; fotos.push(u);
+        const im = document.createElement('img'); im.src = u; im.alt = p.titulo || ''; im.loading = 'lazy'; im.decoding = 'async';
+        track.appendChild(im);
+      });
+      marcar();
+    };
+    const pedir = function () {
+      if (fotos.length >= total) return;
+      fotosDe(p.slug).then(sumar);
+    };
+    const ir = function (n) { pedir(); i = (n + fotos.length) % fotos.length; track.style.transform = 'translate3d(calc(' + (-100 * i) + '% + 0px),0,0)'; marcar(); };
+    a.querySelector('.ph').addEventListener('mouseenter', pedir);
     a.querySelector('.ph-arr.l').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); ir(i - 1); });
     a.querySelector('.ph-arr.r').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); ir(i + 1); });
     // Teléfono (24-nov): la foto sigue al dedo. Gesto horizontal = cambiar de foto (no se mueve la página); vertical = scroll
@@ -1166,7 +1201,7 @@ function tarjeta(p) {
     const ph = a.querySelector('.ph');
     ph.addEventListener('touchstart', function (e) {
       if (e.touches.length !== 1 || e.target.closest('button')) { x0 = null; return; }
-      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; lock = null; mov = false;
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; lock = null; mov = false; pedir();
     }, { passive: true });
     ph.addEventListener('touchmove', function (e) {
       if (x0 == null || e.touches.length !== 1) return;
