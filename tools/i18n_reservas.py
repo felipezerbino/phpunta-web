@@ -891,6 +891,18 @@ ES: 'Copiá el link:'¦
 PT: 'Copie o link:'¦
 EN: 'Copy the link:'¦
 
+ES: 'Hola! De la selección que me mandaron, me interesa '¦
+PT: 'Olá! Da seleção que me enviaram, tenho interesse em '¦
+EN: 'Hello! From the selection you sent me, I am interested in '¦
+
+ES: >Me interesa esta</button>¦
+PT: >Tenho interesse</button>¦
+EN: >I am interested</button>¦
+
+ES: ' (del '¦
+PT: ' (de '¦
+EN: ' (from '¦
+
 ES: 'Hola! Vi la selección de propiedades que me mandaron: '¦
 PT: 'Olá! Vi a seleção de propriedades que me enviaram: '¦
 EN: 'Hello! I saw the selection of properties you sent me: '¦
@@ -1593,9 +1605,29 @@ ES: <label for="rN">Nombre y apellido</label>¦
 PT: <label for="rN">Nome e sobrenome</label>¦
 EN: <label for="rN">Full name</label>¦
 
-ES: <label for="rT">Teléfono (WhatsApp, con código de país)</label>¦
-PT: <label for="rT">Telefone (WhatsApp, com código do país)</label>¦
-EN: <label for="rT">Phone (WhatsApp, with country code)</label>¦
+ES: <label for="rPa">Teléfono (WhatsApp)</label>¦
+PT: <label for="rPa">Telefone (WhatsApp)</label>¦
+EN: <label for="rPa">Phone (WhatsApp)</label>¦
+
+ES: aria-label="País">¦
+PT: aria-label="País">¦
+EN: aria-label="Country">¦
+
+ES: aria-label="Número" ¦
+PT: aria-label="Número" ¦
+EN: aria-label="Number" ¦
+
+ES: >Elegí el país</option>¦
+PT: >Escolha o país</option>¦
+EN: >Choose your country</option>¦
+
+ES: >Otro país (escribí el número con +)</option>¦
+PT: >Outro país (digite o número com +)</option>¦
+EN: >Other country (type the number with +)</option>¦
+
+ES: 'Te escribimos al '¦
+PT: 'Vamos escrever para '¦
+EN: 'We will message you at '¦
 
 ES: <label for="rM">Mensaje para el equipo (opcional)</label>¦
 PT: <label for="rM">Mensagem para a equipe (opcional)</label>¦
@@ -1705,9 +1737,77 @@ ES: 'Revisá el email.'¦
 PT: 'Confira o e-mail.'¦
 EN: 'Check your email.'¦
 
-ES: 'Revisá el teléfono (con código de país).'¦
-PT: 'Confira o telefone (com código do país).'¦
-EN: 'Check your phone number (with country code).'¦
+ES: '</b> <small>total · limpieza incluida</small></span>'¦
+PT: '</b> <small>total · limpeza incluída</small></span>'¦
+EN: '</b> <small>total · cleaning included</small></span>'¦
+
+ES: </b> no está libre en esas fechas: el interesado va a ver la fecha libre más cercana.'¦
+PT: </b> não está livre nessas datas: o interessado vai ver a data livre mais próxima.'¦
+EN: </b> is not free on those dates: the guest will see the nearest free dates.'¦
+
+ES: </b> no están libres en esas fechas: el interesado va a ver la fecha libre más cercana de cada una.'¦
+PT: </b> não estão livres nessas datas: o interessado vai ver a data livre mais próxima de cada uma.'¦
+EN: </b> are not free on those dates: the guest will see the nearest free dates for each one.'¦
+
+ES: '<span class="sm alt">Va a mostrar '¦
+PT: '<span class="sm alt">Vai mostrar '¦
+EN: '<span class="sm alt">It will show '¦
+
+ES: 'Te armé un link especial con las opciones que tengo disponibles según lo que hablamos; ahí vas a ver los precios, fotos de cada una y algunos detalles más:'¦
+PT: 'Preparei um link especial com as opções que tenho disponíveis conforme conversamos; ali você vai ver os preços, fotos de cada uma e mais alguns detalhes:'¦
+EN: 'I put together a special link with the options I have available based on what we talked about; there you will see the prices, photos of each one and a few more details:'¦
+
+ES: 'Una de las opciones no está libre justo en esas fechas: ahí vas a ver las fechas libres más cercanas, con su precio.'¦
+PT: 'Uma das opções não está livre exatamente nessas datas: ali você vai ver as datas livres mais próximas, com o preço.'¦
+EN: 'One of the options is not free on exactly those dates: there you will see the nearest free dates, with their price.'¦
+
+ES: 'Algunas opciones no están libres justo en esas fechas: ahí vas a ver las fechas libres más cercanas, con su precio.'¦
+PT: 'Algumas opções não estão livres exatamente nessas datas: ali você vai ver as datas livres mais próximas, com o preço.'¦
+EN: 'Some options are not free on exactly those dates: there you will see the nearest free dates, with their price.'¦
+
+ES: <label for="selMsj">Mensaje para mandar (lo podés cambiar)</label>¦
+PT: <label for="selMsj">Mensagem para enviar (você pode mudar)</label>¦
+EN: <label for="selMsj">Message to send (you can edit it)</label>¦
+
+ES: id="selCm">Copiar mensaje<¦
+PT: id="selCm">Copiar mensagem<¦
+EN: id="selCm">Copy message<¦
+
+ES: 'Mensaje copiado ✓'¦
+PT: 'Mensagem copiada ✓'¦
+EN: 'Message copied ✓'¦
+
+ES: 'Opciones para tu estadía ' + rangoTxt¦
+PT: 'Opções para a sua estadia ' + rangoTxt¦
+EN: 'Options for your stay ' + rangoTxt¦
+
+ES: 'Opciones para tu estadía en Punta del Este'¦
+PT: 'Opções para a sua estadia em Punta del Este'¦
+EN: 'Options for your stay in Punta del Este'¦
+
+ES: 'Elegimos estas propiedades pensando en tu estadía. Los precios que ves son finales: incluyen la limpieza y no tienen las comisiones de las plataformas. Si alguna no está libre justo en tus fechas, te mostramos las fechas libres más cercanas, con su precio.'¦
+PT: 'Escolhemos estes imóveis pensando na sua estadia. Os preços que você vê são finais: incluem a limpeza e não têm as comissões das plataformas. Se algum não estiver livre exatamente nas suas datas, mostramos as datas livres mais próximas, com o preço.'¦
+EN: 'We picked these properties with your stay in mind. The prices you see are final: cleaning is included and there are no platform fees. If one is not free on exactly your dates, we show you the nearest free dates, with their price.'¦
+
+ES: 'Elegimos estas propiedades pensando en tu estadía. Elegí las fechas en cada una para ver la disponibilidad y el precio final, con la limpieza incluida y sin las comisiones de las plataformas.'¦
+PT: 'Escolhemos estes imóveis pensando na sua estadia. Escolha as datas em cada um para ver a disponibilidade e o preço final, com a limpeza incluída e sem as comissões das plataformas.'¦
+EN: 'We picked these properties with your stay in mind. Choose the dates on each one to see availability and the final price, with cleaning included and no platform fees.'¦
+
+ES: 'Revisá el teléfono.'¦
+PT: 'Confira o telefone.'¦
+EN: 'Check your phone number.'¦
+
+ES: 'Elegí el país de tu teléfono.'¦
+PT: 'Escolha o país do seu telefone.'¦
+EN: 'Choose the country of your phone number.'¦
+
+ES: 'Escribí el número completo, empezando con + y el código de tu país.'¦
+PT: 'Digite o número completo, começando com + e o código do seu país.'¦
+EN: 'Type the full number, starting with + and your country code.'¦
+
+ES: 'Para Argentina escribí el código de área sin el 0 y el número sin el 15 (ej.: 11 2345 6789).'¦
+PT: 'Para a Argentina, digite o código de área sem o 0 e o número sem o 15 (ex.: 11 2345 6789).'¦
+EN: 'For Argentina, type the area code without the 0 and the number without the 15 (e.g. 11 2345 6789).'¦
 
 ES: Preparando el pago…¦
 PT: Preparando o pagamento…¦

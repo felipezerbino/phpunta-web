@@ -1,0 +1,37 @@
+{
+ "id": "2027-01-06-cap-ferrat-wifi",
+ "cuando": "2027-01-06T15:30:00Z",
+ "fb": "Facebook ya programado en Meta (post 146197691913665_122294854862093504)",
+ "controles": {
+  "planilla": [
+   "cap-ferrat"
+  ],
+  "libre": [
+   {
+    "slug": "cap-ferrat",
+    "desde": "2027-02-08",
+    "hasta": "2027-02-17"
+   }
+  ],
+  "si_falla_borrar_fb": [
+   "146197691913665_122294854862093504"
+  ]
+ },
+ "acciones": [
+  {
+   "tipo": "ig_carrusel",
+   "imagenes": [
+    "media/cap-ferrat-wifi/01.jpg",
+    "media/cap-ferrat-wifi/02.jpg",
+    "media/cap-ferrat-wifi/03.jpg",
+    "media/cap-ferrat-wifi/04.jpg",
+    "media/cap-ferrat-wifi/05.jpg"
+   ],
+   "texto": "Pasó de verdad: se cortó el wifi 📶\n\nNicolás estaba en Cap Ferrat, un ático en Playa Brava. El módem dejó de andar y nos escribió un mensaje.\n\nEn una hora tenía uno nuevo, instalado y andando.\n\n“Me falló el módem de wifi, me comuniqué por mensaje con el anfitrión y en una hora me trajeron uno nuevo y funcional! Súper recomiendo.” ⭐⭐⭐⭐⭐\n\nCap Ferrat: ático dúplex con jacuzzi y parrillero, hasta 9 personas. Libre del 8 al 17 de febrero.\n\nReservá directo en phpunta.uy/reservas (link en la bio)\n\nReg. MINTUR 2011\n#PuntaDelEste #PlayaBrava #PasóDeVerdad #AlquilerTemporario"
+  },
+  {
+   "tipo": "historia",
+   "imagen": "media/cap-ferrat-wifi/historia.jpg"
+  }
+ ]
+}

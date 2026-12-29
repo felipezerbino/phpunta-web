@@ -1,0 +1,50 @@
+{
+ "id": "2027-01-05-cuantos",
+ "cuando": "2027-01-05T15:30:00Z",
+ "fb": "Facebook ya programado en Meta (reel 3256229491247606)",
+ "controles": {
+  "planilla": [
+   "walmer-lagoon",
+   "il-campidoglio",
+   "ocean-drive-1-4-dormitorios",
+   "la-tuna-y-el-higo"
+  ],
+  "libre": [
+   {
+    "slug": "walmer-lagoon",
+    "desde": "2027-01-10",
+    "hasta": "2027-01-31"
+   },
+   {
+    "slug": "il-campidoglio",
+    "desde": "2027-01-12",
+    "hasta": "2027-01-18"
+   },
+   {
+    "slug": "ocean-drive-1-4-dormitorios",
+    "desde": "2027-01-19",
+    "hasta": "2027-01-31"
+   },
+   {
+    "slug": "la-tuna-y-el-higo",
+    "desde": "2027-01-10",
+    "hasta": "2027-01-22"
+   }
+  ],
+  "si_falla_borrar_fb": [
+   "3256229491247606"
+  ]
+ },
+ "acciones": [
+  {
+   "tipo": "ig_reel",
+   "video": "media/cuantos/reel.mp4",
+   "texto": "¿Cuántos son? 👇\n\nEnero todavía tiene lugar en Punta del Este:\n\n▪️ 4 personas · Walmer L101: primera línea en la Mansa, con piscina. Libre del 10 al 31 de enero. phpunta.uy/reservas/walmer-lagoon/\n▪️ 5 personas · Il Campidoglio: en la Península, a 3 cuadras de Gorlero, con cochera. Libre del 12 al 18 de enero. phpunta.uy/reservas/il-campidoglio/\n▪️ 8 personas · Ocean Drive: ático dúplex con terraza y parrillero sobre la Brava. Libre del 19 al 31 de enero. phpunta.uy/reservas/ocean-drive-1-4-dormitorios/\n▪️ 16 personas · La Tuna y el Higo: 2 casas con piscina en el bosque, cerca de la Brava. Libre del 10 al 22 de enero. phpunta.uy/reservas/la-tuna-y-el-higo/\n\nContanos cuántos son y qué fechas buscan, y te pasamos las opciones.\nReservá directo en phpunta.uy/reservas (link en la bio)\n\nReg. MINTUR 2011\n#PuntaDelEste #Enero2027 #AlquilerTemporario #ViajeEnGrupo",
+   "portada_ms": 1500
+  },
+  {
+   "tipo": "historia",
+   "imagen": "media/cuantos/historia.jpg"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+[
+ {
+  "tipo": "foto",
+  "foto": "../od/09.jpg",
+  "centro": [
+   0.18,
+   0.5
+  ],
+  "linea": "“Somos ocho, ¿entramos?”",
+  "salida": "out/01.jpg"
+ },
+ {
+  "tipo": "duelo",
+  "lados": [
+   {
+    "foto": "../mapa/walmer-lagoon_01.jpg",
+    "centro": [
+     0.6,
+     0.2
+    ],
+    "tx": "Mansa",
+    "sub": "agua tranquila y atardecer"
+   },
+   {
+    "foto": "../od/08.jpg",
+    "centro": [
+     0.4,
+     0.6
+    ],
+    "tx": "Brava",
+    "sub": "olas y viento de mar"
+   }
+  ],
+  "pregunta": "¿De qué equipo sos? Respondé M o B",
+  "salida": "out/historia.jpg"
+ }
+]

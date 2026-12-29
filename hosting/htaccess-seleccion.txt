@@ -1,0 +1,6 @@
+# --- Vista previa de las selecciones (WhatsApp y otros robots de vista previa) ---
+# Pegar en public_html/phpunta.uy/.htaccess, debajo de las líneas que ya están.
+RewriteEngine On
+RewriteCond %{HTTP_USER_AGENT} (WhatsApp|facebookexternalhit|Facebot|TelegramBot|Twitterbot|Slackbot|LinkedInBot|Discordbot|SkypeUriPreview|Applebot|iMessage) [NC]
+RewriteCond %{QUERY_STRING} (?:^|&)sel=([A-Za-z0-9_-]{12,16})(?:&|$)
+RewriteRule ^(pt|en)?/?reservas/?$ /reservas/seleccion-vista.php?id=%1&lang=$1 [L]

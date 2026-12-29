@@ -1,0 +1,41 @@
+{
+ "id": "2027-01-14-ocho",
+ "cuando": "2027-01-14T15:30:00Z",
+ "fb": "Facebook ya programado en Meta (146197691913665_122295744446093504)",
+ "controles": {
+  "planilla": [
+   "ocean-drive-1-4-dormitorios",
+   "walmer-lagoon"
+  ],
+  "libre": [
+   {
+    "slug": "ocean-drive-1-4-dormitorios",
+    "desde": "2027-01-24",
+    "hasta": "2027-01-31"
+   }
+  ],
+  "precios": [
+   {
+    "slug": "ocean-drive-1-4-dormitorios",
+    "desde": "2027-01-24",
+    "hasta": "2027-01-31",
+    "total": 5072,
+    "tolerancia_pct": 3
+   }
+  ],
+  "si_falla_borrar_fb": [
+   "146197691913665_122295744446093504"
+  ]
+ },
+ "acciones": [
+  {
+   "tipo": "ig_foto",
+   "imagen": "media/somos-ocho/01.jpg",
+   "texto": "“Somos ocho, ¿entramos?”\n\nSí. Ocean Drive es un ático dúplex cerca de Playa Brava: 4 suites, parrillero propio y esta terraza para que nadie se quede sin lugar.\n\nLibre del 24 al 31 de enero: USD 5.072 en total por las 7 noches, con limpieza incluida (al 29 de diciembre).\n\n¿Quién se encarga del asado? 🔥\n\nReservá directo en phpunta.uy/reservas (link en la bio)\n\nReg. MINTUR 2011\n#PuntaDelEste #PlayaBrava #VacacionesConAmigos #Enero2027"
+  },
+  {
+   "tipo": "historia",
+   "imagen": "media/somos-ocho/historia.jpg"
+  }
+ ]
+}

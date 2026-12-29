@@ -1,0 +1,6 @@
+# --- Vista previa de las selecciones (WhatsApp) para la central en español ---
+# Pegar AL PRINCIPIO de public_html/phpunta.uy/reservas/.htaccess (si el archivo no existe, crearlo con esto solo).
+RewriteEngine On
+RewriteCond %{HTTP_USER_AGENT} (WhatsApp|facebookexternalhit|Facebot|TelegramBot|Twitterbot|Slackbot|LinkedInBot|Discordbot|SkypeUriPreview|Applebot|iMessage) [NC]
+RewriteCond %{QUERY_STRING} (?:^|&)sel=([A-Za-z0-9_-]{12,16})(?:&|$)
+RewriteRule ^(index\.html)?$ /reservas/seleccion-vista.php?id=%1&lang=es [L]

@@ -1,0 +1,286 @@
+{
+ "voz": {
+  "archivo": "voz0.mp3",
+  "tempo": 1.13,
+  "inicio": 0.2,
+  "frases": [
+   {
+    "de": 0.1,
+    "a": 1.25,
+    "pausa": 0.08,
+    "texto": [
+     "Abrís la puerta…"
+    ]
+   },
+   {
+    "de": 1.42,
+    "a": 2.22,
+    "pausa": 0.1,
+    "texto": [
+     "y ya está:"
+    ]
+   },
+   {
+    "de": 2.42,
+    "a": 4.05,
+    "pausa": 0.17,
+    "texto": [
+     "empezaron|las vacaciones."
+    ]
+   },
+   {
+    "de": 4.48,
+    "a": 7.65,
+    "pausa": 0.14,
+    "texto": [
+     "Un living enorme,",
+     "con pared de piedra|y hogar."
+    ]
+   },
+   {
+    "de": 7.93,
+    "a": 9.25,
+    "pausa": 0.14,
+    "texto": [
+     "Cinco dormitorios."
+    ]
+   },
+   {
+    "de": 9.54,
+    "a": 10.36,
+    "pausa": 0.14,
+    "texto": [
+     "Y al fondo…"
+    ]
+   },
+   {
+    "de": 10.52,
+    "a": 11.26,
+    "pausa": 0.17,
+    "texto": [
+     "el jardín."
+    ]
+   },
+   {
+    "de": 11.64,
+    "a": 14.14,
+    "pausa": 0.07,
+    "texto": [
+     "Pileta entre los pinos,",
+     "parrillero techado,"
+    ]
+   },
+   {
+    "de": 14.22,
+    "a": 15.46,
+    "pausa": 0.14,
+    "texto": [
+     "y lugar para doce."
+    ]
+   },
+   {
+    "de": 15.7,
+    "a": 17.22,
+    "pausa": 0.17,
+    "texto": [
+     "Sí: entran todos."
+    ]
+   },
+   {
+    "de": 17.59,
+    "a": 19.65,
+    "pausa": 0.14
+   },
+   {
+    "de": 19.9,
+    "a": 23.02,
+    "pausa": 0.07
+   }
+  ]
+ },
+ "musica": {
+  "archivo": "mus.mp3",
+  "volumen": 0.55
+ },
+ "cola": 0.8,
+ "planos": [
+  {
+   "video": "../sen.mp4",
+   "de": 0.0,
+   "vel": 1.0
+  },
+  {
+   "video": "../sen.mp4",
+   "de": 7.6,
+   "vel": 1.15,
+   "frase": 3,
+   "mas": -0.1
+  },
+  {
+   "video": "../sen.mp4",
+   "de": 61.2,
+   "vel": 1.35,
+   "frase": 4,
+   "mas": -0.1
+  },
+  {
+   "video": "../sen.mp4",
+   "de": 62.3,
+   "vel": 1.35,
+   "frase": 5,
+   "mas": -0.1
+  },
+  {
+   "video": "../sen.mp4",
+   "de": 66.0,
+   "vel": 1.2,
+   "frase": 6,
+   "mas": -0.05
+  },
+  {
+   "foto": "../sen/09.jpg",
+   "desde": [
+    0.3,
+    0.5,
+    1.0
+   ],
+   "hasta": [
+    0.62,
+    0.5,
+    1.0
+   ],
+   "frase": 7,
+   "mas": -0.1
+  },
+  {
+   "foto": "../sen/03.jpg",
+   "desde": [
+    0.42,
+    0.5,
+    1.0
+   ],
+   "hasta": [
+    0.55,
+    0.5,
+    1.12
+   ],
+   "frase": 7,
+   "mas": 1.15
+  },
+  {
+   "video": "../sen.mp4",
+   "de": 103.2,
+   "vel": 1.2,
+   "frase": 8,
+   "mas": -0.05
+  },
+  {
+   "foto": "../sen/08.jpg",
+   "desde": [
+    0.3,
+    0.5,
+    1.0
+   ],
+   "hasta": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "frase": 9,
+   "mas": -0.1
+  },
+  {
+   "video": "../sen.mp4",
+   "de": 95.4,
+   "vel": 1.0,
+   "filtro": "eq=saturation=1.08:contrast=1.0:brightness=-0.13",
+   "frase": 10,
+   "mas": -0.1
+  },
+  {
+   "foto": "../sen/00.jpg",
+   "desde": [
+    0.45,
+    0.5,
+    1.0
+   ],
+   "hasta": [
+    0.55,
+    0.5,
+    1.06
+   ],
+   "oscuro": 0.5,
+   "frase": 11,
+   "mas": -0.1
+  }
+ ],
+ "titulos": [
+  {
+   "frase": 0,
+   "hasta": 2,
+   "y": 500,
+   "lineas": [
+    [
+     "POV:",
+     "Jost_600",
+     54,
+     "#e7cf8e"
+    ],
+    [
+     "llegás a tu casa",
+     "CormorantGaramond_600SemiBold_Italic",
+     112,
+     "#ffffff"
+    ],
+    [
+     "en Punta",
+     "CormorantGaramond_600SemiBold_Italic",
+     112,
+     "#ffffff"
+    ]
+   ]
+  },
+  {
+   "frase": 10,
+   "y": 600,
+   "lineas": [
+    [
+     "El Señuelo",
+     "CormorantGaramond_600SemiBold_Italic",
+     140,
+     "#ffffff"
+    ],
+    [
+     "5 dormitorios · 12 personas · pileta propia",
+     "Jost_500",
+     52,
+     "#ffffff"
+    ],
+    [
+     "Libre del 17 al 31 de enero",
+     "Jost_600",
+     56,
+     "#e7cf8e"
+    ]
+   ]
+  },
+  {
+   "frase": 11,
+   "y": 1010,
+   "lineas": [
+    [
+     "phpunta.uy/reservas",
+     "Jost_600",
+     76,
+     "#ffffff"
+    ],
+    [
+     "Premium Host Punta · Reg. MINTUR 2011",
+     "Jost_500",
+     42,
+     "#e7cf8e"
+    ]
+   ]
+  }
+ ]
+}
