@@ -24,6 +24,8 @@ PAGE = '146197691913665'
 IG = '17841461497021482'
 B = 'https://phpunta-backend-production.up.railway.app'
 VENTANA_H = 6          # una publicación atrasada más que esto ya no sale sola: se avisa
+PREVIA_H = 3           # desde 3 h antes se revisan los controles de lo que Facebook tiene programado:
+                       # Facebook sale solo a la hora justa, así que revisar recién ahí llega tarde
 ESTADO = R + 'estado.json'
 USER_TOKEN = os.environ.get('META_TOKEN', '').strip()
 
@@ -31,6 +33,8 @@ args = sys.argv[1:]
 PRUEBA = '--prueba' in args
 YA = '--ya' in args
 SOLO = args[args.index('--id') + 1] if '--id' in args else None
+if SOLO and SOLO.endswith(':previa'):   # Supabase despierta una revisión previa con <id>:previa
+    SOLO = SOLO[:-len(':previa')]
 
 
 def log(*a):
@@ -161,8 +165,8 @@ def publicar_ig(cid):
     return get(r['id'] + '?fields=permalink').get('permalink', r['id'])
 
 
-def accion(a):
-    t = a['tipo']
+def accion(a, antes=None):
+    t = a['tipo']; antes = antes or {}
     if t in ('ig_foto', 'ig_carrusel', 'ig_reel'):
         previo = ya_esta_en_ig(a['texto'])
         if previo:
@@ -196,22 +200,40 @@ def accion(a):
             raise RuntimeError('Falló la subida del video: ' + json.dumps(up)[:300])
         return {'ok': True, 'link': publicar_ig(c['id'])}
     if t == 'historia':
-        url, _ = url_publica(a['imagen'])
-        c = post(IG + '/media', {'media_type': 'STORIES', 'image_url': url})
-        esperar(c['id'])
-        ig = post(IG + '/media_publish', {'creation_id': c['id']})
-        ph = post(PAGE + '/photos', {'published': 'false'}, files={'source': R + a['imagen']})
-        fb = post(PAGE + '/photo_stories', {'photo_id': ph.get('id', '')})
-        return {'ok': bool(ig.get('id')) and bool(fb.get('success')), 'ig': ig.get('id'), 'fb': fb.get('post_id'),
-                'error': None if ig.get('id') and fb.get('success') else json.dumps([ig, fb])[:300]}
+        # Si en el intento anterior una de las dos ya salió, no se repite.
+        ig, fb, err = antes.get('ig'), antes.get('fb'), []
+        if not ig:
+            try:
+                url, _ = url_publica(a['imagen'])
+                c = post(IG + '/media', {'media_type': 'STORIES', 'image_url': url})
+                if 'id' not in c:
+                    raise RuntimeError(json.dumps(c)[:200])
+                esperar(c['id'])
+                r = post(IG + '/media_publish', {'creation_id': c['id']})
+                ig = r.get('id')
+                if not ig:
+                    err.append(json.dumps(r)[:200])
+            except Exception as e:
+                err.append('Instagram: ' + str(e)[:200])
+        if not fb:
+            ph = post(PAGE + '/photos', {'published': 'false'}, files={'source': R + a['imagen']})
+            r = post(PAGE + '/photo_stories', {'photo_id': ph.get('id', '')})
+            fb = r.get('post_id') or ('ok' if r.get('success') else None)
+            if not fb:
+                err.append('Facebook: ' + json.dumps(r)[:200])
+        return {'ok': bool(ig and fb), 'ig': ig, 'fb': fb, 'error': ' | '.join(err) or None}
     raise RuntimeError('Acción desconocida: ' + t)
 
 
 def borrar_fb(ids):
     hechos = []
     for i in ids:
-        r = get(i + '?fields=is_published,published')
-        if r.get('is_published') or r.get('published'):
+        # Un posteo tiene is_published y un video published; pedir los dos juntos da error.
+        r = get(i + ('?fields=is_published' if '_' in i else '?fields=published'))
+        v = r.get('is_published', r.get('published'))
+        if v is None:
+            hechos.append(f'{i}: no pude ver si ya salió, no se borra ({json.dumps(r)[:120]})'); continue
+        if v:
             hechos.append(f'{i}: ya había salido, no se borra'); continue
         d = curl(['-X', 'DELETE', f'{G}/{i}?access_token={tok()}'], intentos=1)
         hechos.append(f'{i}: borrado' if d.get('success') else f'{i}: no se pudo borrar ({d})')
@@ -264,6 +286,16 @@ def main():
                 codigo = 2
             continue
         if not YA and ahora() < cuando:
+            fb = p.get('controles', {}).get('si_falla_borrar_fb', [])
+            if fb and cuando - ahora() <= datetime.timedelta(hours=PREVIA_H):
+                mal = controles(p['controles'])
+                # Un problema pasajero (el servidor no contestó) no frena en la revisión previa.
+                firmes = [m for m in mal if 'no pude' not in m and 'no trajo' not in m]
+                log(f'[{pid}] revisión previa:', 'OK' if not mal else mal)
+                if firmes:
+                    st['fin'] = 'frenada'; st['motivo'] = firmes; st['borrado_fb'] = borrar_fb(fb)
+                    log(f'[{pid}] FRENADA antes de la hora:', *firmes, *st['borrado_fb'], sep='\n  ')
+                    guardar(); codigo = max(codigo, 2)
             continue
         if not YA and ahora() - cuando > datetime.timedelta(hours=VENTANA_H):
             st['fin'] = 'vencida'; st['nota'] = f'no salió: pasaron más de {VENTANA_H} h de la hora'
@@ -282,7 +314,7 @@ def main():
             if acc.get(str(i), {}).get('ok'):
                 continue
             try:
-                res = accion(a)
+                res = accion(a, acc.get(str(i)))
             except Exception as e:
                 res = {'ok': False, 'error': str(e)[:400]}
             res['at'] = ahora().isoformat(timespec='seconds')
