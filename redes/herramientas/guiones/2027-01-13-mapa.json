@@ -51,7 +51,7 @@
    "#0d1b2a"
   ],
   [
-   "5 lugares que siguen libres. ¿Cuál te queda mejor?",
+   "4 lugares que siguen libres. ¿Cuál te queda mejor?",
    "j5",
    38,
    "#3a4654"
@@ -113,24 +113,6 @@
     "Piscina con vista a la bahía"
    ],
    "precio": 2071
-  },
-  {
-   "slug": "yoo",
-   "nombre": "Yoo",
-   "zona": "Roosevelt",
-   "lat": -34.9371,
-   "lng": -54.9359,
-   "foto": "yoo_03.jpg",
-   "centro": [
-    0.5,
-    0.6
-   ],
-   "datos": [
-    "Loft para 2 personas",
-    "Edificio de Philippe Starck",
-    "Piscina, spa y sala de cine"
-   ],
-   "precio": 1369
   },
   {
    "slug": "chronos",

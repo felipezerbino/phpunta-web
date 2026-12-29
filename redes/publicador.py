@@ -137,6 +137,25 @@ def url_publica(path):
     return get(r['id'] + '?fields=images')['images'][0]['source'], r['id']
 
 
+def prueba_escritura():
+    """Confirma que el token puede PUBLICAR sin publicar nada: sube una foto oculta a Facebook, prepara
+    una foto de Instagram que no se publica (Meta la descarta sola) y borra la de Facebook."""
+    f = sorted(glob.glob(R + 'media/*/*.jpg'))[0].replace(R, '')
+    try:
+        url, fid = url_publica(f)
+    except Exception as e:
+        return 'Facebook NO: ' + str(e)[:300]
+    c = post(IG + '/media', {'image_url': url, 'caption': 'prueba'})
+    curl(['-X', 'DELETE', f'{G}/{fid}?access_token={tok()}'], intentos=1)
+    lim = get(IG + '/content_publishing_limit?fields=quota_usage')
+    if 'id' not in c or 'data' not in lim:
+        return 'Facebook OK · Instagram NO: ' + json.dumps(c if 'id' not in c else lim)[:300]
+    d = curl([f'{G}/debug_token?input_token={tok()}&access_token={tok()}']).get('data', {})
+    v = d.get('expires_at'); a = d.get('data_access_expires_at')
+    dia = lambda x: 'nunca' if x == 0 else ('no se sabe' if x is None else datetime.date.fromtimestamp(x).isoformat())
+    return f'OK en Facebook e Instagram · el token vence: {dia(v)} · acceso a datos hasta: {dia(a)}'
+
+
 def esperar(cid):
     for _ in range(60):
         s = get(cid + '?fields=status_code,status')
@@ -271,6 +290,7 @@ def main():
         tok()
         perms = curl([f'{G}/me/permissions?access_token={USER_TOKEN}']) if USER_TOKEN else {'nota': 'sin META_TOKEN: conexión de la sesión'}
         log('Permisos:', ', '.join(p['permission'] for p in perms.get('data', []) if p.get('status') == 'granted') or perms)
+        log('Prueba de escritura:', prueba_escritura())
         log('Instagram conectado:', get(IG + '?fields=username').get('username'))
     for p in cola():
         pid = p['id']; st = E.setdefault(pid, {})
