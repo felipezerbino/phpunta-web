@@ -1,0 +1,25 @@
+{
+ "id": "2026-12-30-fin-de-ano",
+ "cuando": "2026-12-30T15:30:00Z",
+ "fb": "Facebook ya programado en Meta (post 146197691913665_122293866302093504)",
+ "controles": {},
+ "acciones": [
+  {
+   "tipo": "ig_carrusel",
+   "imagenes": [
+    "media/fin-de-ano/01.jpg",
+    "media/fin-de-ano/02.jpg",
+    "media/fin-de-ano/03.jpg",
+    "media/fin-de-ano/04.jpg",
+    "media/fin-de-ano/05.jpg",
+    "media/fin-de-ano/06.jpg",
+    "media/fin-de-ano/07.jpg"
+   ],
+   "texto": "Fin de año en Punta del Este: ¿qué hacemos? 🎆\n\nAlgunas ideas para estos días:\n\n▪️ La noche del 31: cena en casa y brindis frente al mar\n▪️ El 1 de enero: caminata por la Brava hasta La Mano\n▪️ Un paseo en barco desde el puerto a la Isla Gorriti\n▪️ La Barra: galerías, restaurantes y noche de verano\n▪️ Y en enero: atardecer en Casapueblo, festivales y ferias de arte\n\nGuardala para estos días 📌 Casas y apartamentos con fechas libres para fin de año y enero en phpunta.uy/reservas (link en la bio).\n\nReg. MINTUR 2011\n\n#PuntaDelEste #FinDeAño #AñoNuevo #Uruguay #LaBarra"
+  },
+  {
+   "tipo": "historia",
+   "imagen": "media/fin-de-ano/01.jpg"
+  }
+ ]
+}

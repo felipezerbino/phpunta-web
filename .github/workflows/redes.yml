@@ -1,0 +1,59 @@
+name: Publicar en redes (Instagram e historias)
+
+# Publica lo que Felipe ya aprobó, a la hora, SIN IA (no gasta tokens). Ver redes/README.md.
+# Lo despierta Supabase (pg_cron) a la hora de cada publicación; el reloj de GitHub de abajo es solo
+# un respaldo (GitHub lo corre con mucha demora: medido, 4 a 6 veces por día).
+# Secret necesario en ESTE repo: META_TOKEN (token de Meta con acceso a la página y a Instagram).
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'publicar (lo que ya tocaba) o prueba (revisa todo sin publicar)'
+        type: choice
+        options: [publicar, prueba]
+        default: publicar
+      id:
+        description: 'Solo esta publicación (opcional)'
+        required: false
+  schedule:
+    - cron: '41 * * * *'
+
+concurrency:
+  group: redes
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          MODO: ${{ inputs.modo || 'publicar' }}
+          SOLO: ${{ inputs.id }}
+        run: |
+          if [ -z "$META_TOKEN" ]; then
+            echo "Falta el secret META_TOKEN (ver redes/README.md)"
+            if [ "${{ github.event_name }}" = "schedule" ]; then echo "rc=0" >> "$GITHUB_ENV"; exit 0; fi
+            exit 1
+          fi
+          A=""; [ "$MODO" = "prueba" ] && A="--prueba"; [ -n "$SOLO" ] && A="$A --id $SOLO"
+          set +e; python3 redes/publicador.py $A; rc=$?; set -e
+          echo "rc=$rc" >> "$GITHUB_ENV"
+      - name: Guardar lo publicado
+        if: always()
+        run: |
+          git config user.name "redes-bot"; git config user.email "redes-bot@users.noreply.github.com"
+          if [ -n "$(git status --porcelain redes/estado.json)" ]; then
+            git add redes/estado.json; git commit -m "redes: estado"
+            for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep $((i*5)); done
+          fi
+      - name: Resultado
+        if: always()
+        run: |
+          [ "${rc:-1}" = "0" ] || { echo "::error::Algo no salió o quedó frenado: mirá el paso Publicar"; exit 1; }

@@ -8,6 +8,7 @@ name: Publicar la web (phpunta.uy)
 on:
   push:
     branches: [main]
+    paths-ignore: ['redes/**', '.github/workflows/redes.yml']   # las redes no tocan la web
   schedule:
     - cron: '37 */2 * * *'   # cada 2 h: páginas de propiedades nuevas o con otro título (central de reservas); sube solo lo que cambió
   workflow_dispatch:
