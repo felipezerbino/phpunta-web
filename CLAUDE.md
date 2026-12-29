@@ -68,6 +68,12 @@ Cloudflare: no se usa (la zona se dio de baja el 2-nov-2026; Felipe decidió no 
   `estado` del servidor el formulario NO se cierra solo: "Elegir otras fechas" (cierra sin aviso, recotiza y lleva al calendario)
   o, si el estado es `solicitud`, "Enviar como solicitud" (pasa el formulario a solicitud con lo escrito). En "por solicitud":
   "te respondemos en menos de 15 minutos, de 8 a 22 h".
+- **Formulario corto (29-dic-2026):** de cada 10 que lo abrían, 8 no escribían nada. Ahora entra casi todo en una pantalla del
+  teléfono: resumen corto + línea verde (lo que tranquiliza), nombre, WhatsApp, email, casilla y botón. La política se despliega
+  al tocar su link; el mensaje al equipo, con "Agregar un mensaje". Cómo pagar (50% / todo) se pregunta SOLO en la inmediata (una
+  solicitud manda siempre `pago:'sena'`). En vez de "Volver" (está la X) va "Prefiero seguir por WhatsApp" (`waForm`, evento
+  `click_whatsapp` con ubicacion `formulario_reserva`; después de usarlo no sale el aviso de abandono). **Regla: un campo nuevo no
+  entra si saca la casilla de la primera pantalla a 390×664.**
 - **Aviso de abandono:** con el formulario abierto 3 s o más, sin envío correcto y sin la sesión del equipo, una vez por visita
   (`sessionStorage phweb_abandono_visto`): al tocar X/Volver/Escape, Atrás, 45 s quieto en el teléfono o 60 s en la computadora,
   o el mouse que sale por arriba. Ofrece WhatsApp con la reserva armada. "No, gracias" cierra el formulario solo si el aviso salió

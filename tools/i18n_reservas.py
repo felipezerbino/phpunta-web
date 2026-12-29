@@ -1541,10 +1541,6 @@ ES: ' y '¦
 PT: ' e '¦
 EN: ' and '¦
 
-ES: ' (incluye la limpieza) · <span id="rResP">'¦
-PT: ' (limpeza incluída) · <span id="rResP">'¦
-EN: ' (cleaning included) · <span id="rResP">'¦
-
 ES: url: '/condiciones-reserva.html', tit: 'Bases y condiciones de la reserva'¦
 PT: url: '/pt/condicoes-reserva.html', tit: 'Bases e condições da reserva'¦
 EN: url: '/en/booking-terms.html', tit: 'Booking terms and conditions'¦
@@ -1589,18 +1585,6 @@ ES: 'ahora pagás '¦
 PT: 'agora você paga '¦
 EN: 'you pay now '¦
 
-ES: 'no pagás nada ahora. Si el equipo la aprueba, te manda el link para pagar '¦
-PT: 'você não paga nada agora. Se a equipe aprovar, ela envia o link para pagar '¦
-EN: 'you pay nothing now. If the team approves it, it will send you the link to pay '¦
-
-ES: 'el total'¦
-PT: 'o total'¦
-EN: 'the full amount'¦
-
-ES: 'la seña de '¦
-PT: 'o sinal de '¦
-EN: 'the deposit of '¦
-
 ES: <label for="rN">Nombre y apellido</label>¦
 PT: <label for="rN">Nome e sobrenome</label>¦
 EN: <label for="rN">Full name</label>¦
@@ -1644,10 +1628,6 @@ EN: <span>I accept the <button type="button" class="lnk" data-pol="1">cancellati
 ES: 'Para seguir, aceptá la política de cancelación, las bases y condiciones y las reglas de la casa.'¦
 PT: 'Para continuar, aceite a política de cancelamento, os termos e condições e as regras da casa.'¦
 EN: 'To continue, accept the cancellation policy, the booking terms and conditions and the house rules.'¦
-
-ES: 'Te respondemos en menos de 15 minutos, de 8 a 22 h. El precio y la política que ves acá son los de tu solicitud.'¦
-PT: 'Respondemos em menos de 15 minutos, das 8 às 22 h. O preço e a política que você vê aqui são os da sua solicitação.'¦
-EN: 'We reply in less than 15 minutes, from 8 am to 10 pm. The price and policy you see here are those of your request.'¦
 
 ES: <b>¡Listo! Recibimos tu solicitud.</b><br>Te respondemos en menos de 15 minutos, de 8 a 22 h, por WhatsApp o email, para confirmarte la disponibilidad. Si se aprueba, te mandamos el link para pagar y reservar.¦
 PT: <b>Pronto! Recebemos a sua solicitação.</b><br>Respondemos em menos de 15 minutos, das 8 às 22 h, por WhatsApp ou e-mail, para confirmar a disponibilidade. Se for aprovada, enviamos o link para pagar e reservar.¦
@@ -1713,10 +1693,6 @@ ES: 'Elegir otras fechas'¦
 PT: 'Escolher outras datas'¦
 EN: 'Choose other dates'¦
 
-ES: >Volver<¦
-PT: >Voltar<¦
-EN: >Back<¦
-
 ES: 'Ir a pagar '¦
 PT: 'Pagar '¦
 EN: 'Pay '¦
@@ -1724,10 +1700,6 @@ EN: 'Pay '¦
 ES: 'Enviar solicitud'¦
 PT: 'Enviar solicitação'¦
 EN: 'Send request'¦
-
-ES: 'El pago se hace en una página segura de nuestro procesador de pagos (dLocal); tus datos de tarjeta no pasan por nosotros. Después del pago, el equipo de reservas te confirma la reserva por WhatsApp o email. Si por algún motivo no se pudiera confirmar, te devolvemos el 100%.'¦
-PT: 'O pagamento é feito em uma página segura do nosso processador de pagamentos (dLocal); os dados do seu cartão não passam por nós. Depois do pagamento, a equipe de reservas confirma a reserva por WhatsApp ou e-mail. Se por algum motivo não for possível confirmar, devolvemos 100%.'¦
-EN: 'Payment is made on a secure page of our payment processor (dLocal); your card details do not pass through us. After payment, the reservations team confirms your booking by WhatsApp or email. If for any reason it could not be confirmed, we refund 100%.'¦
 
 ES: 'Escribí tu nombre y apellido.'¦
 PT: 'Escreva seu nome e sobrenome.'¦
@@ -1889,30 +1861,6 @@ ES: <span>O pagá el 100% al reservar</span>¦
 PT: <span>Ou pague 100% ao reservar</span>¦
 EN: <span>Or pay 100% when booking</span>¦
 
-ES: '¿Cómo querés pagar?'¦
-PT: 'Como você quer pagar?'¦
-EN: 'How do you want to pay?'¦
-
-ES: 'Si el equipo la aprueba, ¿cómo querés pagar?'¦
-PT: 'Se a equipe aprovar, como você quer pagar?'¦
-EN: 'If the team approves it, how do you want to pay?'¦
-
-ES: <span>Reservar con el '¦
-PT: <span>Reservar com '¦
-EN: <span>Book with '¦
-
-ES: '%: ' + usd(c.sena) + ' al reservar y '¦
-PT: '%: ' + usd(c.sena) + ' ao reservar e '¦
-EN: '%: ' + usd(c.sena) + ' when booking and '¦
-
-ES: usd(c.saldo) + ' el día de la llegada'¦
-PT: usd(c.saldo) + ' no dia da chegada'¦
-EN: usd(c.saldo) + ' on arrival day'¦
-
-ES: <span>Pagar el 100% al reservar: '¦
-PT: <span>Pagar 100% ao reservar: '¦
-EN: <span>Pay 100% when booking: '¦
-
 ES: Reserva inmediata: pagás la seña (o el total, si preferís) online con tarjeta u otros medios.¦
 PT: Reserva imediata: você paga o sinal (ou o total, se preferir) online com cartão ou outros meios.¦
 EN: Instant booking: you pay the deposit (or the full amount, if you prefer) online by card or other methods.¦
@@ -1920,6 +1868,38 @@ EN: Instant booking: you pay the deposit (or the full amount, if you prefer) onl
 ES: Reserva inmediata: pagás el total online con tarjeta u otros medios.¦
 PT: Reserva imediata: você paga o total online com cartão ou outros meios.¦
 EN: Instant booking: you pay the full amount online by card or other methods.¦
+
+ES: <span>Pagar el '¦
+PT: <span>Pagar '¦
+EN: <span>Pay '¦
+
+ES: '% ahora<br><b>'¦
+PT: '% agora<br><b>'¦
+EN: '% now<br><b>'¦
+
+ES: <span>Pagar todo ahora<br><b>¦
+PT: <span>Pagar tudo agora<br><b>¦
+EN: <span>Pay in full now<br><b>¦
+
+ES: aria-label="Cómo querés pagar"¦
+PT: aria-label="Como você quer pagar"¦
+EN: aria-label="How do you want to pay"¦
+
+ES: ✓ No pagás nada ahora. Te respondemos en menos de 15 minutos (de 8 a 22 h) y, si se aprueba, te mandamos el link para pagar.¦
+PT: ✓ Você não paga nada agora. Respondemos em menos de 15 minutos (das 8 às 22 h) e, se for aprovada, enviamos o link para pagar.¦
+EN: ✓ You pay nothing now. We reply in less than 15 minutes (8 am to 10 pm) and, if approved, we send you the payment link.¦
+
+ES: >Agregar un mensaje<¦
+PT: >Adicionar uma mensagem<¦
+EN: >Add a message<¦
+
+ES: Pagás en la página segura de dLocal, con tarjeta u otros medios. Si no pudiéramos confirmar la reserva, te devolvemos el 100%.¦
+PT: Você paga na página segura da dLocal, com cartão ou outros meios. Se não pudermos confirmar a reserva, devolvemos 100%.¦
+EN: You pay on the secure dLocal page, by card or other methods. If we could not confirm your booking, we refund 100%.¦
+
+ES: Prefiero seguir por WhatsApp¦
+PT: Prefiro continuar pelo WhatsApp¦
+EN: I would rather continue on WhatsApp¦
 
 '''
 

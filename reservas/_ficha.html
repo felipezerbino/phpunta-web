@@ -261,9 +261,25 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; lett
 .cot .pago { background: var(--cream-warm); border-radius: 3px; padding: 12px 14px; margin-top: 12px; }
 .cot .pago .fila { color: var(--text); padding: 3px 0; }
 .cot .pago .op100 { border-top: 1px solid var(--border-light); margin-top: 6px; padding-top: 8px; color: var(--navy); }
-.rmod .pagoop { border: 1px solid var(--border-light); border-radius: 3px; padding: 4px 14px 14px; margin: 16px 0 4px; }
-.rmod .pagoop legend { padding: 0 6px; font-size: 13px; font-weight: 600; color: var(--navy); }
-.rmod .pagoop .ck { margin-top: 10px; }
+/* 29-dic: formulario corto (todo entra en una pantalla del teléfono) */
+.rmod.rform .res { margin-bottom: 6px; padding-right: 34px; line-height: 1.4; }
+.rmod.rform { padding-top: 16px; }
+.rmod.rform .rtop { margin: 0 0 2px; font-size: 13.5px; line-height: 1.4; color: #24643b; }
+.rmod.rform label { margin: 7px 0 3px; }
+.rmod.rform input[type=text], .rmod.rform input[type=email], .rmod.rform input[type=tel] { padding: 10px 12px; }
+.rmod.rform .telrow select { padding: 9px 8px; }
+.rmod.rform .telnota:empty { display: none; }
+.rmod .pago2 { display: flex; gap: 8px; margin: 11px 0 0; border: 0; padding: 0; min-width: 0; }
+.rmod.rform .pago2 label { flex: 1; display: flex; gap: 8px; align-items: center; margin: 0; padding: 9px 10px; border: 1px solid var(--border-light); border-radius: 3px; text-transform: none; letter-spacing: 0; font-size: 13px; line-height: 1.35; color: var(--navy); cursor: pointer; }
+.rmod .pago2 input { width: 17px; height: 17px; flex: 0 0 auto; margin: 0; }
+.rmod .pago2 label:has(input:checked) { border-color: var(--gold); background: var(--cream-warm, #faf7f0); }
+.rmod.rform label.ck { margin: 10px 0 0; font-size: 13px; line-height: 1.4; }
+.rmod.rform .seg { margin-top: 7px; }
+.rmod.rform .rfoot { margin-top: 10px; padding-top: 8px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+.rmod.rform .rfoot .acc { margin-top: 6px; }
+.rmod .rmsj { margin-top: 8px; font-size: 13px; }
+.rmod .rwa { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; background: none; border: 0; padding: 9px 0 0; font-size: 13.5px; color: #1c7c43; text-decoration: underline; cursor: pointer; }
+.rmod .rwa svg { width: 16px; height: 16px; flex: 0 0 auto; }
 .cot .aviso { font-size: 13px; color: var(--text-soft); margin-top: 10px; line-height: 1.5; }
 .cot .err { color: #a25b4a; padding: 6px 0; }
 .btn-res { width: 100%; margin-top: 16px; background: var(--gold); color: var(--navy); border: 0; padding: 16px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; border-radius: 2px; transition: background .2s; }
@@ -1268,6 +1284,14 @@ function waAbandono() {
   t += '. Me ayudan a terminar la reserva? ' + location.origin + location.pathname;
   return 'https://api.whatsapp.com/send/?phone=' + encodeURIComponent(CFG.whatsapp || '59899716681') + '&text=' + encodeURIComponent(t);
 }
+// WhatsApp con la reserva armada, desde el formulario o desde el aviso de abandono (después de usarlo, el aviso no hace falta).
+function waForm(ub) {
+  abPuede._visto = true;
+  try { sessionStorage.setItem('phweb_abandono_visto', '1'); } catch (e) {}
+  gaEv('click_whatsapp', { ubicacion: ub, propiedad: SLUG });
+  if (window.fbEv) fbEv('Contact', fbRes({ content_category: ub }));
+  window.open(waAbandono(), '_blank', 'noopener');
+}
 function abMostrar(disp) {
   abPuede._visto = true;
   try { sessionStorage.setItem('phweb_abandono_visto', '1'); } catch (e) {}
@@ -1283,12 +1307,7 @@ function abMostrar(disp) {
   v.classList.add('open');
   $('#abSi').onclick = abSeguir;
   $('#abNo').onclick = function () { const d = FORM.ab; abCerrar(); if (d === 'volver' || d === 'atras') cerrarReserva(); };
-  $('#abWa').onclick = function () {
-    gaEv('click_whatsapp', { ubicacion: 'abandono_reserva', propiedad: SLUG });
-    if (window.fbEv) fbEv('Contact', fbRes({ content_category: 'abandono_reserva' }));
-    window.open(waAbandono(), '_blank', 'noopener');
-    abVolverAlForm();
-  };
+  $('#abWa').onclick = function () { waForm('abandono_reserva'); abVolverAlForm(); };
   setTimeout(function () { const b = $('#abWa'); if (b) b.focus(); }, 50);
 }
 function abCerrar() { const v = $('#abBg'); if (v) v.classList.remove('open'); }
@@ -1347,7 +1366,7 @@ function polResumen(pol) {
   if (pol.arrepentimiento_horas) p.push(pol.arrepentimiento_horas + ' h para arrepentirte');
   if (!pol.pago_total && pol.saldo_fecha) p.push('saldo el día de la llegada, puede ser en efectivo');
   if (pol.pago_total && pol.resto_reembolso_hasta) p.push('el resto, sin la seña, se devuelve si cancelás hasta el ' + fechaCorta(pol.resto_reembolso_hasta));
-  return p.length ? '<p class="polres">✓ ' + esc(p.join(' · ')) + '</p>' : '';
+  return p.length ? '<p class="polres rtop">✓ ' + esc(p.join(' · ')) + '</p>' : '';
 }
 const ICO_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
 /* Teléfono con país OBLIGATORIO (16-dic): el número sale siempre con + y código de país, así el equipo lo abre en
@@ -1416,33 +1435,36 @@ function abrirFormulario() {
   const esTot = function () { return pagoSel === 'total' || !!pol.pago_total; };
   const polAct = function () { return esTot() && c.politica_total ? c.politica_total : pol; };
   const montoP = function () { return esTot() ? c.total : c.sena; };
-  const resP = function () { return inm ? (esTot() ? 'pagás el total ahora' : 'ahora pagás ' + usd(montoP()))
-      : 'no pagás nada ahora. Si el equipo la aprueba, te manda el link para pagar ' + (esTot() ? 'el total' : 'la seña de ' + usd(montoP())) + '.'; };
   const pieP = function () { return inm ? (esTot() ? 'pagás el total ahora' : 'ahora pagás ' + usd(montoP())) : 'no pagás nada ahora'; };
-  const pagoOp = !doble ? '' : '<fieldset class="pagoop"><legend>' + (inm ? '¿Cómo querés pagar?' : 'Si el equipo la aprueba, ¿cómo querés pagar?') + '</legend>' +
-    '<label class="ck"><input type="radio" name="rP" value="sena" checked /> <span>Reservar con el ' + c.sena_pct + '%: ' + usd(c.sena) + ' al reservar y ' + usd(c.saldo) + ' el día de la llegada' + (pol.saldo_fecha ? ' (' + fechaCorta(pol.saldo_fecha) + ')' : '') + '</span></label>' +
-    '<label class="ck"><input type="radio" name="rP" value="total" /> <span>Pagar el 100% al reservar: ' + usd(c.total) + '</span></label></fieldset>';
+  // En una solicitud no se pregunta cómo va a pagar: todavía no paga nada (se elige al recibir el link).
+  const pagoOp = !doble || !inm ? '' : '<fieldset class="pago2" aria-label="Cómo querés pagar">' +
+    '<label><input type="radio" name="rP" value="sena" checked /> <span>Pagar el ' + c.sena_pct + '% ahora<br><b>' + usd(c.sena) + '</b></span></label>' +
+    '<label><input type="radio" name="rP" value="total" /> <span>Pagar todo ahora<br><b>' + usd(c.total) + '</b></span></label></fieldset>';
+  const topH = inm ? polResumen(pol) : '<p class="rtop">✓ No pagás nada ahora. Te respondemos en menos de 15 minutos (de 8 a 22 h) y, si se aprueba, te mandamos el link para pagar.</p>';
   bg.innerHTML = '<div class="rmod rform" role="dialog" aria-modal="true" aria-labelledby="rmodT"><button type="button" class="doc-x" id="rXa" aria-label="Cerrar">×</button><h3 id="rmodT">' + (inm ? 'Tu reserva' : 'Solicitud de reserva') + '</h3>' +
-    '<div class="res"><b>' + esc(P.titulo) + '</b><br>' + fechaLarga(S.llegada) + ' al ' + fechaLarga(S.salida) + ' · ' + c.noches + (c.noches === 1 ? ' noche' : ' noches') + ' · ' + huespedes() + (huespedes() === 1 ? ' huésped' : ' huéspedes') +
-    '<br>Total ' + usd(c.total) + ' (incluye la limpieza) · <span id="rResP">' + resP() + '</span></div>' +
+    '<div class="res"><b>' + esc(P.titulo) + '</b><br>' + fechaCorta(S.llegada) + ' al ' + fechaCorta(S.salida) + ' · ' + c.noches + (c.noches === 1 ? ' noche' : ' noches') + ' · ' + huespedes() + (huespedes() === 1 ? ' huésped' : ' huéspedes') +
+    '</div><div id="rTop">' + topH + '</div>' +
     '<form id="rmodF" novalidate><label for="rN">Nombre y apellido</label><input type="text" id="rN" autocomplete="name" maxlength="120" value="' + esc(g('n')) + '" />' +
     '<label for="rPa">Teléfono (WhatsApp)</label><div class="telrow"><select id="rPa" aria-label="País">' + telOpciones(telIni.iso) + '</select>' +
     '<input type="tel" id="rT" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="99 123 456" aria-label="Número" value="' + esc(telIni.num) + '" /></div><p class="telnota" id="rTn"></p>' +
     '<label for="rE">Email</label><input type="email" id="rE" autocomplete="email" maxlength="160" value="' + esc(g('e')) + '" />' +
-    (inm ? '' : '<label for="rM">Mensaje para el equipo (opcional)</label><textarea id="rM" maxlength="800" placeholder="Contanos quiénes viajan y cualquier pedido especial.">' + esc(g('m')) + '</textarea>') +
-    pagoOp + '<div id="rPolW">' + polResumen(pol) + polHtml(pol, false, true) + '</div>' +
+    (inm ? '' : '<button type="button" class="lnk rmsj" id="rMb"' + (g('m') ? ' hidden' : '') + '>Agregar un mensaje</button><div id="rMw"' + (g('m') ? '' : ' hidden') + '><label for="rM">Mensaje para el equipo (opcional)</label><textarea id="rM" maxlength="800" placeholder="Contanos quiénes viajan y cualquier pedido especial.">' + esc(g('m')) + '</textarea></div>') +
+    pagoOp +
     '<label class="ck"><input type="checkbox" id="rA" /> <span>Acepto la <button type="button" class="lnk" data-pol="1">política de cancelación</button>, las <button type="button" class="lnk" data-doc="bases">bases y condiciones</button> y las <button type="button" class="lnk" data-doc="reglas">reglas de la casa</button>.</span></label>' +
-    '<p class="seg">' + (inm ? 'El pago se hace en una página segura de nuestro procesador de pagos (dLocal); tus datos de tarjeta no pasan por nosotros. Después del pago, el equipo de reservas te confirma la reserva por WhatsApp o email. Si por algún motivo no se pudiera confirmar, te devolvemos el 100%.'
-      : 'Te respondemos en menos de 15 minutos, de 8 a 22 h. El precio y la política que ves acá son los de tu solicitud.') + '</p>' +
+    '<div id="rPolW" hidden>' + polHtml(pol, true) + '</div>' +
+    (inm ? '<p class="seg">Pagás en la página segura de dLocal, con tarjeta u otros medios. Si no pudiéramos confirmar la reserva, te devolvemos el 100%.</p>' : '') +
     '<div class="rerr" id="rErrBox"><div class="err" id="rErr" role="alert"></div><button type="button" class="cancel rerr-alt" id="rErrAlt" hidden></button><button type="button" class="btn-wa" id="rErrWa" hidden>' + ICO_WA + 'Escribir por WhatsApp</button>' + '</div>' +
     '<div class="rfoot"><div class="rfoot-m">Total ' + usd(c.total) + ' · <span id="rPieP">' + pieP() + '</span></div>' +
-    '<div class="acc"><button type="button" class="cancel" id="rX">Volver</button><button type="submit" class="btn-res" id="rOk">' + (inm ? 'Ir a pagar ' + usd(montoP()) : 'Enviar solicitud') + '</button></div></div></form></div>';
+    '<div class="acc"><button type="submit" class="btn-res" id="rOk">' + (inm ? 'Ir a pagar ' + usd(montoP()) : 'Enviar solicitud') + '</button></div>' +
+    '<button type="button" class="rwa" id="rWa">' + ICO_WA + 'Prefiero seguir por WhatsApp</button></div></form></div>';
   const nuevo = !FORM.abierto;
   bg.classList.add('open'); document.body.style.overflow = 'hidden';
   FORM.abierto = true;
   if (nuevo) { FORM.t0 = Date.now(); FORM.ultimo = ''; gaEv('reserva_form_abierto', gaRes()); }
   formHistPush(); formInactStart();
-  $('#rX').onclick = $('#rXa').onclick = function () { pedirCerrar('volver'); };
+  $('#rXa').onclick = function () { pedirCerrar('volver'); };
+  $('#rWa').onclick = function () { waForm('formulario_reserva'); };
+  if ($('#rMb')) $('#rMb').onclick = function () { $('#rMb').hidden = true; $('#rMw').hidden = false; $('#rM').focus(); };
   $('#rErrWa').onclick = function () { abrirWa(true, 'error_reserva'); };
   // Botón alternativo de un error con estado del servidor: "Enviar como solicitud" (ya no es inmediata) o "Elegir otras fechas".
   $('#rErrAlt').onclick = function () {
@@ -1468,14 +1490,14 @@ function abrirFormulario() {
   if (doble) $('#rmodF').addEventListener('change', function (e) {
     if (!e.target || e.target.name !== 'rP') return;
     pagoSel = e.target.value === 'total' ? 'total' : 'sena';
-    $('#rResP').textContent = resP(); $('#rPieP').textContent = pieP();
-    $('#rPolW').innerHTML = polResumen(polAct()) + polHtml(polAct(), false, true);
+    $('#rPieP').textContent = pieP();
+    $('#rTop').innerHTML = polResumen(polAct()); $('#rPolW').innerHTML = polHtml(polAct(), true);
     if (inm) $('#rOk').textContent = 'Ir a pagar ' + usd(montoP());
   });
   $('#rmodF').addEventListener('click', function (e) {
     const b = e.target.closest('[data-doc]'); if (b) { e.preventDefault(); verDoc(b.dataset.doc); return; }
     const p = e.target.closest('[data-pol]');
-    if (p) { e.preventDefault(); const d = $('#rPolW details'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }
+    if (p) { e.preventDefault(); const w = $('#rPolW'); w.hidden = false; const d = $('#rPolW details'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }
   });
   // En el teléfono no se pone el foco solo (abriría el teclado y taparía el formulario).
   if (!esTactil()) setTimeout(function () { const x = [$('#rN'), $('#rPa'), $('#rT'), $('#rE')].find(function (e) { return e && !e.value; }) || $('#rA'); if (x) x.focus(); }, 50);
