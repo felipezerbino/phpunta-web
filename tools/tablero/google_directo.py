@@ -25,3 +25,5 @@ def guardar(n, d):
 guardar("ga4.json", f["ga4"]); guardar("gsc.json", f["gsc"])
 guardar("google_ads.json", {"campanas": sorted(camp.values(), key=lambda c: -c["spend"]), "filas_con_actividad": []})
 print("raw/ga4.json, raw/gsc.json y raw/google_ads.json listos:", ini, "·", len(f["ga4"]["diario"]), "días de visitas ·", len(f["gsc"]["diario"]), "de búsquedas ·", len(camp), "campañas")
+if not f.get("ads"):
+    print("OJO: Google Ads no se pudo leer esa semana (mirar Portal > Marketing).")
