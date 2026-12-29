@@ -1,0 +1,32 @@
+{
+ "id": "2027-01-09-historia-chronos",
+ "cuando": "2027-01-09T22:30:00Z",
+ "controles": {
+  "planilla": [
+   "chronos"
+  ],
+  "libre": [
+   {
+    "slug": "chronos",
+    "desde": "2027-01-23",
+    "hasta": "2027-01-30"
+   }
+  ],
+  "precios": [
+   {
+    "slug": "chronos",
+    "desde": "2027-01-23",
+    "hasta": "2027-01-30",
+    "total": 2213,
+    "tolerancia_pct": 3
+   }
+  ],
+  "si_falla_borrar_fb": []
+ },
+ "acciones": [
+  {
+   "tipo": "historia",
+   "imagen": "media/historias/2027-01-09-historia-chronos.jpg"
+  }
+ ]
+}

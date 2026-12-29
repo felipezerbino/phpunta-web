@@ -1,0 +1,32 @@
+{
+ "id": "2027-01-10-historia-senuelo",
+ "cuando": "2027-01-10T22:30:00Z",
+ "controles": {
+  "planilla": [
+   "el-senuelo"
+  ],
+  "libre": [
+   {
+    "slug": "el-senuelo",
+    "desde": "2027-01-18",
+    "hasta": "2027-01-25"
+   }
+  ],
+  "precios": [
+   {
+    "slug": "el-senuelo",
+    "desde": "2027-01-18",
+    "hasta": "2027-01-25",
+    "total": 5086,
+    "tolerancia_pct": 3
+   }
+  ],
+  "si_falla_borrar_fb": []
+ },
+ "acciones": [
+  {
+   "tipo": "historia",
+   "imagen": "media/historias/2027-01-10-historia-senuelo.jpg"
+  }
+ ]
+}

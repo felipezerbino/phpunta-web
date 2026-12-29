@@ -3,6 +3,8 @@
 -- hora de redes_disparos le llegó el momento y, si sí, despierta el workflow "redes.yml" de phpunta-web.
 -- Necesita en Supabase › Vault un secreto llamado github_redes_token (token de GitHub con permiso
 -- "Actions: Read and write" sobre felipezerbino/phpunta-web). Sin ese secreto no hace nada.
+-- Desde el backend v2.955 también está en index.js (migraciones 213a-c): para sacarlo del todo, primero sacarlas de ahí, si no
+-- el próximo arranque lo recrea. Para PAUSAR alcanza con el cron.unschedule.
 -- Volver atrás: select cron.unschedule('redes_disparar'); drop function public.redes_disparar(); drop table public.redes_disparos;
 
 create extension if not exists pg_cron;

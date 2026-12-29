@@ -34,4 +34,6 @@ Publica en Instagram (y las historias en Instagram y Facebook) lo que Felipe ya 
 - `reel.py`: reel vertical desde un guion (video + fotos + voz por frases + música + textos en zona segura).
 - `carrusel_mapa.py`: carrusel "en el mapa" con la costa real y una placa por propiedad.
 - `foto_linea.py`: foto con una sola línea, o historia partida en dos para que respondan.
+- `carrusel_presupuesto.js`: carrusel "¿Qué te da tu presupuesto?" (misma semana, tres propiedades) + historia; cotiza en el momento.
+- `historia_dia.js`: historias diarias de propiedades libres, con tres formatos (momento, cuenta por persona, pregunta). Molde: `guiones/historias-enero.json`.
 - `guiones/`: el guion de cada pieza ya hecha (sirve de molde). `estado_voces.json`: a qué voz le toca.
