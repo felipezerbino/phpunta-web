@@ -1,0 +1,71 @@
+{
+ "id": "2027-01-07-presupuesto",
+ "cuando": "2027-01-07T15:30:00Z",
+ "fb": "Facebook: FALTA programarlo en Meta",
+ "controles": {
+  "planilla": [
+   "yoo",
+   "view-ii",
+   "malecon3"
+  ],
+  "libre": [
+   {
+    "slug": "yoo",
+    "desde": "2027-02-14",
+    "hasta": "2027-02-21"
+   },
+   {
+    "slug": "view-ii",
+    "desde": "2027-02-14",
+    "hasta": "2027-02-21"
+   },
+   {
+    "slug": "malecon3",
+    "desde": "2027-02-14",
+    "hasta": "2027-02-21"
+   }
+  ],
+  "precios": [
+   {
+    "slug": "yoo",
+    "desde": "2027-02-14",
+    "hasta": "2027-02-21",
+    "total": 923,
+    "tolerancia_pct": 3
+   },
+   {
+    "slug": "view-ii",
+    "desde": "2027-02-14",
+    "hasta": "2027-02-21",
+    "total": 1492,
+    "tolerancia_pct": 3
+   },
+   {
+    "slug": "malecon3",
+    "desde": "2027-02-14",
+    "hasta": "2027-02-21",
+    "total": 2441,
+    "tolerancia_pct": 3
+   }
+  ],
+  "si_falla_borrar_fb": []
+ },
+ "acciones": [
+  {
+   "tipo": "ig_carrusel",
+   "imagenes": [
+    "media/presupuesto-febrero/01.jpg",
+    "media/presupuesto-febrero/02.jpg",
+    "media/presupuesto-febrero/03.jpg",
+    "media/presupuesto-febrero/04.jpg",
+    "media/presupuesto-febrero/05.jpg",
+    "media/presupuesto-febrero/06.jpg"
+   ],
+   "texto": "¿Qué te da tu presupuesto en Punta? 💭\n\nMisma semana, del 14 al 21 de febrero, tres apartamentos:\n\n▪️ USD 923 · Yoo (Roosevelt): loft de diseño con balcón. En el edificio: piscina climatizada, spa con sauna y gimnasio. Para 2.\n▪️ USD 1.492 · View II (Península): 2 dormitorios y 2 baños, vista al mar. Piscina cubierta y exterior, gimnasio y cochera. Para 4.\n▪️ USD 2.441 · Malecón 3 (Playa Mansa): 3 dormitorios frente a la Mansa, balcón con parrillero, piscina y cochera. Para 6.\n\nCon la casa llena, la más económica por persona es View II: USD 53 por noche.\n\nPrecios al 29 de diciembre, 7 noches con la limpieza incluida. Cambian con la disponibilidad.\n\nReservá directo en phpunta.uy/reservas (link en la bio)\n\nReg. MINTUR 2011\n#PuntaDelEste #Febrero2027 #AlquilerTemporario"
+  },
+  {
+   "tipo": "historia",
+   "imagen": "media/presupuesto-febrero/historia.jpg"
+  }
+ ]
+}

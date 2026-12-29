@@ -1,0 +1,52 @@
+{
+ "id": "2027-01-07-presupuesto",
+ "cuando": "2027-01-07T15:30:00Z",
+ "media": "presupuesto-febrero",
+ "desde": "2027-02-14",
+ "hasta": "2027-02-21",
+ "fechas": "del 14 al 21 de febrero",
+ "mes": "febrero",
+ "portada": {
+  "foto": "https://img.avantio.com/fotos/3/1796169211961f3ed8593352bf909f88b5bc40ceaa/17961692141c4337d6d3df8799a3df5f62984685b5.jpg",
+  "centro": "50% 60%"
+ },
+ "historia": {
+  "foto": "https://img.avantio.com/fotos/3/1791762955619fbabdf570bbea123af0b88d3f824b/179363821971c06979ab7d636902cb9947bff87c55.jpg",
+  "centro": "62% 50%"
+ },
+ "aprobados": {
+  "yoo": 928,
+  "view-ii": 1494,
+  "malecon3": 2464
+ },
+ "propiedades": [
+  {
+   "slug": "yoo",
+   "nombre": "Yoo",
+   "zona": "Roosevelt",
+   "para": 2,
+   "foto": "https://img.avantio.com/fotos/3/17914759585d4d0f75705fd5acd305d67ba5f9095f/1791935961c88db4ce67b9b266822f8028a5bb3aed.jpg",
+   "centro": "40% 50%",
+   "texto": "Loft de diseño con balcón. En el edificio: piscina climatizada, spa con sauna y gimnasio."
+  },
+  {
+   "slug": "view-ii",
+   "nombre": "View II",
+   "zona": "Península",
+   "para": 4,
+   "foto": "https://img.avantio.com/fotos/3/1791762955619fbabdf570bbea123af0b88d3f824b/179363821971c06979ab7d636902cb9947bff87c55.jpg",
+   "centro": "50% 50%",
+   "texto": "2 dormitorios y 2 baños, vista al mar. Piscina cubierta y exterior, gimnasio y cochera."
+  },
+  {
+   "slug": "malecon3",
+   "nombre": "Malecón 3",
+   "zona": "Playa Mansa",
+   "para": 6,
+   "foto": "https://img.avantio.com/fotos/3/1796169211961f3ed8593352bf909f88b5bc40ceaa/17961692179ca11bc49e8582b93a50e825e0a97aa6.jpg",
+   "centro": "50% 60%",
+   "texto": "3 dormitorios frente a la Mansa, balcón con parrillero, piscina y cochera."
+  }
+ ],
+ "etiquetas": "#PuntaDelEste #Febrero2027 #AlquilerTemporario"
+}
