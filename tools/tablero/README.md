@@ -6,7 +6,7 @@ El tablero lee UN archivo de datos (`data/tablero.json`) subido al artifact. Cad
 apunta a ese archivo y la página toma su sección. Refrescar = juntar datos → armar el archivo →
 subirlo → apuntar los datasets al archivo nuevo. La página (`pagina/index.html`) no se toca.
 
-Todo es de SOLO LECTURA: no cambia nada en Meta, Google, Windsor ni Supabase.
+Todo es de SOLO LECTURA: no cambia nada en Meta, Google ni Supabase.
 
 ## Ventana
 
@@ -24,30 +24,16 @@ Escribe `raw/meta.json`: campañas (semana y anterior), cuenta en 8 bloques de 7
 (17841461497021482), página de Facebook (146197691913665; usa el token de la página que devuelve la API).
 El proxy de la sesión inyecta el token de Meta: no hace falta pasarlo.
 
-## Paso 2 — Windsor (herramientas MCP `mcp__Windsor_ai__get_data`) → raw/*.json
+## Paso 2 — Google (directo, sin Windsor desde el 29-dic-2026)
 
-Windsor está en prueba gratis: solo da los ÚLTIMOS 30 DÍAS. Pedir siempre desde D30 o más cerca.
-Guardar cada respuesta (la lista `data`) en el archivo crudo que se indica, con la misma forma que el
-archivo actual (abrirlo como ejemplo).
+El backend (`marketing_google.js`) lee Analytics (565813905), Search Console (`https://phpunta.uy/`) y Google Ads cada 6 h y guarda una fila por
+semana de lunes a domingo en `marketing_google_semana`. Se conecta una vez en Portal interno › Marketing.
 
-GA4 — connector `googleanalytics4`, accounts `["565813905"]` (phpunta.uy; NUNCA la otra cuenta):
-1. `fields ["date","active_users","sessions","newusers","engaged_sessions"]`, desde D30 hasta FIN → `raw/ga4.json` › `diario`
-2. `fields ["active_users","sessions","newusers","engaged_sessions"]`, INI–FIN → `total_actual`; PINI–PFIN → `total_anterior`
-3. `fields ["session_default_channel_group","session_source_medium","sessions","active_users","engaged_sessions"]`, INI–FIN → `canales_actual`
-4. `fields ["date","event_name","event_count"]`, PINI–FIN → `eventos_diarios` (alcanza con los eventos de reserva/WhatsApp)
-5. `fields ["page_path","event_count","active_users"]`, INI–FIN, `filters [["event_name","eq","page_view"]]` → `paginas_actual`
-6. `fields ["event_count","active_users"]`, INI–FIN, `filters [["event_name","eq","page_view"],"and",["page_path","contains","/reservas/"]]`
-   → `vistas_fichas_actual.vistas` = ese total − vistas de `/reservas/`, `/en/reservas/`, `/pt/reservas/`;
-   `vistas_lista_actual.vistas` = suma de esas tres + `/reservas` (sin barra).
+1. Con el conector de Supabase: `select semana_inicio, ga4, gsc, ads, ga4_at, gsc_at from marketing_google_semana where semana_inicio between
+   'INI−21' and 'INI' order by semana_inicio desc;` → guardar la lista en `raw/google_semanas.json`.
+2. `python3 google_directo.py INI` → escribe `raw/ga4.json`, `raw/gsc.json` y `raw/google_ads.json`.
 
-Search Console — connector `searchconsole`, accounts `["https://phpunta.uy/"]` (NUNCA mery.uy):
-1. `fields ["date","clicks","impressions","ctr","position"]`, desde D30 hasta FIN → `raw/gsc.json` › `diario`
-2. `fields ["query","clicks","impressions","ctr","position"]`, INI–FIN → `consultas` (las 12 con más impresiones y las que tienen clics)
-3. `fields ["page","clicks","impressions","ctr","position"]`, INI–FIN, `filters [["impressions","gte",5]]` → `paginas` (ruta sin el dominio)
-
-Google Ads — connector `google_ads`, accounts `["174-920-2968"]`:
-1. `fields ["date","campaign","campaign_status","spend","clicks","impressions","conversions"]`, D30–FIN → `raw/google_ads.json` › `filas_con_actividad`
-2. lo mismo sin `date` y con `options {"include_inactive": true}` → `campanas` (cada fila: campaign, campaign_status, spend, clicks, impressions, conversions)
+Si falta la semana, no inventar ni usar otra: mirar el aviso de Portal › Marketing (o `/diag/marketing-google`) y decirle a Felipe qué falta.
 
 ## Paso 3 — Supabase (MCP `mcp__Supabase__execute_sql`, project_id `kuphsavfjohlmechthjh`, solo SELECT) → raw/supabase.json
 
@@ -99,7 +85,7 @@ order by 1,2,3 limit 200;
 python3 build.py            # escribe data/tablero.json (también arma las 3 lecturas con reglas fijas)
 ```
 build.py consulta la Graph API (curl) solo para saber a qué campaña pertenece cada anuncio.
-Si en `faltantes` (al final de build.py) algo dejó de faltar (p. ej. Windsor pago, eventos reserva_*), editar esa lista.
+Si en `faltantes` (al final de build.py) algo dejó de faltar (p. ej. eventos reserva_*), editar esa lista.
 
 ## Paso 5 — Subir y apuntar el tablero al archivo nuevo
 
@@ -119,13 +105,13 @@ Si en `faltantes` (al final de build.py) algo dejó de faltar (p. ej. Windsor pa
 | Parte | Cómo |
 |---|---|
 | Meta Ads, Instagram, Facebook | curl a la Graph API v21 (fetch_meta.py, build.py) |
-| GA4, Search Console, Google Ads | MCP Windsor (`get_data`) — solo 30 días por la prueba gratis |
+| GA4, Search Console, Google Ads | el backend los lee directo de Google (`marketing_google_semana`) |
 | WhatsApp desde anuncios, reservas, solicitudes web | MCP Supabase (`execute_sql`, solo SELECT) |
 | Subir y publicar | herramientas Artifact y ArtifactData |
 
 ## Límites conocidos
 
-- Windsor (prueba gratis): sin datos de más de 30 días → GA4/Search Console/Google Ads no tienen 8 semanas.
+- Google Ads: se ve lo que Analytics recibe de la cuenta vinculada; sin conversiones ni el estado de cada campaña.
 - GA4 y Search Console tienen datos recién desde el 24-nov-2026; Search Console llega con ~2 días de atraso.
 - `evolution_webhook_log` guarda 7 días: no hay semana anterior de conversaciones desde anuncios en el log
   (la comparación usa la cifra de Meta).

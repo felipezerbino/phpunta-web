@@ -3,9 +3,9 @@
 
 Entradas (ver README.md):
   raw/meta.json        <- fetch_meta.py (curl a la Graph API)
-  raw/ga4.json         <- Windsor, googleanalytics4, cuenta 565813905
-  raw/gsc.json         <- Windsor, searchconsole, https://phpunta.uy/
-  raw/google_ads.json  <- Windsor, google_ads, 174-920-2968
+  raw/ga4.json         <- google_directo.py (Analytics 565813905)
+  raw/gsc.json         <- google_directo.py (Search Console https://phpunta.uy/)
+  raw/google_ads.json  <- google_directo.py (Google Ads visto por Analytics)
   raw/supabase.json    <- conector de Supabase (execute_sql, solo SELECT)
 Salida: data/tablero.json  {seccion: [filas]}
 Sin datos personales: ningún nombre ni teléfono.
@@ -237,7 +237,7 @@ web_estado = [
 # ---------- Google Ads ----------
 gads_rows = [{"campana": c["campaign"], "estado": {"ENABLED": "Activa", "PAUSED": "Pausada"}.get(c["campaign_status"], c["campaign_status"]),
               "gasto": c["spend"], "clics": c["clicks"], "impresiones": c["impressions"],
-              "cpc": round(c["spend"] / c["clicks"], 1) if c["clicks"] else None, "conversiones": c.get("conversions", 0)} for c in gads.get("campanas", [])]
+              "cpc": round(c["spend"] / c["clicks"], 1) if c["clicks"] else None, "conversiones": c.get("conversions")} for c in gads.get("campanas", [])]
 gasto_google = sum(r["gasto"] for r in gads_rows)
 
 # ---------- KPIs ----------
@@ -283,7 +283,7 @@ else:
     lect.append({"n": 3, "tema": "Google", "texto": f"Google orgánico dio {gsc_tot['clics']} clics en {gsc_tot['dias']} días con datos."})
 
 faltantes = [
-    {"dato": "Tendencia de 8 semanas en GA4, Search Console y Google Ads", "motivo": "La prueba gratis de Windsor solo da los últimos 30 días; además GA4 y Search Console tienen datos desde el 24-nov."},
+    {"dato": "Tendencia de 8 semanas en GA4 y Search Console", "motivo": "Tienen datos desde el 24-nov."},
     {"dato": "Conversaciones de WhatsApp desde anuncios de la semana anterior", "motivo": "El registro de mensajes de WhatsApp se guarda 7 días."},
     {"dato": "Clics a WhatsApp por ubicación", "motivo": "El parámetro «ubicacion» no está registrado como dimensión en GA4."},
     {"dato": "Search Console de los últimos 2 días", "motivo": "Google publica esos datos con atraso."},
