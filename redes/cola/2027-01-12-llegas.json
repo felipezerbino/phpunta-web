@@ -1,0 +1,32 @@
+{
+ "id": "2027-01-12-llegas",
+ "cuando": "2027-01-12T15:30:00Z",
+ "fb": "Facebook ya programado en Meta (2310350612878382)",
+ "controles": {
+  "planilla": [
+   "el-senuelo"
+  ],
+  "libre": [
+   {
+    "slug": "el-senuelo",
+    "desde": "2027-01-17",
+    "hasta": "2027-01-31"
+   }
+  ],
+  "si_falla_borrar_fb": [
+   "2310350612878382"
+  ]
+ },
+ "acciones": [
+  {
+   "tipo": "ig_reel",
+   "video": "media/llegas-senuelo/reel.mp4",
+   "texto": "POV: llegás a tu casa en Punta 🔑\n\nEl Señuelo: 5 dormitorios, un living enorme con hogar, pileta propia entre los pinos y parrillero techado. Lugar para 12.\n\nEstá libre del 17 al 31 de enero.\n\n¿A quién traés? Etiquetalo 👇\n\nReservá directo en phpunta.uy/reservas (link en la bio)\n\nReg. MINTUR 2011\n#PuntaDelEste #PlayaBrava #Verano2027 #AlquilerTemporario",
+   "portada_ms": 900
+  },
+  {
+   "tipo": "historia",
+   "imagen": "media/llegas-senuelo/historia.jpg"
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "vista": {
+  "lng0": -55.03,
+  "lng1": -54.898,
+  "lat": -34.937,
+  "lat_portada": -34.9155
+ },
+ "rotulos": [
+  [
+   "Playa Mansa",
+   -54.985,
+   -34.936,
+   44,
+   "#cfe0ea",
+   "ma"
+  ],
+  [
+   "Playa Brava",
+   -54.9262,
+   -34.9625,
+   40,
+   "#cfe0ea",
+   "la"
+  ],
+  [
+   "Isla Gorriti",
+   -54.9717,
+   -34.9585,
+   34,
+   "#cfe0ea",
+   "ma"
+  ]
+ ],
+ "portada": [
+  [
+   "24 al 31 de enero",
+   "j6",
+   40,
+   "#a88a3a"
+  ],
+  [
+   "La última semana",
+   "c",
+   112,
+   "#0d1b2a"
+  ],
+  [
+   "de enero, en el mapa",
+   "ci",
+   112,
+   "#0d1b2a"
+  ],
+  [
+   "5 lugares que siguen libres. ¿Cuál te queda mejor?",
+   "j5",
+   38,
+   "#3a4654"
+  ]
+ ],
+ "cierre": [
+  [
+   "¿Mansa, Brava",
+   "ci",
+   120,
+   "#ffffff"
+  ],
+  [
+   "o Península?",
+   "ci",
+   120,
+   "#ffffff"
+  ],
+  [
+   " ",
+   "j4",
+   30,
+   "#ffffff"
+  ],
+  [
+   "Contanos en qué parte del mapa te quedás",
+   "j4",
+   42,
+   "#ffffff"
+  ],
+  [
+   "phpunta.uy/reservas",
+   "j6",
+   72,
+   "#e7cf8e"
+  ],
+  [
+   "Precios al 29 de diciembre, limpieza incluida",
+   "j4",
+   32,
+   "#ffffff"
+  ]
+ ],
+ "propiedades": [
+  {
+   "slug": "walmer-lagoon",
+   "nombre": "Walmer Lagoon",
+   "zona": "Playa Mansa",
+   "lat": -34.9087,
+   "lng": -55.0053,
+   "foto": "walmer-lagoon_01.jpg",
+   "centro": [
+    0.5,
+    0.3
+   ],
+   "datos": [
+    "2 dormitorios · 4 personas",
+    "Primera línea, junto a la laguna",
+    "Piscina con vista a la bahía"
+   ],
+   "precio": 2071
+  },
+  {
+   "slug": "yoo",
+   "nombre": "Yoo",
+   "zona": "Roosevelt",
+   "lat": -34.9371,
+   "lng": -54.9359,
+   "foto": "yoo_03.jpg",
+   "centro": [
+    0.5,
+    0.6
+   ],
+   "datos": [
+    "Loft para 2 personas",
+    "Edificio de Philippe Starck",
+    "Piscina, spa y sala de cine"
+   ],
+   "precio": 1369
+  },
+  {
+   "slug": "chronos",
+   "nombre": "Chronos",
+   "zona": "Cerca de la Brava",
+   "lat": -34.9489,
+   "lng": -54.9308,
+   "foto": "chronos_09.jpg",
+   "centro": [
+    0.5,
+    0.6
+   ],
+   "datos": [
+    "2 dormitorios · 4 personas",
+    "Terraza con deck y parrillero",
+    "Piscina, gimnasio y spa"
+   ],
+   "precio": 2155
+  },
+  {
+   "slug": "amalfi",
+   "nombre": "Amalfi",
+   "zona": "Península",
+   "lat": -34.9603,
+   "lng": -54.9368,
+   "foto": "amalfi_00.jpg",
+   "centro": [
+    0.5,
+    0.4
+   ],
+   "datos": [
+    "Hasta 7 personas · 4 baños",
+    "Living con el mar de frente",
+    "Vista a la isla"
+   ],
+   "precio": 1955
+  },
+  {
+   "slug": "plaza",
+   "nombre": "Plaza",
+   "zona": "Península, el puerto",
+   "lat": -34.964,
+   "lng": -54.949,
+   "foto": "plaza_00.jpg",
+   "centro": [
+    0.5,
+    0.55
+   ],
+   "datos": [
+    "2 dormitorios · 4 personas",
+    "Balcón sobre las palmeras",
+    "A pasos del puerto"
+   ],
+   "precio": 2048
+  }
+ ]
+}

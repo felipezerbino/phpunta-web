@@ -1,0 +1,100 @@
+{
+ "id": "2027-01-13-mapa",
+ "cuando": "2027-01-13T15:30:00Z",
+ "fb": "Facebook ya programado en Meta (146197691913665_122295744380093504)",
+ "controles": {
+  "planilla": [
+   "walmer-lagoon",
+   "yoo",
+   "chronos",
+   "amalfi",
+   "plaza"
+  ],
+  "libre": [
+   {
+    "slug": "walmer-lagoon",
+    "desde": "2027-01-24",
+    "hasta": "2027-01-31"
+   },
+   {
+    "slug": "yoo",
+    "desde": "2027-01-24",
+    "hasta": "2027-01-31"
+   },
+   {
+    "slug": "chronos",
+    "desde": "2027-01-24",
+    "hasta": "2027-01-31"
+   },
+   {
+    "slug": "amalfi",
+    "desde": "2027-01-24",
+    "hasta": "2027-01-31"
+   },
+   {
+    "slug": "plaza",
+    "desde": "2027-01-24",
+    "hasta": "2027-01-31"
+   }
+  ],
+  "precios": [
+   {
+    "slug": "walmer-lagoon",
+    "desde": "2027-01-24",
+    "hasta": "2027-01-31",
+    "total": 2071,
+    "tolerancia_pct": 3
+   },
+   {
+    "slug": "yoo",
+    "desde": "2027-01-24",
+    "hasta": "2027-01-31",
+    "total": 1369,
+    "tolerancia_pct": 3
+   },
+   {
+    "slug": "chronos",
+    "desde": "2027-01-24",
+    "hasta": "2027-01-31",
+    "total": 2155,
+    "tolerancia_pct": 3
+   },
+   {
+    "slug": "amalfi",
+    "desde": "2027-01-24",
+    "hasta": "2027-01-31",
+    "total": 1955,
+    "tolerancia_pct": 3
+   },
+   {
+    "slug": "plaza",
+    "desde": "2027-01-24",
+    "hasta": "2027-01-31",
+    "total": 2048,
+    "tolerancia_pct": 3
+   }
+  ],
+  "si_falla_borrar_fb": [
+   "146197691913665_122295744380093504"
+  ]
+ },
+ "acciones": [
+  {
+   "tipo": "ig_carrusel",
+   "imagenes": [
+    "media/mapa-enero/01.jpg",
+    "media/mapa-enero/02.jpg",
+    "media/mapa-enero/03.jpg",
+    "media/mapa-enero/04.jpg",
+    "media/mapa-enero/05.jpg",
+    "media/mapa-enero/06.jpg",
+    "media/mapa-enero/07.jpg"
+   ],
+   "texto": "📍 La última semana de enero, en el mapa\n\nCinco lugares que siguen libres del 24 al 31 de enero:\n\n1. Walmer Lagoon, Playa Mansa. 2 dormitorios, para 4: USD 2.071\n2. Yoo, Roosevelt. Loft para 2: USD 1.369\n3. Chronos, cerca de la Brava. 2 dormitorios, para 4: USD 2.155\n4. Amalfi, Península. Hasta 7 personas: USD 1.955\n5. Plaza, a pasos del puerto. 2 dormitorios, para 4: USD 2.048\n\nPrecio total por las 7 noches, con limpieza incluida (al 29 de diciembre).\n\n¿Con qué número te quedás? 👇\n\nReservá directo en phpunta.uy/reservas (link en la bio)\n\nReg. MINTUR 2011\n#PuntaDelEste #Enero2027 #PlayaMansa #PlayaBrava"
+  },
+  {
+   "tipo": "historia",
+   "imagen": "media/mapa-enero/historia.jpg"
+  }
+ ]
+}
