@@ -1,7 +1,7 @@
 {
  "id": "2027-01-07-presupuesto",
  "cuando": "2027-01-07T15:30:00Z",
- "fb": "Facebook: FALTA programarlo en Meta",
+ "fb": "Facebook ya programado en Meta (post 146197691913665_122295830828093504)",
  "controles": {
   "planilla": [
    "yoo",
@@ -48,7 +48,9 @@
     "tolerancia_pct": 3
    }
   ],
-  "si_falla_borrar_fb": []
+  "si_falla_borrar_fb": [
+   "146197691913665_122295830828093504"
+  ]
  },
  "acciones": [
   {
