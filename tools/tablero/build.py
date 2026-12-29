@@ -72,6 +72,9 @@ for c in camps:
     c.setdefault("nota", "")
 
 def es_web(c):  # campaña que lleva a la web (no a WhatsApp)
+    r = ant_by.get(c["campaign_id"])
+    if not c["clics_enlace"] and r:  # sin actividad esta semana: se decide con la anterior
+        c = campfila(r, None)
     return c["lpv"] >= 0.5 * max(c["clics_enlace"], 1) and c["lpv"] > 10 or "web" in c["campana"].lower() or "remarketing" in c["campana"].lower()
 
 for c in camps:
@@ -169,7 +172,7 @@ posts.sort(key=lambda p: p["fecha"], reverse=True)
 # ---------- GA4 ----------
 grupos = {}
 ES = {"Paid Social": "Anuncios en redes", "Direct": "Directo", "Organic Search": "Google orgánico", "Organic Social": "Redes orgánicas",
-      "Referral": "Otros sitios", "Paid Search": "Google Ads", "Unassigned": "Sin clasificar", "Email": "Email"}
+      "Referral": "Otros sitios", "Paid Search": "Google Ads", "Unassigned": "Sin clasificar", "Email": "Email", "AI Assistant": "Asistentes de IA"}
 for r in ga4.get("canales_actual", []):
     g = ES.get(r["session_default_channel_group"], r["session_default_channel_group"])
     x = grupos.setdefault(g, {"canal": g, "sesiones": 0, "usuarios": 0, "comprometidas": 0})
