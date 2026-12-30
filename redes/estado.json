@@ -1,0 +1,19 @@
+{
+ "2026-12-30-fin-de-ano": {
+  "acciones": {
+   "0": {
+    "at": "2026-12-30T15:31:01+00:00",
+    "link": "https://www.instagram.com/p/Dhk-p3eHjbp/",
+    "ok": true
+   },
+   "1": {
+    "at": "2026-12-30T15:31:13+00:00",
+    "error": null,
+    "fb": "1703160691474836",
+    "ig": "18293317819290771",
+    "ok": true
+   }
+  },
+  "fin": "publicada"
+ }
+}
