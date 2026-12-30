@@ -37,3 +37,8 @@ Publica en Instagram (y las historias en Instagram y Facebook) lo que Felipe ya 
 - `carrusel_presupuesto.js`: carrusel "¿Qué te da tu presupuesto?" (misma semana, tres propiedades) + historia; cotiza en el momento.
 - `historia_dia.js`: historias diarias de propiedades libres, con tres formatos (momento, cuenta por persona, pregunta). Molde: `guiones/historias-enero.json`.
 - `guiones/`: el guion de cada pieza ya hecha (sirve de molde). `estado_voces.json`: a qué voz le toca.
+
+## Historias: siempre 1080x1920 (30-dic-2026)
+Una historia con la portada del post (1080x1350) sale agrandada y con los costados cortados: pasó con Redemption y Fin de año.
+El publicador ya no la deja salir y avisa por mail desde 48 h antes. Para hacer la historia de un post: `herramientas/historia_foto.js`
+(desde la foto original, lo mejor) o `herramientas/historia_de_post.js` (si arriba hay cielo o fondo liso).

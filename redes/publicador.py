@@ -219,6 +219,8 @@ def accion(a, antes=None):
             raise RuntimeError('Falló la subida del video: ' + json.dumps(up)[:300])
         return {'ok': True, 'link': publicar_ig(c['id'])}
     if t == 'historia':
+        if historias_mal({'acciones': [a]}):
+            raise RuntimeError('la historia no es 9:16: ' + a['imagen'])
         # Si en el intento anterior una de las dos ya salió, no se repite.
         ig, fb, err = antes.get('ig'), antes.get('fb'), []
         if not ig:
@@ -272,8 +274,31 @@ def cola():
         yield p
 
 
+def tamano_jpg(f):
+    """(ancho, alto) de un JPG, sin librerías."""
+    d = open(f, 'rb').read(); i = 2
+    while i + 9 < len(d) and d[i] == 0xFF:
+        m = d[i + 1]
+        if 0xC0 <= m <= 0xCF and m not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(d[i + 7:i + 9], 'big'), int.from_bytes(d[i + 5:i + 7], 'big')
+        i += 2 + int.from_bytes(d[i + 2:i + 4], 'big')
+    return 0, 0
+
+
+def historias_mal(p):
+    """Una historia que no es vertical 9:16 Instagram la agranda y le corta los costados (pasó el 29 y 30-dic):
+    esa pieza no sale hasta que se corrija la imagen."""
+    mal = []
+    for a in p['acciones']:
+        if a['tipo'] == 'historia' and os.path.exists(R + a['imagen']):
+            w, h = tamano_jpg(R + a['imagen'])
+            if not h or abs(w / h - 9 / 16) > 0.01 or w < 700:
+                mal.append(f"{a['imagen']}: la historia mide {w}x{h} y tiene que ser vertical, 1080x1920")
+    return mal
+
+
 def revisar_archivos(p):
-    falt = []
+    falt = historias_mal(p)
     for a in p['acciones']:
         for k in ('imagen', 'video'):
             if k in a and not os.path.exists(R + a[k]):
@@ -300,12 +325,14 @@ def main():
         falt = revisar_archivos(p)
         if PRUEBA:
             mal = controles(p.get('controles', {}))
-            log(f'[{pid}] {cuando:%d/%m %H:%M} UTC · archivos', 'OK' if not falt else f'FALTAN {falt}',
+            log(f'[{pid}] {cuando:%d/%m %H:%M} UTC · archivos', 'OK' if not falt else f'MAL {falt}',
                 '· controles', 'OK' if not mal else mal)
             if falt or mal:
                 codigo = 2
             continue
         if not YA and ahora() < cuando:
+            if falt and cuando - ahora() <= datetime.timedelta(hours=48):   # avisa con tiempo para corregirla
+                log(f'[{pid}] ARCHIVOS MAL (sale {cuando:%d/%m %H:%M} UTC): {falt}'); codigo = max(codigo, 1)
             fb = p.get('controles', {}).get('si_falla_borrar_fb', [])
             if fb and cuando - ahora() <= datetime.timedelta(hours=PREVIA_H):
                 mal = controles(p['controles'])
@@ -321,7 +348,7 @@ def main():
             st['fin'] = 'vencida'; st['nota'] = f'no salió: pasaron más de {VENTANA_H} h de la hora'
             log(f'[{pid}] VENCIDA: no se publicó a tiempo'); guardar(); codigo = 1; continue
         if falt:
-            log(f'[{pid}] FALTAN ARCHIVOS {falt}'); codigo = 1; continue
+            log(f'[{pid}] ARCHIVOS MAL, no se publica: {falt}'); codigo = 1; continue
         mal = controles(p.get('controles', {}))
         if mal:
             st['fin'] = 'frenada'; st['motivo'] = mal
