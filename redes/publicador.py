@@ -118,8 +118,12 @@ def controles(c):
         elif sin_dato:
             mal.append(f"{l['slug']}: el calendario no trajo todos los días ({len(sin_dato)} faltan)")
     for p in c.get('precios', []):
-        r = back(f"/web/cotizar?slug={p['slug']}&desde={p['desde']}&hasta={p['hasta']}&huespedes=2")
-        t = r.get('total')
+        for n in range(4):            # "consultar" suele ser el tope de cotizaciones por minuto: se reintenta
+            r = back(f"/web/cotizar?slug={p['slug']}&desde={p['desde']}&hasta={p['hasta']}&huespedes=2")
+            t = r.get('total')
+            if t or r.get('estado') not in (None, 'consultar') or n == 3:
+                break
+            time.sleep(25)
         if not t:
             mal.append(f"{p['slug']}: no pude cotizar ({r.get('estado')})"); continue
         dif = abs(t - p['total']) / p['total'] * 100
